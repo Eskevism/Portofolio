@@ -1,13 +1,25 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Semua Karya &amp; Cerita — Portofolio DKV</title>
+  <title>All Works &amp; Case Studies — Kevin Cahya Aryaputra</title>
   <meta
     name="description"
-    content="Arsip lengkap seluruh karya, studi kasus, dan blog proses kreatif Desain Komunikasi Visual."
+    content="Complete archive of graphic design, photography, video editing, and motion graphics case studies by Kevin Cahya Aryaputra."
   />
+
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('dkv_theme_mode');
+        var theme = savedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        var savedAccent = localStorage.getItem('dkv_active_accent');
+        if (savedAccent) document.documentElement.style.setProperty('--active-accent', savedAccent);
+      } catch (e) {}
+    })();
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,15 +35,15 @@
   <!-- Custom Interactive Cursor (Desktop) -->
   <div class="custom-cursor" id="customCursor" aria-hidden="true">
     <div class="custom-cursor__dot"></div>
-    <span class="custom-cursor__label" id="customCursorLabel">Lihat</span>
+    <span class="custom-cursor__label" id="customCursorLabel">View</span>
   </div>
 
   <!-- Header & Navigation -->
   <header class="site-header">
     <div class="container nav-bar">
       <a href="./index.html" class="brand-mark" data-cursor="Home">
-        <span class="brand-mark__badge" id="brandBadge">RA</span>
-        <span id="brandName">Raka Adriansyah</span>
+        <span class="brand-mark__badge" id="brandBadge">KC</span>
+        <span id="brandName">Kevin Cahya Aryaputra</span>
       </a>
 
       <button
@@ -44,18 +56,36 @@
         Menu ☰
       </button>
 
-      <nav aria-label="Navigasi utama">
+      <nav aria-label="Primary navigation">
         <ul class="nav-links" id="navLinks">
-          <li><a href="./index.html">Beranda</a></li>
-          <li><a href="./works.html" style="background: var(--accent-lime);">Semua Karya</a></li>
-          <li><a href="./index.html#bento-lab">Eksplorasi</a></li>
-          <li><a href="./index.html#about-contact">Kontak</a></li>
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="./works.html" style="background: var(--accent-lime); color: var(--ink-on-bright);">All Works</a></li>
+          <li><a href="./index.html#bento-lab">Playground</a></li>
+          <li><a href="./index.html#about-contact">Contact</a></li>
         </ul>
       </nav>
 
-      <div class="nav-status">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span id="availabilityText">Tersedia untuk proyek</span>
+      <div class="nav-right-controls">
+        <button
+          type="button"
+          class="theme-switch"
+          id="themeSwitchBtn"
+          role="switch"
+          aria-checked="false"
+          aria-label="Toggle dark mode"
+          data-cursor="Theme"
+        >
+          <span id="themeSwitchIcon">☀</span>
+          <span class="theme-switch__track" aria-hidden="true">
+            <span class="theme-switch__thumb"></span>
+          </span>
+          <span id="themeSwitchLabel">Light</span>
+        </button>
+
+        <div class="nav-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="availabilityText">Open for creative projects &amp; collabs</span>
+        </div>
       </div>
     </div>
   </header>
@@ -65,27 +95,27 @@
       <div class="container">
         <div class="section-header" style="margin-bottom: 1.75rem;">
           <div>
-            <span class="section-eyebrow" id="archiveTotalCount">Arsip Karya &amp; Blog</span>
-            <h1 class="section-title">Semua Karya &amp; Cerita</h1>
+            <span class="section-eyebrow" id="archiveTotalCount">Works &amp; Stories Archive</span>
+            <h1 class="section-title">All Works &amp; Stories</h1>
           </div>
           <a href="./index.html" class="btn btn--secondary btn--sm">
-            ← Kembali ke Beranda
+            ← Back to Home
           </a>
         </div>
 
         <div class="works-toolbar">
-          <div class="filter-pills" id="archiveFilterPills" role="group" aria-label="Filter kategori karya"></div>
-          <label for="archiveSearchInput" class="sr-only">Cari karya</label>
+          <div class="filter-pills" id="archiveFilterPills" role="group" aria-label="Filter works by category"></div>
+          <label for="archiveSearchInput" class="sr-only">Search works</label>
           <input
             type="search"
             id="archiveSearchInput"
             class="works-search"
-            placeholder="Cari judul, klien, atau kategori..."
+            placeholder="Search title, client, or category..."
           />
         </div>
 
         <div class="works-archive-grid" id="worksArchiveGrid">
-          <!-- Seluruh kartu karya dirender dinamis dari scripts/works.js -->
+          <!-- All works rendered dynamically -->
         </div>
       </div>
     </section>
@@ -103,16 +133,16 @@
     <div class="modal-dialog" id="modalDialog">
       <div class="modal-header">
         <div>
-          <span class="project-card__category" id="modalCategory">Kategori</span>
+          <span class="project-card__category" id="modalCategory">Category</span>
           <h2 class="section-title" id="modalTitle" style="font-size: clamp(1.6rem, 3vw, 2.3rem); margin-top: 0.45rem;">
-            Judul Proyek
+            Project Title
           </h2>
         </div>
         <button
           class="modal-close"
           id="modalCloseBtn"
           type="button"
-          aria-label="Tutup detail proyek"
+          aria-label="Close project details"
         >
           ✕
         </button>
@@ -124,15 +154,15 @@
 
       <div class="modal-meta-strip">
         <div class="modal-meta-item">
-          <strong>Peran Pengerjaan</strong>
+          <strong>Role</strong>
           <span id="modalRole"></span>
         </div>
         <div class="modal-meta-item">
-          <strong>Klien &amp; Tahun</strong>
+          <strong>Client &amp; Year</strong>
           <span id="modalClientYear"></span>
         </div>
         <div class="modal-meta-item">
-          <strong>Tools Utama</strong>
+          <strong>Tools</strong>
           <span id="modalTools"></span>
         </div>
       </div>
@@ -145,8 +175,8 @@
 
   <footer class="site-footer">
     <div class="container footer-row">
-      <span>© <span id="footerYear">2026</span> <strong id="footerName">Raka Adriansyah</strong> — Portofolio DKV.</span>
-      <span><a href="./index.html">Kembali ke Beranda ↑</a></span>
+      <span>© <span id="footerYear">2026</span> <strong id="footerName">Kevin Cahya Aryaputra</strong> — DKV Portfolio.</span>
+      <span><a href="./index.html">Back to Home ↑</a></span>
     </div>
   </footer>
 

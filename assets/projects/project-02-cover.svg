@@ -11,6 +11,6 @@
   <path d="M260 660H440M260 710H390" stroke="#16161A" stroke-width="18" stroke-linecap="round"/>
   <rect x="648" y="650" width="240" height="48" rx="24" fill="#16161A"/>
   <text x="768" y="681" text-anchor="middle" fill="#FFFDF8" font-family="monospace" font-size="21" font-weight="700">16:10 · 1600×1000</text>
-  <text x="648" y="762" fill="#16161A" font-family="sans-serif" font-size="34" font-weight="800">PLACEHOLDER KARYA #02</text>
-  <text x="648" y="808" fill="#5B5B66" font-family="monospace" font-size="22">Ganti di: assets/projects/project-02-cover.svg</text>
+  <text x="648" y="762" fill="#16161A" font-family="sans-serif" font-size="34" font-weight="800">ARTWORK PLACEHOLDER #02</text>
+  <text x="648" y="808" fill="#5B5B66" font-family="monospace" font-size="22">Replace: assets/projects/project-02-cover.svg</text>
 </svg>

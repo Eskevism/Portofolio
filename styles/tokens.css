@@ -1,19 +1,23 @@
 /* ==========================================================================
    DESIGN TOKENS — [CUSTOMIZE]
-   Ubah warna utama, tipografi, radius, dan bayangan di bawah ini untuk
-   menyesuaikan identitas visual portofolio DKV Anda.
+   Light & Dark mode tokens, typography (Plus Jakarta Sans & Poppins),
+   borders, radii, and transitions.
    ========================================================================== */
 
 :root {
-  /* Palette Dasar (Warm Editorial Paper + Crisp Ink) */
+  /* Light Theme Palette (Warm Editorial Paper + Crisp Ink) */
   --bg-canvas: #faf7f2;
   --bg-surface: #ffffff;
   --bg-surface-muted: #f2ece1;
+  --header-bg: rgba(250, 247, 242, 0.86);
+  --dot-grid-color: rgba(20, 20, 24, 0.06);
+
   --ink-primary: #141418;
   --ink-secondary: #4e4e5a;
   --ink-muted: #767685;
+  --ink-on-bright: #141418;
 
-  /* [CUSTOMIZE] Warna Aksen Playful DKV */
+  /* Playful DKV Accent Colors */
   --accent-coral: #ff5a36;
   --accent-cobalt: #2a4dff;
   --accent-lime: #b8f35b;
@@ -21,31 +25,48 @@
   --accent-pink: #ff6b9d;
   --accent-mint: #3dd6a3;
 
-  /* Warna Aksen Aktif (dapat diubah lewat Bento Color Switcher) */
+  /* Active Theme Accent (updated dynamically by Mood Palette Switcher) */
   --active-accent: var(--accent-coral);
 
-  /* Tipografi: Plus Jakarta Sans + Poppins */
+  /* Typography */
   --font-display: 'Poppins', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
 
-  /* Garis & Bayangan Neo-Editorial */
-  --border-ink: 2px solid var(--ink-primary);
+  /* Borders & Neo-Editorial Shadows */
+  --border-color: #141418;
+  --shadow-color: #141418;
+  --border-ink: 2px solid var(--border-color);
   --border-subtle: 1px solid rgba(20, 20, 24, 0.12);
-  --shadow-hard: 4px 4px 0px var(--ink-primary);
-  --shadow-hard-lg: 8px 8px 0px var(--ink-primary);
+  --shadow-hard: 4px 4px 0px var(--shadow-color);
+  --shadow-hard-lg: 8px 8px 0px var(--shadow-color);
   --shadow-soft: 0 18px 45px rgba(20, 20, 24, 0.08);
 
-  /* Radius & Jarak */
+  /* Radii & Transitions */
   --radius-sm: 12px;
   --radius-md: 20px;
   --radius-lg: 28px;
   --radius-pill: 9999px;
-
-  /* Transisi & Easing */
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
 
-  /* Ukuran Container */
   --container-max: 1240px;
+}
+
+/* Dark Mode Palette */
+html[data-theme="dark"] {
+  --bg-canvas: #0f1015;
+  --bg-surface: #181a22;
+  --bg-surface-muted: #222532;
+  --header-bg: rgba(15, 16, 21, 0.86);
+  --dot-grid-color: rgba(255, 255, 255, 0.065);
+
+  --ink-primary: #f5f3ed;
+  --ink-secondary: #b9b8c6;
+  --ink-muted: #8b8a9c;
+  --ink-on-bright: #141418;
+
+  --border-color: #3f4358;
+  --shadow-color: #040407;
+  --border-subtle: 1px solid rgba(255, 255, 255, 0.12);
 }

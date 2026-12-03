@@ -6,6 +6,7 @@ import {
 import { loadPortfolioState } from './storage.js';
 import {
   escapeHtml,
+  initThemeSwitch,
   hydrateShellChrome,
   initMobileNav,
   initCustomCursor,
@@ -23,7 +24,7 @@ const DEFAULT_STATE = {
 };
 
 let appState = structuredClone(DEFAULT_STATE);
-let activeCategory = 'Semua';
+let activeCategory = 'All';
 let searchQuery = '';
 
 function renderArchivePage(blogModal) {
@@ -31,12 +32,12 @@ function renderArchivePage(blogModal) {
 
   const countBadge = document.getElementById('archiveTotalCount');
   if (countBadge) {
-    countBadge.textContent = `${appState.projects.length} Karya & Cerita`;
+    countBadge.textContent = `${appState.projects.length} Works & Stories`;
   }
 
   const filterRow = document.getElementById('archiveFilterPills');
-  const categories = ['Semua', ...new Set(appState.projects.map((p) => p.category).filter(Boolean))];
-  if (!categories.includes(activeCategory)) activeCategory = 'Semua';
+  const categories = ['All', ...new Set(appState.projects.map((p) => p.category).filter(Boolean))];
+  if (!categories.includes(activeCategory)) activeCategory = 'All';
 
   if (filterRow) {
     filterRow.innerHTML = categories
@@ -66,7 +67,7 @@ function renderArchivePage(blogModal) {
 
   const q = searchQuery.trim().toLowerCase();
   const filtered = appState.projects.filter((p) => {
-    const matchCategory = activeCategory === 'Semua' || p.category === activeCategory;
+    const matchCategory = activeCategory === 'All' || p.category === activeCategory;
     if (!matchCategory) return false;
     if (!q) return true;
     const haystack = `${p.title} ${p.category} ${p.client} ${p.summary}`.toLowerCase();
@@ -76,7 +77,7 @@ function renderArchivePage(blogModal) {
   if (filtered.length === 0) {
     grid.innerHTML = `
       <div class="archive-empty">
-        <p style="margin:0; font-weight:700;">Belum ada karya yang cocok dengan pencarian Anda.</p>
+        <p style="margin:0; font-weight:700;">No works matched your search.</p>
       </div>
     `;
     return;
@@ -91,10 +92,10 @@ function renderArchivePage(blogModal) {
           data-archive-index="${idx}"
           tabindex="0"
           role="button"
-          aria-label="Baca cerita karya ${escapeHtml(project.title)}"
+          aria-label="Read case study for ${escapeHtml(project.title)}"
         >
           <div class="project-card__media">
-            <img src="${escapeHtml(project.cover)}" alt="Pratinjau karya ${escapeHtml(project.title)}" loading="lazy" />
+            <img src="${escapeHtml(project.cover)}" alt="Preview of ${escapeHtml(project.title)}" loading="lazy" />
             ${project.featured !== false ? '<span class="project-card__featured-tag">★ Highlight</span>' : ''}
             <span class="project-card__year">${escapeHtml(project.year)}</span>
           </div>
@@ -104,7 +105,7 @@ function renderArchivePage(blogModal) {
             </div>
             <h3 class="project-card__title">${escapeHtml(project.title)}</h3>
             <p class="project-card__summary">${escapeHtml(project.summary)}</p>
-            <span class="project-card__cta">Baca Cerita &amp; Lihat Foto →</span>
+            <span class="project-card__cta">Read Story &amp; Gallery →</span>
           </div>
         </article>
       `;
@@ -128,14 +129,13 @@ function renderArchivePage(blogModal) {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
+  initThemeSwitch();
   appState = await loadPortfolioState(DEFAULT_STATE);
 
   initMobileNav();
   initCustomCursor();
 
-  const blogModal = createBlogModal({
-    getAllProjects: () => appState.projects,
-  });
+  const blogModal = createBlogModal();
 
   const searchInput = document.getElementById('archiveSearchInput');
   searchInput?.addEventListener('input', (e) => {

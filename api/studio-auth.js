@@ -84,7 +84,7 @@ module.exports = async (req, res) => {
       JSON.stringify({
         mode: 'disabled',
         authenticated: false,
-        error: 'Studio Editor dinonaktifkan di publik. Set ADMIN_PASSWORD di Vercel Environment Variables.',
+        error: 'Studio Editor is locked on public servers. Set ADMIN_PASSWORD in Vercel Environment Variables.',
       }),
     );
     return;
@@ -104,7 +104,7 @@ module.exports = async (req, res) => {
 
     if (!submitted || !safeEqual(submitted, adminPassword)) {
       res.statusCode = 401;
-      res.end(JSON.stringify({ authenticated: false, error: 'Password admin salah.' }));
+      res.end(JSON.stringify({ authenticated: false, error: 'Incorrect admin password.' }));
       return;
     }
 

@@ -8,6 +8,7 @@ import { loadPortfolioState } from './storage.js';
 import {
   showToast,
   escapeHtml,
+  initThemeSwitch,
   hydrateShellChrome,
   initMobileNav,
   initCustomCursor,
@@ -26,11 +27,51 @@ const DEFAULT_STATE = {
 };
 
 let appState = structuredClone(DEFAULT_STATE);
-let saveTimer = null;
+let ageTimer = null;
 
 function getHighlightedProjects() {
   const highlighted = appState.projects.filter((p) => p.featured !== false);
   return highlighted.length > 0 ? highlighted : appState.projects;
+}
+
+/* ==========================================================================
+   LIVE AGE COUNTER (Automatically updates every second & every birthday)
+   ========================================================================== */
+function computeLiveAge(birthDateStr = '2005-07-29') {
+  const [y, m, d] = birthDateStr.split('-').map(Number);
+  const now = new Date();
+  let years = now.getFullYear() - y;
+
+  let lastBirthday = new Date(now.getFullYear(), m - 1, d, 0, 0, 0);
+  if (now < lastBirthday) {
+    years -= 1;
+    lastBirthday = new Date(now.getFullYear() - 1, m - 1, d, 0, 0, 0);
+  }
+
+  const diffSec = Math.max(0, Math.floor((now.getTime() - lastBirthday.getTime()) / 1000));
+  const days = Math.floor(diffSec / 86400);
+  const hours = Math.floor((diffSec % 86400) / 3600);
+  const mins = Math.floor((diffSec % 3600) / 60);
+  const secs = diffSec % 60;
+
+  return {
+    years,
+    detail: `${days}d ${String(hours).padStart(2, '0')}h ${String(mins).padStart(2, '0')}m ${String(secs).padStart(2, '0')}s`,
+  };
+}
+
+function startLiveAgeTicker(birthDateStr) {
+  clearInterval(ageTimer);
+  const update = () => {
+    const numEl = document.getElementById('liveAgeYears');
+    const subEl = document.getElementById('liveAgeTicker');
+    if (!numEl || !subEl) return;
+    const { years, detail } = computeLiveAge(birthDateStr);
+    numEl.textContent = `${years} y.o.`;
+    subEl.textContent = detail;
+  };
+  update();
+  ageTimer = setInterval(update, 1000);
 }
 
 /* ==========================================================================
@@ -47,17 +88,17 @@ function hydrateProfileAndBento() {
   document.getElementById('heroSuffix').textContent = p.heroHeadlineSuffix;
   document.getElementById('heroDesc').textContent = p.heroDescription;
   document.getElementById('aboutBioText').textContent = p.aboutBio;
-  document.getElementById('portraitLocationBadge').textContent = `✦ Berbasis di ${p.location.split(',')[0]}`;
+  document.getElementById('portraitLocationBadge').textContent = `✦ Based in ${p.location.split(',')[0]}`;
 
   const allWorksCountBtn = document.getElementById('allWorksCountBtn');
   if (allWorksCountBtn) {
-    allWorksCountBtn.textContent = `Semua Karya (${appState.projects.length}) →`;
+    allWorksCountBtn.textContent = `All Works (${appState.projects.length}) →`;
   }
 
   const portraitImg = document.getElementById('portraitImg');
   if (portraitImg) {
     portraitImg.src = p.portrait.src;
-    portraitImg.alt = p.portrait.alt || `Foto profil ${p.name}`;
+    portraitImg.alt = p.portrait.alt || `Portrait of ${p.name}`;
   }
 
   const bentoPosterImg = document.getElementById('bentoPosterImg');
@@ -75,7 +116,17 @@ function hydrateProfileAndBento() {
 
   const statsContainer = document.getElementById('aboutStats');
   if (statsContainer) {
-    statsContainer.innerHTML = p.stats
+    const birthDate = p.birthDate || '2005-07-29';
+    const liveAgeBox = `
+      <div class="stat-box">
+        <span class="stat-box__num" id="liveAgeYears">-- y.o.</span>
+        <span class="stat-box__label">Born Jul 29, 2005</span>
+        <span class="stat-box__sub" id="liveAgeTicker">--d --h --m --s</span>
+      </div>
+    `;
+
+    const extraStatsHtml = p.stats
+      .slice(0, 2)
       .map(
         (stat) => `
           <div class="stat-box">
@@ -85,6 +136,9 @@ function hydrateProfileAndBento() {
         `,
       )
       .join('');
+
+    statsContainer.innerHTML = liveAgeBox + extraStatsHtml;
+    startLiveAgeTicker(birthDate);
   }
 
   const socialRow = document.getElementById('socialRow');
@@ -151,10 +205,10 @@ function initHeroStage() {
 
   if (shuffleBtn) {
     const vibes = [
-      { accent: '#ff5a36', title: 'DKV Studio Play', sub: 'Visual Storytelling & Interactive Craft' },
-      { accent: '#2a4dff', title: 'Grid & Rhythm', sub: 'Modular Editorial & Type Systems' },
-      { accent: '#ff6b9d', title: 'Pop Tactile Lab', sub: 'Packaging, Sticker & Risograph Print' },
-      { accent: '#0f9d58', title: 'Form & Motion', sub: 'Playful 3D & Brand Experiences' },
+      { accent: '#ff5a36', title: 'DKV Studio Play', sub: 'Design · Photo · Video · Motion' },
+      { accent: '#2a4dff', title: 'Grid & Rhythm', sub: 'Graphic Design & Editorial Craft' },
+      { accent: '#ff6b9d', title: 'Frame by Frame', sub: 'Motion Graphics & Video Cuts' },
+      { accent: '#0f9d58', title: 'Light & Lens', sub: 'Photography & Visual Storytelling' },
     ];
     let vibeIndex = 0;
 
@@ -162,9 +216,14 @@ function initHeroStage() {
       vibeIndex = (vibeIndex + 1) % vibes.length;
       const next = vibes[vibeIndex];
       document.documentElement.style.setProperty('--active-accent', next.accent);
+      try {
+        localStorage.setItem('dkv_active_accent', next.accent);
+      } catch {
+        // Ignore storage errors
+      }
       card.querySelector('.hero-card-3d__title').textContent = next.title;
       card.querySelector('.hero-card-3d__sub').textContent = next.sub;
-      showToast(`Vibe diganti ke ${next.title}`);
+      showToast(`Vibe switched to ${next.title}`);
     });
   }
 }
@@ -210,7 +269,7 @@ function createCarousel(blogModal) {
             type="button"
             class="carousel-dot ${i === currentIndex ? 'is-active' : ''}"
             data-slide-to="${i}"
-            aria-label="Ke posisi slide ${i + 1}"
+            aria-label="Go to slide ${i + 1}"
           ></button>
         `,
       )
@@ -257,10 +316,10 @@ function createCarousel(blogModal) {
             data-highlight-index="${idx}"
             tabindex="0"
             role="button"
-            aria-label="Baca cerita karya ${escapeHtml(project.title)}"
+            aria-label="Read case study for ${escapeHtml(project.title)}"
           >
             <div class="project-card__media">
-              <img src="${escapeHtml(project.cover)}" alt="Pratinjau karya ${escapeHtml(project.title)}" loading="lazy" />
+              <img src="${escapeHtml(project.cover)}" alt="Preview of ${escapeHtml(project.title)}" loading="lazy" />
               <span class="project-card__year">${escapeHtml(project.year)}</span>
             </div>
             <div class="project-card__body">
@@ -269,7 +328,7 @@ function createCarousel(blogModal) {
               </div>
               <h3 class="project-card__title">${escapeHtml(project.title)}</h3>
               <p class="project-card__summary">${escapeHtml(project.summary)}</p>
-              <span class="project-card__cta">Baca Cerita &amp; Lihat Foto →</span>
+              <span class="project-card__cta">Read Story &amp; Gallery →</span>
             </div>
           </article>
         `,
@@ -352,7 +411,7 @@ function initBentoGrid() {
   const typoWord = document.getElementById('typoWord');
   const typoSlider = document.getElementById('typoSpacingSlider');
   const cycleWordBtn = document.getElementById('cycleWordBtn');
-  const words = ['AKSARA!', 'BENTUK', 'IRAMA', 'WARNA', 'KARYA'];
+  const words = ['MOTION!', 'DESIGN', 'PHOTO', 'FRAME', 'RHYTHM'];
   let wordIdx = 0;
 
   if (typoWord && typoSlider) {
@@ -371,16 +430,34 @@ function initBentoGrid() {
   }
 
   const swatchRow = document.getElementById('swatchRow');
+  const swatchActiveText = document.getElementById('swatchActiveText');
   if (swatchRow) {
+    let savedAccent = null;
+    try {
+      savedAccent = localStorage.getItem('dkv_active_accent');
+    } catch {
+      // Ignore
+    }
+
+    const activeIdx = Math.max(
+      0,
+      BENTO_SWATCHES.findIndex((s) => s.color.toLowerCase() === (savedAccent || '').toLowerCase()),
+    );
+
+    if (swatchActiveText && BENTO_SWATCHES[activeIdx]) {
+      const s = BENTO_SWATCHES[activeIdx];
+      swatchActiveText.textContent = `${s.name} · ${s.color.toUpperCase()}`;
+    }
+
     swatchRow.innerHTML = BENTO_SWATCHES.map(
       (swatch, idx) => `
         <button
           type="button"
-          class="swatch-btn ${idx === 0 ? 'is-active' : ''}"
+          class="swatch-btn ${idx === activeIdx ? 'is-active' : ''}"
           style="background-color: ${swatch.color};"
           data-color="${swatch.color}"
           data-name="${swatch.name}"
-          aria-label="Pilih warna tema ${swatch.name} (${swatch.color})"
+          aria-label="Select mood color ${swatch.name} (${swatch.color})"
           title="${swatch.name} (${swatch.color})"
         ></button>
       `,
@@ -392,17 +469,25 @@ function initBentoGrid() {
         btn.classList.add('is-active');
         const hex = btn.dataset.color;
         document.documentElement.style.setProperty('--active-accent', hex);
+        try {
+          localStorage.setItem('dkv_active_accent', hex);
+        } catch {
+          // Ignore
+        }
+        if (swatchActiveText) {
+          swatchActiveText.textContent = `${btn.dataset.name} · ${hex.toUpperCase()}`;
+        }
         if (navigator.clipboard) {
           navigator.clipboard.writeText(hex).catch(() => {});
         }
-        showToast(`Tema ${btn.dataset.name} aktif · ${hex} disalin!`);
+        showToast(`${btn.dataset.name} applied · ${hex.toUpperCase()} copied!`);
       });
     });
   }
 
   const stampPad = document.getElementById('stampPad');
   const stamps = ['✦', '★', '☺', '✿', '⚡', '◈', '✸'];
-  const stampColors = ['#ff5a36', '#2a4dff', '#ff6b9d', '#0f9d58', '#141418'];
+  const stampColors = ['#ff5a36', '#2a4dff', '#ff6b9d', '#0f9d58', '#7c3aed'];
 
   if (stampPad) {
     stampPad.addEventListener('click', (e) => {
@@ -433,20 +518,20 @@ function initContactSection() {
   const emailBtn = document.getElementById('emailBtn');
   const whatsappBtn = document.getElementById('whatsappBtn');
   const copyEmailBtn = document.getElementById('copyEmailBtn');
-  let selectedTopic = 'Branding & Identity';
+  let selectedTopic = 'Motion Graphics';
 
   function updateContactLinks() {
     const p = appState.profile;
-    const subject = encodeURIComponent(`Diskusi Proyek DKV — ${selectedTopic}`);
+    const subject = encodeURIComponent(`DKV Project Inquiry — ${selectedTopic}`);
     const body = encodeURIComponent(
-      `Halo ${p.name},\n\nSaya tertarik berdiskusi mengenai proyek ${selectedTopic}.`,
+      `Hi ${p.name},\n\nI'd love to collaborate with you on a ${selectedTopic} project.`,
     );
     if (emailBtn) {
       emailBtn.href = `mailto:${p.email}?subject=${subject}&body=${body}`;
     }
 
     const waText = encodeURIComponent(
-      `Halo ${p.name}! Saya ingin berdiskusi soal proyek ${selectedTopic}.`,
+      `Hi ${p.name}! I'd love to discuss a ${selectedTopic} project with you.`,
     );
     if (whatsappBtn) {
       whatsappBtn.href = `https://wa.me/${p.whatsappNumber}?text=${waText}`;
@@ -457,7 +542,7 @@ function initContactSection() {
     chip.addEventListener('click', () => {
       topicChips.forEach((c) => c.classList.remove('is-selected'));
       chip.classList.add('is-selected');
-      selectedTopic = chip.dataset.topic || 'Proyek DKV';
+      selectedTopic = chip.dataset.topic || 'DKV Project';
       updateContactLinks();
     });
   });
@@ -466,7 +551,7 @@ function initContactSection() {
     copyEmailBtn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(appState.profile.email);
-        showToast(`Email ${appState.profile.email} disalin!`);
+        showToast(`Email ${appState.profile.email} copied!`);
       } catch {
         showToast(`Email: ${appState.profile.email}`);
       }
@@ -474,13 +559,13 @@ function initContactSection() {
   }
 
   updateContactLinks();
-  return { refreshLinks: updateContactLinks };
 }
 
 /* ==========================================================================
    BOOT APPLICATION
    ========================================================================== */
 document.addEventListener('DOMContentLoaded', async () => {
+  initThemeSwitch();
   appState = await loadPortfolioState(DEFAULT_STATE);
 
   hydrateProfileAndBento();
@@ -491,9 +576,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   initContactSection();
   initScrollReveal();
 
-  const blogModal = createBlogModal({
-    getAllProjects: () => appState.projects,
-  });
-
+  const blogModal = createBlogModal();
   createCarousel(blogModal);
 });

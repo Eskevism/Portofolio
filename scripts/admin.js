@@ -35,24 +35,23 @@ function isLocalEnvironment() {
 
 function renderLockedNotice() {
   gateContent.innerHTML = `
-    <span class="section-eyebrow" style="margin-bottom:0.85rem;">Keamanan Vercel Aktif</span>
+    <span class="section-eyebrow" style="margin-bottom:0.85rem;">Vercel Security Active</span>
     <h1 class="section-title" style="font-size:1.75rem; margin-bottom:0.75rem;">
-      🔒 Studio Editor Terkunci
+      🔒 Studio Editor Locked
     </h1>
     <p style="margin:0 0 1rem; color:var(--ink-secondary); font-size:0.95rem;">
-      Demi keamanan, editor dinonaktifkan otomatis di server publik karena
-      <code>ADMIN_PASSWORD</code> belum diatur di Vercel. Orang lain tidak dapat mengakses
-      atau mengubah editor ini.
+      For your protection, the online editor is automatically disabled on public servers because
+      <code>ADMIN_PASSWORD</code> is not set in Vercel yet. Visitors cannot access or modify anything.
     </p>
     <div style="padding:0.9rem 1rem; border-radius:14px; background:var(--bg-surface-muted); border:var(--border-ink); font-size:0.85rem; margin-bottom:1.25rem;">
-      <strong>Cara mengaktifkan login admin di Vercel:</strong>
+      <strong>How to enable online admin login on Vercel:</strong>
       <ol style="margin:0.4rem 0 0; padding-left:1.2rem; display:grid; gap:0.3rem;">
-        <li>Buka Dashboard Vercel → Project → <strong>Settings → Environment Variables</strong>.</li>
-        <li>Tambahkan variabel <code>ADMIN_PASSWORD</code> dengan kata sandi rahasia Anda.</li>
-        <li>Lakukan <strong>Redeploy</strong>, lalu buka kembali halaman <code>/admin</code> ini.</li>
+        <li>Open Vercel Dashboard → Project → <strong>Settings → Environment Variables</strong>.</li>
+        <li>Add <code>ADMIN_PASSWORD</code> with your secret password.</li>
+        <li>Click <strong>Redeploy</strong>, then revisit this <code>/admin</code> page.</li>
       </ol>
     </div>
-    <a href="./index.html" class="btn btn--primary" style="width:100%;">← Kembali ke Portofolio</a>
+    <a href="./index.html" class="btn btn--primary" style="width:100%;">← Back to Portfolio</a>
   `;
 }
 
@@ -60,14 +59,14 @@ function renderPasswordLogin(onAuthenticated) {
   gateContent.innerHTML = `
     <span class="section-eyebrow" style="margin-bottom:0.85rem;">Studio Admin</span>
     <h1 class="section-title" style="font-size:1.75rem; margin-bottom:0.5rem;">
-      🔐 Masuk sebagai Pemilik
+      🔐 Owner Sign In
     </h1>
     <p style="margin:0 0 1.25rem; color:var(--ink-secondary); font-size:0.92rem;">
-      Masukkan password admin yang Anda simpan di Vercel Environment Variables.
+      Enter the admin password configured in your Vercel Environment Variables.
     </p>
     <form id="adminLoginForm" style="display:grid; gap:0.9rem;">
       <div class="studio-field">
-        <label for="adminPassInput">Password Admin</label>
+        <label for="adminPassInput">Admin Password</label>
         <input
           type="password"
           id="adminPassInput"
@@ -78,8 +77,8 @@ function renderPasswordLogin(onAuthenticated) {
         />
       </div>
       <p id="adminLoginError" style="margin:0; color:var(--accent-coral); font-size:0.84rem; font-weight:700;" hidden></p>
-      <button type="submit" class="btn btn--primary" style="width:100%;">Masuk ke Studio Editor →</button>
-      <a href="./index.html" class="btn btn--secondary btn--sm" style="width:100%;">← Kembali ke Portofolio</a>
+      <button type="submit" class="btn btn--primary" style="width:100%;">Enter Studio Editor →</button>
+      <a href="./index.html" class="btn btn--secondary btn--sm" style="width:100%;">← Back to Portfolio</a>
     </form>
   `;
 
@@ -99,13 +98,13 @@ function renderPasswordLogin(onAuthenticated) {
       });
       const data = await res.json();
       if (!res.ok || !data.authenticated) {
-        errEl.textContent = data.error || 'Password salah.';
+        errEl.textContent = data.error || 'Incorrect password.';
         errEl.hidden = false;
         return;
       }
       await onAuthenticated(true);
     } catch {
-      errEl.textContent = 'Gagal menghubungi server autentikasi Vercel.';
+      errEl.textContent = 'Could not reach the Vercel auth endpoint.';
       errEl.hidden = false;
     }
   });
@@ -127,9 +126,7 @@ async function startStudioWorkspace(showLogout) {
   let appState = await loadPortfolioState(DEFAULT_STATE);
   let saveTimer = null;
 
-  const blogModal = createBlogModal({
-    getAllProjects: () => appState.projects,
-  });
+  const blogModal = createBlogModal();
 
   const studioCtrl = createStudioController({
     getState: () => appState,

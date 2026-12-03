@@ -23,6 +23,49 @@ export function escapeHtml(str = '') {
 }
 
 /* ==========================================================================
+   DARK / LIGHT MODE THEME SWITCH
+   ========================================================================== */
+export function initThemeSwitch() {
+  const btn = document.getElementById('themeSwitchBtn');
+  const iconEl = document.getElementById('themeSwitchIcon');
+  const labelEl = document.getElementById('themeSwitchLabel');
+
+  function applyTheme(theme) {
+    const isDark = theme === 'dark';
+    document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+    if (btn) btn.setAttribute('aria-checked', String(isDark));
+    if (iconEl) iconEl.textContent = isDark ? '☾' : '☀';
+    if (labelEl) labelEl.textContent = isDark ? 'Dark' : 'Light';
+  }
+
+  let initial = 'light';
+  try {
+    const saved = localStorage.getItem('dkv_theme_mode');
+    if (saved === 'dark' || saved === 'light') {
+      initial = saved;
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      initial = 'dark';
+    }
+  } catch {
+    // Ignore storage errors
+  }
+
+  applyTheme(initial);
+
+  btn?.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    const next = current === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try {
+      localStorage.setItem('dkv_theme_mode', next);
+    } catch {
+      // Ignore storage errors
+    }
+    showToast(next === 'dark' ? 'Dark mode enabled' : 'Light mode enabled');
+  });
+}
+
+/* ==========================================================================
    SHARED HEADER, FOOTER, MOBILE NAV, CURSOR & SCROLL REVEAL
    ========================================================================== */
 export function hydrateShellChrome(profile) {
@@ -123,7 +166,7 @@ export function initScrollReveal() {
 /* ==========================================================================
    SHARED BLOG-STYLE PROJECT READER MODAL
    ========================================================================== */
-export function createBlogModal({ getAllProjects }) {
+export function createBlogModal() {
   const modal = document.getElementById('projectModal');
   const modalCloseBtn = document.getElementById('modalCloseBtn');
   const modalTitle = document.getElementById('modalTitle');

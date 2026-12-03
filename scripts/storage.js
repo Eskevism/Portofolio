@@ -164,10 +164,10 @@ export function buildDataJsSource(state, swatches, studioConfig) {
 
   return `/**
  * ============================================================================
- * DATA PORTOFOLIO DKV — Diekspor dari Studio Mode
+ * DKV PORTFOLIO DATA — Exported from Studio Mode
  * ============================================================================
- * Timpa file scripts/data.js di repositori Anda dengan file ini, lalu push ke
- * GitHub untuk auto-deploy di Vercel!
+ * Replace scripts/data.js in your repository with this file, then push to
+ * GitHub to auto-deploy on Vercel!
  * ============================================================================
  */
 

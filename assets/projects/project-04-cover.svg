@@ -11,6 +11,6 @@
   <path d="M460 510C510 560 510 660 460 710C410 660 410 560 460 510Z" fill="#0F9D58" stroke="#16161A" stroke-width="6"/>
   <rect x="880" y="200" width="240" height="46" rx="23" fill="#16161A"/>
   <text x="1000" y="230" text-anchor="middle" fill="#FFFDF8" font-family="monospace" font-size="20" font-weight="700">16:10 · 1600×1000</text>
-  <text x="880" y="315" fill="#16161A" font-family="sans-serif" font-size="36" font-weight="800">PLACEHOLDER KARYA #04</text>
+  <text x="880" y="315" fill="#16161A" font-family="sans-serif" font-size="36" font-weight="800">ARTWORK PLACEHOLDER #04</text>
   <text x="880" y="365" fill="#16161A" font-family="monospace" font-size="21">assets/projects/project-04-cover.svg</text>
 </svg>

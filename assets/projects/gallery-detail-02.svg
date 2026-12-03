@@ -3,8 +3,8 @@
   <rect x="64" y="64" width="1072" height="772" rx="32" fill="#2A4DFF"/>
   <circle cx="360" cy="450" r="220" fill="#B8F35B" stroke="#16161A" stroke-width="8"/>
   <rect x="630" y="150" width="430" height="600" rx="24" fill="#FFFDF8" stroke="#16161A" stroke-width="8"/>
-  <text x="670" y="260" fill="#16161A" font-family="sans-serif" font-size="46" font-weight="800">GALERI DETAIL B</text>
-  <text x="670" y="320" fill="#2A4DFF" font-family="monospace" font-size="24">RASIO 4:3 (1200×900 px)</text>
-  <text x="670" y="420" fill="#16161A" font-family="sans-serif" font-size="32" font-weight="700">Mockup Aplikasi &amp; Cetak</text>
+  <text x="670" y="260" fill="#16161A" font-family="sans-serif" font-size="46" font-weight="800">GALLERY DETAIL B</text>
+  <text x="670" y="320" fill="#2A4DFF" font-family="monospace" font-size="24">RATIO 4:3 (1200×900 px)</text>
+  <text x="670" y="420" fill="#16161A" font-family="sans-serif" font-size="32" font-weight="700">Print &amp; Digital Mockups</text>
   <text x="670" y="475" fill="#5B5B66" font-family="monospace" font-size="20">assets/projects/gallery-detail-02.svg</text>
 </svg>

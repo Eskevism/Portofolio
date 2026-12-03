@@ -1,308 +1,314 @@
 /**
  * ============================================================================
- * DATA PORTOFOLIO DKV — [CUSTOMIZE]
+ * DKV PORTFOLIO DATA — [CUSTOMIZE]
  * ============================================================================
- * Seluruh teks profil, proyek bergaya blog/studi kasus, blok cerita (teks,
- * foto, subjudul, kutipan), eksperimen bento, dan kontak tersimpan di sini.
- *
- * CARA EDIT MUDAH ALA BLOGSPOT:
- * Buka website Anda dengan tambahan `?studio=1` (contoh: website.vercel.app/?studio=1)
- * atau tekan `Ctrl + Shift + E`, atau klik 3x pada logo inisial di pojok kiri atas.
- * Pengunjung biasa TIDAK akan melihat tombol editor apa pun!
+ * Profile details, blog-style case studies, Bento mood swatches, and skills
+ * are managed centrally here. You can also customize everything via `/admin`.
  * ============================================================================
  */
 
 export const STUDIO_CONFIG = {
-  // Default false agar pengunjung publik tidak melihat tombol editor.
+  // Public pages never show editor controls; editing lives on `/admin`.
   showStudioButton: false,
 };
 
 export const PORTFOLIO_PROFILE = {
-  brandMark: 'RA',
-  name: 'Raka Adriansyah',
-  role: 'Desainer Komunikasi Visual',
-  location: 'Bandung, Indonesia',
-  availability: 'Tersedia untuk proyek & kolaborasi',
-  heroHeadlinePrefix: 'Meracik visual yang',
+  brandMark: 'KC',
+  name: 'Kevin Cahya Aryaputra',
+  role: 'Visual Communication Design (DKV)',
+  location: 'Depok, Indonesia',
+  birthDate: '2005-07-29', // YYYY-MM-DD — powers the live age counter
+  availability: 'Open for creative projects & collabs',
+  heroHeadlinePrefix: 'Crafting',
   heroHeadlineHighlight: 'playful',
-  heroHeadlineSuffix: ', berkarakter, & berkesan.',
+  heroHeadlineSuffix: ', bold & expressive visuals.',
   heroDescription:
-    'Halo! Saya desainer DKV yang mengeksplorasi batas antara identitas merek, tipografi ekspresif, desain kemasan, dan pengalaman digital interaktif agar setiap cerita brand terasa hidup.',
+    "Hi, I'm Kevin. A Visual Communication Design (DKV) student at Unindra, class of 2023. I spend most of my time crafting visuals across graphic design, photography, video editing, and motion graphics. Feel free to scroll down and explore my selected works.",
   aboutBio:
-    'Saya Raka Adriansyah, seorang Desainer Komunikasi Visual yang percaya bahwa desain yang baik bukan hanya rapi secara grid, tetapi juga mampu memancing senyum, rasa ingin tahu, dan koneksi emosional dengan audiens.',
-  email: 'halo@raka-dkv.id',
+    "I'm Kevin Cahya Aryaputra, a Visual Communication Design student at Universitas Indraprasta PGRI (Unindra), class of 2023, based in Depok. I love blending graphic design, photography, video editing, and motion graphics into visual stories that feel energetic, tactile, and memorable.",
+  email: 'hello@kevincahya.id',
   whatsappNumber: '6281234567890',
   portrait: {
-    src: './assets/profile/designer-portrait.svg', // [CUSTOMIZE] Rasio 3:4 (900x1200 px)
-    alt: 'Foto profil Raka Adriansyah — Rasio 3:4',
+    src: './assets/profile/designer-portrait.svg', // [CUSTOMIZE] 3:4 Ratio (900x1200 px)
+    alt: 'Portrait of Kevin Cahya Aryaputra — 3:4 Ratio',
   },
   stats: [
-    { number: '4+', label: 'Tahun Berkarya' },
-    { number: '32+', label: 'Proyek Selesai' },
-    { number: '14', label: 'Brand & Kolaborasi' },
+    { number: '2023', label: 'Unindra DKV Batch' },
+    { number: '4', label: 'Core Disciplines' },
   ],
   socials: [
     { label: 'Instagram', url: 'https://instagram.com/' },
     { label: 'Behance', url: 'https://behance.net/' },
-    { label: 'Dribbble', url: 'https://dribbble.com/' },
+    { label: 'YouTube', url: 'https://youtube.com/' },
     { label: 'LinkedIn', url: 'https://linkedin.com/' },
   ],
 };
 
 /**
- * [CUSTOMIZE] Daftar Karya Keseluruhan & Cerita Blog
- * - `featured: true` -> tampil di Carousel Highlight halaman depan (`index.html`)
- * - Semua karya (true & false) -> tampil lengkap di halaman Semua Karya (`works.html`)
+ * [CUSTOMIZE] Works & Blog Case Studies
+ * - `featured: true` -> appears in the Homepage Highlight Carousel (`index.html`)
+ * - All works (`true` & `false`) -> appear in the All Works Archive (`works.html`)
  */
 export const FEATURED_PROJECTS = [
   {
     id: 'kopi-riso',
     featured: true,
     title: 'Kopi Riso Nusantara',
-    category: 'Branding & Packaging',
+    category: 'Graphic Design & Packaging',
     year: '2026',
-    client: 'Riso Roastery Bandung',
-    role: 'Lead Visual Designer & Packaging Illustrator',
+    client: 'Riso Roastery',
+    role: 'Lead Graphic Designer & Packaging Illustrator',
     tools: ['Illustrator', 'Photoshop', 'Risograph Print'],
     cover: './assets/projects/project-01-cover.svg',
     summary:
-      'Identitas visual dan kemasan kopi specialty yang terinspirasi dari tekstur cetak risograph dua warna dan karakter pop-folk lokal.',
+      'A specialty coffee visual identity and packaging system inspired by two-tone risograph print textures and bold local pop-folk forms.',
     blocks: [
       {
         type: 'heading',
-        content: 'Latar Belakang & Tantangan Visual',
+        content: 'Background & Visual Challenge',
       },
       {
         type: 'text',
         content:
-          'Kopi Riso ingin keluar dari estetika kedai kopi monokrom yang terasa terlalu serius dan seragam. Mereka membutuhkan identitas kemasan yang langsung mencuri perhatian di rak specialty coffee sekaligus terasa hangat dan dekat dengan budaya cetak independen di Bandung.',
+          'Kopi Riso wanted to step away from rigid monochrome coffee branding. They needed a packaging system that pops immediately on specialty shelves while celebrating the warmth of independent print culture.',
       },
       {
         type: 'image',
         src: './assets/projects/gallery-detail-01.svg',
-        caption: 'Eksplorasi grid tipografi, palet tinta risograph, dan kode warna per profil sangrai.',
+        caption: 'Typography grid exploration, risograph ink palette, and roast-profile color coding.',
       },
       {
         type: 'quote',
         content:
-          'Alih-alih menyembunyikan ketidaksempurnaan cetak, kami merayakan efek overprint dan grain risograph sebagai ciri khas utama kemasan.',
+          'Instead of hiding print imperfections, we celebrated overprint grain and misaligned ink layers as the signature visual language.',
       },
       {
         type: 'heading',
-        content: 'Sistem Kemasan & Implementasi',
+        content: 'Packaging System & Rollout',
       },
       {
         type: 'text',
         content:
-          'Setiap varian biji kopi diberi kode warna dan ilustrasi karakter geometris yang berbeda. Sistem ini memudahkan barista dan pembeli membedakan profil rasa fruity, nutty, maupun floral hanya dalam sekali lihat.',
+          'Each roast origin received a distinct geometric badge and color pairing, helping baristas and customers spot fruity, nutty, or floral profiles at a single glance.',
       },
       {
         type: 'image',
         src: './assets/projects/gallery-detail-02.svg',
-        caption: 'Mockup pouch 250g dan kartu profil rasa yang dicetak terpisah.',
+        caption: '250g pouch mockup and detachable flavor profile cards.',
       },
     ],
   },
   {
     id: 'festival-aksara',
     featured: true,
-    title: 'Festival Aksara 2026',
-    category: 'Editorial & Visual Identity',
+    title: 'Aksara Festival 2026',
+    category: 'Graphic Design & Editorial',
     year: '2026',
-    client: 'Kolektif Tipografi Nusantara',
+    client: 'Typography Collective',
     role: 'Art Director & Editorial Designer',
-    tools: ['InDesign', 'Glyphs', 'Figma'],
+    tools: ['InDesign', 'Illustrator', 'Figma'],
     cover: './assets/projects/project-02-cover.svg',
     summary:
-      'Sistem identitas pameran tipografi tahunan mencakup poster jalanan, katalog kuratorial, dan wayfinding area pameran.',
+      'Visual identity system for an annual typography exhibition spanning street posters, curatorial catalogs, and exhibition wayfinding.',
     blocks: [
       {
         type: 'heading',
-        content: 'Konsep "Huruf yang Bergerak"',
+        content: 'Concept: "Letters in Motion"',
       },
       {
         type: 'text',
         content:
-          'Festival Aksara mempertemukan desainer huruf, seniman mural, dan penerbit zine. Sistem visualnya dirancang menggunakan modul grid elastis sehingga bentuk huruf bisa merenggang dan beradaptasi ke poster vertikal, tiket masuk, hingga animasi layar panggung.',
+          'Aksara Festival brings together type designers, muralists, and zine publishers. The identity was built on an elastic modular grid so letterforms can stretch and adapt seamlessly across vertical banners, entry passes, and stage loops.',
       },
       {
         type: 'image',
         src: './assets/projects/gallery-detail-02.svg',
-        caption: 'Layout spread katalog kuratorial dan sistem penunjuk arah (wayfinding) pameran.',
+        caption: 'Curatorial catalog spread layout and venue wayfinding system.',
       },
       {
         type: 'text',
         content:
-          'Untuk area luar ruang, kombinasi warna electric cobalt dan acid lime dipilih agar poster tetap terbaca kontras dari jarak 15 meter di tengah keramaian jalan kota.',
+          'For outdoor spaces, electric cobalt and acid lime were paired to guarantee high-contrast legibility from 15 meters away.',
       },
     ],
   },
   {
     id: 'kinetic-labs',
     featured: true,
-    title: 'Kinetic Labs Rebrand',
-    category: 'Motion & 3D System',
+    title: 'Kinetic Labs Showreel',
+    category: 'Motion Graphics & Video',
     year: '2025',
     client: 'Kinetic Creative Studio',
-    role: 'Brand & Motion Designer',
-    tools: ['After Effects', 'Blender', 'Figma'],
+    role: 'Motion Designer & Video Editor',
+    tools: ['After Effects', 'Premiere Pro', 'Blender'],
     cover: './assets/projects/project-03-cover.svg',
     summary:
-      'Penyegaran merek studio kreatif berbasis gerak dengan ikonografi 3D modular, palet neon kontras, dan template motion kit.',
+      'A high-energy motion identity refresh featuring modular 3D shapes, kinetic typography transitions, and rhythmic sound-synced cuts.',
     blocks: [
       {
         type: 'heading',
-        content: 'Identitas yang Tidak Pernah Diam',
+        content: 'An Identity That Never Sits Still',
       },
       {
         type: 'text',
         content:
-          'Studio gerak tidak cocok memakai logo yang kaku. Kami membangun pustaka objek 3D modular—bola, kapsul, dan prisma—yang dapat disusun ulang oleh tim internal menjadi bumper video, aset media sosial, dan ilustrasi presentasi.',
+          'A motion studio deserves more than a static mark. We created a kit of modular 3D primitives—spheres, capsules, and prisms—animated to bounce on beat for showreel bumpers, social reels, and title cards.',
       },
       {
         type: 'image',
         src: './assets/projects/gallery-detail-01.svg',
-        caption: 'Komponen ikon 3D modular dan prinsip timing animasi elastis.',
+        caption: 'Modular 3D icon kit and spring timing curve principles.',
       },
       {
         type: 'quote',
         content:
-          'Panduan merek dibuat interaktif agar desainer baru bisa langsung merasakan ritme pantulan gerak yang menjadi DNA Kinetic Labs.',
+          'Every transition was timed directly to percussion stems so the visuals feel physical and musical.',
       },
     ],
   },
   {
     id: 'nusa-botanika',
     featured: true,
-    title: 'Nusa Botanika Skincare',
-    category: 'Packaging & Illustration',
+    title: 'Nusa Botanika Campaign',
+    category: 'Photography & Art Direction',
     year: '2025',
     client: 'Nusa Botanika Lab',
-    role: 'Packaging & Illustration Lead',
-    tools: ['Procreate', 'Illustrator', 'Dimension'],
+    role: 'Photographer & Retoucher',
+    tools: ['Lightroom', 'Photoshop', 'Illustrator'],
     cover: './assets/projects/project-04-cover.svg',
     summary:
-      'Desain kemasan ramah lingkungan untuk lini perawatan kulit berbahan rempah tropis dengan ilustrasi botani kontemporer.',
+      'Editorial product photography and botanical visual direction highlighting natural tropical ingredients with crisp studio lighting.',
     blocks: [
       {
         type: 'heading',
-        content: 'Botani Tropis Tanpa Klise',
+        content: 'Natural Ingredients in Sharp Focus',
       },
       {
         type: 'text',
         content:
-          'Nusa Botanika ingin menampilkan kekayaan rempah lokal dalam tampilan modern yang bersih. Kami menggambar ulang siluet daun dan akar rempah dengan bentuk tegas di atas kertas daur ulang bertekstur hangat.',
+          'Nusa Botanika wanted their skincare line photographed alongside raw tropical botanicals without looking overly rustic. Using hard sunlit shadows and tactile paper backdrops kept the mood fresh and contemporary.',
       },
       {
         type: 'image',
         src: './assets/projects/gallery-detail-02.svg',
-        caption: 'Detail ilustrasi botani kontemporer dan stempel identitas produk.',
+        caption: 'Studio lighting setup and color-graded product still-life frames.',
       },
     ],
   },
   {
     id: 'suara-kota',
     featured: true,
-    title: 'Suara Kota Campaign',
-    category: 'UI/UX & Campaign',
+    title: 'Suara Kota Docuseries',
+    category: 'Video Editing & Motion',
     year: '2025',
-    client: 'Platform Budaya Urban',
-    role: 'UI Designer & Campaign Visual Lead',
-    tools: ['Figma', 'Illustrator', 'Webflow'],
+    client: 'Urban Culture Platform',
+    role: 'Video Editor & Title Motion Designer',
+    tools: ['Premiere Pro', 'After Effects', 'DaVinci Resolve'],
     cover: './assets/projects/project-05-cover.svg',
     summary:
-      'Antarmuka web interaktif dan kampanye visual untuk peta arsip suara serta cerita ruang publik di lima kota besar.',
+      'Short-form documentary editing and animated lower-thirds capturing street sounds and everyday stories across five Indonesian cities.',
     blocks: [
       {
         type: 'heading',
-        content: 'Zine Digital untuk Ruang Publik',
+        content: 'Editing Rhythm Like a Digital Zine',
       },
       {
         type: 'text',
         content:
-          'Suara Kota merekam bunyi pasar tradisional, stasiun, hingga sudut taman kota. Pengalaman webnya kami rancang menyerupai zine digital penuh stiker penanda lokasi dan kartu cerita berwarna cerah.',
+          'Suara Kota records the textures of traditional markets, commuter stations, and neighborhood parks. The edit pairs rapid J-cut sound bridges with playful paper-cut motion titles.',
       },
       {
         type: 'image',
         src: './assets/projects/gallery-detail-01.svg',
-        caption: 'Sistem pin peta interaktif dan komponen kartu arsip audio.',
+        caption: 'Animated title card templates and DaVinci color grading lookbook.',
       },
     ],
   },
   {
-    id: 'zine-kota-bandung',
+    id: 'zine-kota-depok',
     featured: false,
-    title: 'Zine Kota Bandung #04',
-    category: 'Editorial & Visual Identity',
+    title: 'Street Type Zine #04',
+    category: 'Graphic Design & Editorial',
     year: '2025',
-    client: 'Terbitan Independen',
-    role: 'Editor, Layout & Risograph Printer',
-    tools: ['InDesign', 'Photoshop', 'Risograph MZ'],
+    client: 'Independent Publication',
+    role: 'Photographer, Editor & Layout Designer',
+    tools: ['InDesign', 'Lightroom', 'Photoshop'],
     cover: './assets/projects/project-06-cover.svg',
     summary:
-      'Edisi keempat zine fotografi dan tipografi jalanan Bandung yang dicetak terbatas 150 eksemplar dengan tinta fluorescent.',
+      'A limited-run photography and street typography zine documenting hand-painted banners and storefront signs.',
     blocks: [
       {
         type: 'heading',
-        content: 'Dokumentasi Tipografi Warung & Plang Jalan',
+        content: 'Archiving Hand-Lettered Street Signs',
       },
       {
         type: 'text',
         content:
-          'Zine ini mengumpulkan lebih dari 40 contoh huruf buatan tangan di spanduk pecel lele, bengkel, dan toko buku tua sekitar Jalan Cihapit hingga Braga.',
+          'This issue gathers over 40 photographs of hand-painted food stall banners, repair shop signs, and vintage decals captured on weekend photo walks.',
       },
       {
         type: 'image',
         src: './assets/projects/gallery-detail-02.svg',
-        caption: 'Contoh halaman dalam zine dengan separasi warna fluorescent pink dan ungu.',
+        caption: 'Two-color spread layout featuring bold fluorescent ink accents.',
       },
     ],
   },
   {
-    id: 'pasar-seni-arsip',
+    id: 'pasar-seni-aftermovie',
     featured: false,
-    title: 'Arsip Wayfinding Pasar Seni',
-    category: 'UI/UX & Campaign',
+    title: 'Campus Art Fair Aftermovie',
+    category: 'Video Editing & Motion',
     year: '2024',
-    client: 'Komunitas Seni Ruang Terbuka',
-    role: 'Environmental Graphic Designer',
-    tools: ['Illustrator', 'Figma', 'CAD Sign'],
+    client: 'DKV Student Showcase',
+    role: 'Videographer, Editor & Colorist',
+    tools: ['Premiere Pro', 'After Effects', 'DaVinci Resolve'],
     cover: './assets/projects/project-07-cover.svg',
     summary:
-      'Perancangan sistem penunjuk arah, totem panggung, dan peta lipat saku untuk festival seni akhir pekan.',
+      'Fast-paced event aftermovie combining handheld B-roll, match-cut transitions, and custom animated frame overlays.',
     blocks: [
       {
         type: 'heading',
-        content: 'Navigasi Pengunjung di Area Padat',
+        content: 'Capturing Weekend Exhibition Energy',
       },
       {
         type: 'text',
         content:
-          'Dengan lebih dari 80 stan kreator, pengunjung membutuhkan kode zona berbasis warna dan ikon sederhana agar tidak tersesat saat mencari panggung musik maupun area lokakarya.',
+          'Filmed over two days with a lightweight mirrorless setup, the edit weaves exhibitor interviews, live screen-printing demos, and crowd reactions into a 90-second recap.',
       },
       {
         type: 'image',
         src: './assets/projects/gallery-detail-01.svg',
-        caption: 'Panduan ikonografi zona dan sistem totem modular berbahan kayu lapis.',
+        caption: 'Frame overlay graphics and timeline pacing breakdown.',
       },
     ],
   },
 ];
 
+/**
+ * [CUSTOMIZE] Expanded 12-Color Mood Palette (click any swatch to apply & copy HEX)
+ */
 export const BENTO_SWATCHES = [
   { name: 'Vermilion Pop', color: '#ff5a36' },
   { name: 'Electric Cobalt', color: '#2a4dff' },
   { name: 'Bubblegum Ink', color: '#ff6b9d' },
   { name: 'Botanical Mint', color: '#0f9d58' },
+  { name: 'Cyber Violet', color: '#7c3aed' },
+  { name: 'Solar Tangerine', color: '#f97316' },
+  { name: 'Crimson Punch', color: '#e11d48' },
+  { name: 'Oceanic Teal', color: '#0d9488' },
+  { name: 'Indigo Spark', color: '#4f46e5' },
+  { name: 'Magenta Rush', color: '#d946ef' },
+  { name: 'Cyan Flash', color: '#0284c7' },
+  { name: 'Emerald Pop', color: '#10b981' },
 ];
 
 export const CORE_SKILLS = [
+  'Motion Graphics',
+  'Graphic Design',
+  'Photography',
+  'Video Editing',
   'Brand Identity',
-  'Art Direction',
-  'Editorial Layout',
-  'Packaging Design',
+  'Color Grading',
+  'Visual Storytelling',
   'Kinetic Typography',
-  'UI/UX Visuals',
-  'Custom Illustration',
-  'Motion 2D/3D',
 ];

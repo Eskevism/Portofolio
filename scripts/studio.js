@@ -102,7 +102,7 @@ export function createStudioController({
         f.type.startsWith('image/'),
       );
       if (files.length === 0) {
-        showToast('Drop file gambar (.png, .jpg, .webp, .svg)');
+        showToast('Please drop valid image files (.png, .jpg, .webp, .svg)');
         return;
       }
       await onFiles(multiple ? files : [files[0]]);
@@ -125,7 +125,7 @@ export function createStudioController({
   }
 
   /* ------------------------------------------------------------------------
-     TAB 1: KARYA & BLOG STORY EDITOR
+     TAB 1: WORKS & BLOG STORY EDITOR
      ------------------------------------------------------------------------ */
   function renderProjectsTab(state) {
     const project = state.projects[selectedProjectIndex];
@@ -134,11 +134,11 @@ export function createStudioController({
       <div class="studio-grid">
         <aside class="studio-panel">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
-            <strong style="font-family:var(--font-display);">Daftar Karya (${state.projects.length})</strong>
-            <button type="button" class="btn btn--primary btn--sm" id="addProjectBtn">+ Karya</button>
+            <strong style="font-family:var(--font-display);">Works List (${state.projects.length})</strong>
+            <button type="button" class="btn btn--primary btn--sm" id="addProjectBtn">+ New Work</button>
           </div>
           <p style="margin:0.45rem 0 0; font-size:0.78rem; color:var(--ink-secondary);">
-            Drag ⋮⋮ untuk ubah urutan slide carousel.
+            Drag ⋮⋮ to reorder slides &amp; archive position.
           </p>
           <div class="studio-project-list" id="studioProjectList">
             ${state.projects
@@ -149,12 +149,12 @@ export function createStudioController({
                     data-proj-idx="${idx}"
                     draggable="true"
                   >
-                    <span class="drag-handle" title="Seret untuk urutkan">⋮⋮</span>
-                    <span class="studio-project-item__star" title="${p.featured !== false ? 'Tampil di Highlight Depan' : 'Hanya di Halaman Semua Karya'}">${p.featured !== false ? '★' : '☆'}</span>
+                    <span class="drag-handle" title="Drag to reorder">⋮⋮</span>
+                    <span class="studio-project-item__star" title="${p.featured !== false ? 'Shown in Homepage Highlights' : 'Archive Only'}">${p.featured !== false ? '★' : '☆'}</span>
                     <span class="studio-project-item__title">${escapeHtml(p.title)}</span>
                     ${
                       state.projects.length > 1
-                        ? `<button type="button" class="icon-btn icon-btn--danger" data-delete-proj="${idx}" aria-label="Hapus karya">✕</button>`
+                        ? `<button type="button" class="icon-btn icon-btn--danger" data-delete-proj="${idx}" aria-label="Delete work">✕</button>`
                         : ''
                     }
                   </div>
@@ -168,47 +168,45 @@ export function createStudioController({
           ${
             project
               ? renderProjectEditorHTML(project)
-              : '<p>Belum ada karya. Klik "+ Karya" untuk mulai.</p>'
+              : '<p>No works yet. Click "+ New Work" to start.</p>'
           }
         </section>
       </div>
     `;
 
-    // Add new project
     studioBody.querySelector('#addProjectBtn')?.addEventListener('click', () => {
-      const id = `karya-${Date.now()}`;
+      const id = `work-${Date.now()}`;
       state.projects.unshift({
         id,
         featured: true,
-        title: 'Karya Baru Tanpa Judul',
-        category: 'Branding & Visual',
+        title: 'Untitled New Work',
+        category: 'Motion Graphics',
         year: String(new Date().getFullYear()),
-        client: 'Klien / Eksplorasi Pribadi',
-        role: 'Visual Designer',
-        tools: ['Figma', 'Illustrator'],
+        client: 'Personal Exploration',
+        role: 'Motion & Graphic Designer',
+        tools: ['After Effects', 'Illustrator'],
         cover: './assets/projects/project-01-cover.svg',
-        summary: 'Ringkasan singkat karya yang tampil di kartu carousel.',
+        summary: 'Short project summary displayed on the carousel and archive card.',
         blocks: [
-          { type: 'heading', content: 'Cerita di Balik Proyek' },
+          { type: 'heading', content: 'Behind the Project' },
           {
             type: 'text',
             content:
-              'Tulis proses kreatif, tantangan desain, dan solusi visual yang Anda bangun di sini.',
+              'Write your creative process, visual challenges, and final outcome here.',
           },
           {
             type: 'image',
             src: './assets/projects/gallery-detail-01.svg',
-            caption: 'Drag & drop foto karya Anda ke kotak ini.',
+            caption: 'Drag & drop your artwork photo into this dropzone.',
           },
         ],
       });
       selectedProjectIndex = 0;
       commitState(state, { rerenderPage: true });
       render();
-      showToast('Karya baru ditambahkan! Mulai tulis cerita atau drop foto.');
+      showToast('New work added! Start writing or drop photos.');
     });
 
-    // Select, delete & drag-reorder projects
     let draggedProjIdx = null;
     studioBody.querySelectorAll('.studio-project-item').forEach((item) => {
       const idx = Number(item.dataset.projIdx);
@@ -239,7 +237,7 @@ export function createStudioController({
         draggedProjIdx = null;
         commitState(state, { rerenderPage: true });
         render();
-        showToast('Urutan proyek diperbarui!');
+        showToast('Work order updated!');
       });
     });
 
@@ -251,7 +249,7 @@ export function createStudioController({
         selectedProjectIndex = Math.max(0, selectedProjectIndex - 1);
         commitState(state, { rerenderPage: true });
         render();
-        showToast('Karya dihapus.');
+        showToast('Work deleted.');
       });
     });
 
@@ -265,68 +263,68 @@ export function createStudioController({
     return `
       <div class="studio-form-grid">
         <div class="studio-field">
-          <label for="edTitle">Judul Karya</label>
+          <label for="edTitle">Project Title</label>
           <input class="studio-input" id="edTitle" value="${escapeHtml(project.title)}" />
         </div>
         <div class="studio-field">
-          <label for="edCategory">Kategori</label>
+          <label for="edCategory">Category</label>
           <input class="studio-input" id="edCategory" value="${escapeHtml(project.category)}" />
         </div>
         <div class="studio-field">
-          <label for="edClient">Klien</label>
+          <label for="edClient">Client</label>
           <input class="studio-input" id="edClient" value="${escapeHtml(project.client)}" />
         </div>
         <div class="studio-field">
-          <label for="edYear">Tahun</label>
+          <label for="edYear">Year</label>
           <input class="studio-input" id="edYear" value="${escapeHtml(project.year)}" />
         </div>
         <div class="studio-field">
-          <label for="edRole">Peran Pengerjaan</label>
+          <label for="edRole">Role</label>
           <input class="studio-input" id="edRole" value="${escapeHtml(project.role)}" />
         </div>
         <div class="studio-field">
-          <label for="edTools">Tools (pisahkan koma)</label>
+          <label for="edTools">Tools (comma separated)</label>
           <input class="studio-input" id="edTools" value="${escapeHtml((project.tools || []).join(', '))}" />
         </div>
         <div class="studio-field studio-field--full">
           <label class="studio-toggle-row" for="edFeatured">
-            <span>★ Tampilkan di Carousel Highlight Halaman Depan (selain di Halaman Semua Karya)</span>
+            <span>★ Feature in Homepage Highlight Carousel (in addition to All Works page)</span>
             <input type="checkbox" id="edFeatured" ${project.featured !== false ? 'checked' : ''} />
           </label>
         </div>
         <div class="studio-field studio-field--full">
-          <label for="edSummary">Ringkasan Kartu Carousel</label>
+          <label for="edSummary">Card Summary</label>
           <textarea class="studio-textarea" id="edSummary" style="min-height:66px;">${escapeHtml(project.summary)}</textarea>
         </div>
         <div class="studio-field studio-field--full">
-          <label>Cover Karya (Rasio 16:10 — Drag &amp; Drop Foto di Sini)</label>
+          <label>Cover Image (16:10 Ratio — Drag &amp; Drop Here)</label>
           <div class="studio-dropzone" id="coverDropzone">
             <img class="studio-dropzone__preview" src="${escapeHtml(project.cover)}" alt="Cover preview" />
-            <div class="studio-dropzone__hint">Seret &amp; lepas gambar ke sini, atau klik untuk pilih file</div>
-            <div class="studio-dropzone__sub">Otomatis dikompres agar ringan di Vercel</div>
+            <div class="studio-dropzone__hint">Drag &amp; drop an image here, or click to browse</div>
+            <div class="studio-dropzone__sub">Automatically compressed for fast Vercel loading</div>
           </div>
         </div>
       </div>
 
-      <hr style="border:none; border-top:1px solid rgba(20,20,24,0.12); margin:1.25rem 0;" />
+      <hr style="border:none; border-top:1px solid rgba(128,128,140,0.24); margin:1.25rem 0;" />
 
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.6rem; margin-bottom:0.85rem;">
         <div>
-          <strong style="font-family:var(--font-display); font-size:1.08rem;">Isi Cerita Blog (${blocks.length} Blok)</strong>
+          <strong style="font-family:var(--font-display); font-size:1.08rem;">Blog Story Blocks (${blocks.length})</strong>
           <p style="margin:0.15rem 0 0; font-size:0.8rem; color:var(--ink-secondary);">
-            Susun narasi dan foto sesuka hati. Drag ⋮⋮ untuk tukar posisi blok!
+            Build your case study freely. Drag ⋮⋮ to reorder blocks!
           </p>
         </div>
         <div class="story-builder-toolbar" style="margin:0;">
-          <button type="button" class="btn btn--secondary btn--sm" data-add-block="heading">+ Subjudul</button>
-          <button type="button" class="btn btn--secondary btn--sm" data-add-block="text">+ Paragraf</button>
-          <button type="button" class="btn btn--secondary btn--sm" data-add-block="image">+ Foto</button>
-          <button type="button" class="btn btn--secondary btn--sm" data-add-block="quote">+ Kutipan</button>
+          <button type="button" class="btn btn--secondary btn--sm" data-add-block="heading">+ Heading</button>
+          <button type="button" class="btn btn--secondary btn--sm" data-add-block="text">+ Paragraph</button>
+          <button type="button" class="btn btn--secondary btn--sm" data-add-block="image">+ Photo</button>
+          <button type="button" class="btn btn--secondary btn--sm" data-add-block="quote">+ Quote</button>
         </div>
       </div>
 
       <div class="studio-dropzone" id="multiPhotoDropzone" style="margin-bottom:1rem; padding:0.85rem;">
-        <div class="studio-dropzone__hint">📸 Drag &amp; Drop 1 atau banyak foto sekaligus ke sini untuk langsung jadi blok foto blog!</div>
+        <div class="studio-dropzone__hint">📸 Drag &amp; Drop one or multiple photos here to append them directly to your story!</div>
       </div>
 
       <div class="story-blocks-list" id="storyBlocksList">
@@ -337,10 +335,10 @@ export function createStudioController({
 
   function renderBlockEditorHTML(block, idx, total) {
     const labels = {
-      heading: 'Subjudul',
-      text: 'Paragraf Cerita',
-      image: 'Foto & Caption',
-      quote: 'Kutipan / Highlight',
+      heading: 'Heading',
+      text: 'Paragraph',
+      image: 'Photo & Caption',
+      quote: 'Quote / Highlight',
     };
 
     let bodyHtml = '';
@@ -351,7 +349,7 @@ export function createStudioController({
           data-block-field="content"
           data-block-idx="${idx}"
           value="${escapeHtml(block.content || '')}"
-          placeholder="Tulis subjudul bagian..."
+          placeholder="Enter section heading..."
         />
       `;
     } else if (block.type === 'text' || block.type === 'quote') {
@@ -360,21 +358,21 @@ export function createStudioController({
           class="studio-textarea"
           data-block-field="content"
           data-block-idx="${idx}"
-          placeholder="Tulis cerita atau kutipan..."
+          placeholder="Write your story or quote..."
         >${escapeHtml(block.content || '')}</textarea>
       `;
     } else if (block.type === 'image') {
       bodyHtml = `
         <div class="studio-dropzone" data-block-dropzone="${idx}">
-          <img class="studio-dropzone__preview" src="${escapeHtml(block.src || './assets/projects/gallery-detail-01.svg')}" alt="Preview blok foto" />
-          <div class="studio-dropzone__hint">Drag &amp; drop foto baru atau klik untuk ganti gambar</div>
+          <img class="studio-dropzone__preview" src="${escapeHtml(block.src || './assets/projects/gallery-detail-01.svg')}" alt="Block photo preview" />
+          <div class="studio-dropzone__hint">Drag &amp; drop a new photo or click to replace</div>
         </div>
         <input
           class="studio-input"
           data-block-field="caption"
           data-block-idx="${idx}"
           value="${escapeHtml(block.caption || '')}"
-          placeholder="Tulis keterangan / caption foto..."
+          placeholder="Write photo caption..."
         />
       `;
     }
@@ -383,13 +381,13 @@ export function createStudioController({
       <div class="story-block-editor" data-block-row="${idx}">
         <div class="story-block-editor__head">
           <div style="display:flex; align-items:center; gap:0.5rem;">
-            <span class="drag-handle" data-block-handle="${idx}" title="Seret untuk pindahkan posisi">⋮⋮</span>
+            <span class="drag-handle" data-block-handle="${idx}" title="Drag to reorder">⋮⋮</span>
             <span class="story-block-editor__kind">${labels[block.type] || block.type}</span>
           </div>
           <div style="display:flex; gap:0.35rem;">
-            <button type="button" class="icon-btn" data-move-block="${idx}" data-dir="-1" ${idx === 0 ? 'disabled' : ''} aria-label="Pindah naik">↑</button>
-            <button type="button" class="icon-btn" data-move-block="${idx}" data-dir="1" ${idx === total - 1 ? 'disabled' : ''} aria-label="Pindah turun">↓</button>
-            <button type="button" class="icon-btn icon-btn--danger" data-del-block="${idx}" aria-label="Hapus blok">✕</button>
+            <button type="button" class="icon-btn" data-move-block="${idx}" data-dir="-1" ${idx === 0 ? 'disabled' : ''} aria-label="Move up">↑</button>
+            <button type="button" class="icon-btn" data-move-block="${idx}" data-dir="1" ${idx === total - 1 ? 'disabled' : ''} aria-label="Move down">↓</button>
+            <button type="button" class="icon-btn icon-btn--danger" data-del-block="${idx}" aria-label="Delete block">✕</button>
           </div>
         </div>
         ${bodyHtml}
@@ -412,7 +410,7 @@ export function createStudioController({
       const sidebarTitle = studioBody.querySelector(
         `.studio-project-item[data-proj-idx="${selectedProjectIndex}"] .studio-project-item__title`,
       );
-      if (sidebarTitle) sidebarTitle.textContent = val || 'Tanpa Judul';
+      if (sidebarTitle) sidebarTitle.textContent = val || 'Untitled';
     });
     bindField('edCategory', (val) => (project.category = val));
     bindField('edClient', (val) => (project.client = val));
@@ -435,12 +433,11 @@ export function createStudioController({
       commitState(state, { rerenderPage: true });
       showToast(
         project.featured
-          ? 'Ditampilkan di Highlight Depan & Halaman Semua Karya!'
-          : 'Dipindahkan ke arsip Halaman Semua Karya saja.',
+          ? 'Shown in Homepage Highlights & All Works!'
+          : 'Moved to All Works archive only.',
       );
     });
 
-    // Cover image dropzone
     bindDropzone(studioBody.querySelector('#coverDropzone'), {
       multiple: false,
       onFiles: async ([file]) => {
@@ -448,14 +445,13 @@ export function createStudioController({
           project.cover = await compressImageFile(file);
           commitState(state, { rerenderPage: true });
           render();
-          showToast('Cover proyek diperbarui!');
+          showToast('Project cover updated!');
         } catch (err) {
           showToast(err.message);
         }
       },
     });
 
-    // Multi-photo dropzone for instant blog image blocks
     bindDropzone(studioBody.querySelector('#multiPhotoDropzone'), {
       multiple: true,
       onFiles: async (files) => {
@@ -467,7 +463,7 @@ export function createStudioController({
             project.blocks.push({
               type: 'image',
               src: dataUrl,
-              caption: cleanName || 'Dokumentasi visual karya',
+              caption: cleanName || 'Project visual documentation',
             });
           } catch {
             // Skip invalid image
@@ -475,26 +471,25 @@ export function createStudioController({
         }
         commitState(state, { rerenderPage: true });
         render();
-        showToast(`${files.length} foto ditambahkan ke cerita blog!`);
+        showToast(`${files.length} photo(s) added to story!`);
       },
     });
 
-    // Add block buttons
     studioBody.querySelectorAll('[data-add-block]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const type = btn.dataset.addBlock;
         project.blocks = project.blocks || [];
         if (type === 'heading') {
-          project.blocks.push({ type: 'heading', content: 'Subjudul Cerita Baru' });
+          project.blocks.push({ type: 'heading', content: 'New Section Heading' });
         } else if (type === 'text') {
-          project.blocks.push({ type: 'text', content: 'Tulis cerita proses kreatif Anda di sini...' });
+          project.blocks.push({ type: 'text', content: 'Write your creative process here...' });
         } else if (type === 'quote') {
-          project.blocks.push({ type: 'quote', content: 'Kutipan atau insight penting dari proyek ini.' });
+          project.blocks.push({ type: 'quote', content: 'Key insight or highlight from this project.' });
         } else if (type === 'image') {
           project.blocks.push({
             type: 'image',
             src: './assets/projects/gallery-detail-01.svg',
-            caption: 'Keterangan gambar proyek',
+            caption: 'Image caption',
           });
         }
         commitState(state, { rerenderPage: true });
@@ -502,7 +497,6 @@ export function createStudioController({
       });
     });
 
-    // Block text inputs
     studioBody.querySelectorAll('[data-block-field]').forEach((input) => {
       input.addEventListener('input', () => {
         const bIdx = Number(input.dataset.blockIdx);
@@ -514,7 +508,6 @@ export function createStudioController({
       });
     });
 
-    // Per-block image dropzones
     studioBody.querySelectorAll('[data-block-dropzone]').forEach((zone) => {
       const bIdx = Number(zone.dataset.blockDropzone);
       bindDropzone(zone, {
@@ -524,7 +517,7 @@ export function createStudioController({
             project.blocks[bIdx].src = await compressImageFile(file);
             commitState(state, { rerenderPage: false });
             render();
-            showToast('Foto blok diperbarui!');
+            showToast('Block photo updated!');
           } catch (err) {
             showToast(err.message);
           }
@@ -532,7 +525,6 @@ export function createStudioController({
       });
     });
 
-    // Move & Delete block buttons
     studioBody.querySelectorAll('[data-move-block]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const idx = Number(btn.dataset.moveBlock);
@@ -555,7 +547,6 @@ export function createStudioController({
       });
     });
 
-    // Drag & drop reorder for story blocks (only activates via drag handle so typing stays smooth)
     let draggedBlockIdx = null;
     studioBody.querySelectorAll('.story-block-editor').forEach((row) => {
       const idx = Number(row.dataset.blockRow);
@@ -589,66 +580,70 @@ export function createStudioController({
           draggedBlockIdx = null;
           commitState(state, { rerenderPage: false });
           render();
-          showToast('Urutan blok cerita diubah!');
+          showToast('Story block order updated!');
         }
       });
     });
   }
 
   /* ------------------------------------------------------------------------
-     TAB 2: PROFIL & HERO EDITOR
+     TAB 2: PROFILE & HERO EDITOR
      ------------------------------------------------------------------------ */
   function renderProfileTab(state) {
     const p = state.profile;
     studioBody.innerHTML = `
       <div class="studio-panel" style="max-width:860px; margin-inline:auto;">
-        <h3 style="margin-top:0; font-family:var(--font-display);">Edit Profil, Hero &amp; Kontak</h3>
+        <h3 style="margin-top:0; font-family:var(--font-display);">Edit Profile, Hero &amp; Contact</h3>
         <div class="studio-form-grid">
           <div class="studio-field">
-            <label for="profName">Nama Desainer</label>
+            <label for="profName">Full Name</label>
             <input class="studio-input" id="profName" value="${escapeHtml(p.name)}" />
           </div>
           <div class="studio-field">
-            <label for="profMark">Inisial Badge</label>
+            <label for="profMark">Badge Initials</label>
             <input class="studio-input" id="profMark" maxlength="4" value="${escapeHtml(p.brandMark)}" />
           </div>
           <div class="studio-field">
-            <label for="profRole">Peran / Gelar</label>
+            <label for="profRole">Role / Major</label>
             <input class="studio-input" id="profRole" value="${escapeHtml(p.role)}" />
           </div>
           <div class="studio-field">
-            <label for="profLocation">Lokasi</label>
+            <label for="profLocation">Location</label>
             <input class="studio-input" id="profLocation" value="${escapeHtml(p.location)}" />
           </div>
           <div class="studio-field">
-            <label for="profEmail">Email Kontak</label>
+            <label for="profBirthDate">Birthdate (Live Age)</label>
+            <input class="studio-input" id="profBirthDate" type="date" value="${escapeHtml(p.birthDate || '2005-07-29')}" />
+          </div>
+          <div class="studio-field">
+            <label for="profEmail">Contact Email</label>
             <input class="studio-input" id="profEmail" value="${escapeHtml(p.email)}" />
           </div>
           <div class="studio-field">
-            <label for="profWa">Nomor WhatsApp (628xxx)</label>
+            <label for="profWa">WhatsApp Number (628xxx)</label>
             <input class="studio-input" id="profWa" value="${escapeHtml(p.whatsappNumber)}" />
           </div>
           <div class="studio-field">
-            <label for="profHighlight">Kata Sorotan Hero</label>
+            <label for="profHighlight">Hero Highlight Word</label>
             <input class="studio-input" id="profHighlight" value="${escapeHtml(p.heroHeadlineHighlight)}" />
           </div>
-          <div class="studio-field">
-            <label for="profAvail">Status Ketersediaan</label>
+          <div class="studio-field studio-field--full">
+            <label for="profAvail">Availability Status</label>
             <input class="studio-input" id="profAvail" value="${escapeHtml(p.availability)}" />
           </div>
           <div class="studio-field studio-field--full">
-            <label for="profHeroDesc">Deskripsi Hero</label>
+            <label for="profHeroDesc">Hero Description</label>
             <textarea class="studio-textarea" id="profHeroDesc">${escapeHtml(p.heroDescription)}</textarea>
           </div>
           <div class="studio-field studio-field--full">
-            <label for="profBio">Bio Bagian Tentang Saya</label>
+            <label for="profBio">About Bio</label>
             <textarea class="studio-textarea" id="profBio">${escapeHtml(p.aboutBio)}</textarea>
           </div>
           <div class="studio-field studio-field--full">
-            <label>Foto Profil Desainer (Rasio 3:4 — Drag &amp; Drop)</label>
+            <label>Portrait Photo (3:4 Ratio — Drag &amp; Drop)</label>
             <div class="studio-dropzone" id="portraitDropzone">
-              <img class="studio-dropzone__preview" style="max-width:220px; margin-inline:auto;" src="${escapeHtml(p.portrait.src)}" alt="Preview foto profil" />
-              <div class="studio-dropzone__hint">Drag &amp; drop foto profil baru atau klik di sini</div>
+              <img class="studio-dropzone__preview" style="max-width:220px; margin-inline:auto;" src="${escapeHtml(p.portrait.src)}" alt="Portrait preview" />
+              <div class="studio-dropzone__hint">Drag &amp; drop a portrait photo or click here</div>
             </div>
           </div>
         </div>
@@ -666,6 +661,7 @@ export function createStudioController({
     bindProf('profMark', 'brandMark');
     bindProf('profRole', 'role');
     bindProf('profLocation', 'location');
+    bindProf('profBirthDate', 'birthDate');
     bindProf('profEmail', 'email');
     bindProf('profWa', 'whatsappNumber');
     bindProf('profHighlight', 'heroHeadlineHighlight');
@@ -680,7 +676,7 @@ export function createStudioController({
           state.profile.portrait.src = await compressImageFile(file, 1000);
           commitState(state, { rerenderPage: true });
           render();
-          showToast('Foto profil diperbarui!');
+          showToast('Portrait photo updated!');
         } catch (err) {
           showToast(err.message);
         }
@@ -689,29 +685,29 @@ export function createStudioController({
   }
 
   /* ------------------------------------------------------------------------
-     TAB 3: BENTO & FOTO EKSPERIMEN
+     TAB 3: BENTO & MEDIA
      ------------------------------------------------------------------------ */
   function renderBentoTab(state) {
     studioBody.innerHTML = `
       <div class="studio-panel" style="max-width:860px; margin-inline:auto;">
-        <h3 style="margin-top:0; font-family:var(--font-display);">Kustomisasi Foto Bento &amp; Keahlian</h3>
+        <h3 style="margin-top:0; font-family:var(--font-display);">Customize Bento Photos &amp; Skills</h3>
         <div class="studio-form-grid">
           <div class="studio-field">
-            <label>Poster Lab Bento (Rasio 4:5)</label>
+            <label>Bento Poster Lab (4:5 Ratio)</label>
             <div class="studio-dropzone" id="bentoPosterDropzone">
-              <img class="studio-dropzone__preview" src="${escapeHtml(state.bento.posterImage)}" alt="Preview poster bento" />
+              <img class="studio-dropzone__preview" src="${escapeHtml(state.bento.posterImage)}" alt="Bento poster preview" />
               <div class="studio-dropzone__hint">Drag &amp; drop poster (4:5)</div>
             </div>
           </div>
           <div class="studio-field">
-            <label>Visual Lab Persegi (Rasio 1:1)</label>
+            <label>Bento Square Visual (1:1 Ratio)</label>
             <div class="studio-dropzone" id="bentoSquareDropzone">
-              <img class="studio-dropzone__preview" src="${escapeHtml(state.bento.squareImage)}" alt="Preview persegi bento" />
-              <div class="studio-dropzone__hint">Drag &amp; drop karya persegi (1:1)</div>
+              <img class="studio-dropzone__preview" src="${escapeHtml(state.bento.squareImage)}" alt="Bento square preview" />
+              <div class="studio-dropzone__hint">Drag &amp; drop square artwork (1:1)</div>
             </div>
           </div>
           <div class="studio-field studio-field--full">
-            <label for="bentoSkillsInput">Daftar Keahlian (pisahkan koma)</label>
+            <label for="bentoSkillsInput">Skills List (comma separated)</label>
             <input class="studio-input" id="bentoSkillsInput" value="${escapeHtml(state.bento.skills.join(', '))}" />
           </div>
         </div>
@@ -724,7 +720,7 @@ export function createStudioController({
         state.bento.posterImage = await compressImageFile(file, 1000);
         commitState(state, { rerenderPage: true });
         render();
-        showToast('Poster Bento diperbarui!');
+        showToast('Bento poster updated!');
       },
     });
 
@@ -734,7 +730,7 @@ export function createStudioController({
         state.bento.squareImage = await compressImageFile(file, 1000);
         commitState(state, { rerenderPage: true });
         render();
-        showToast('Gambar Bento 1:1 diperbarui!');
+        showToast('Bento 1:1 visual updated!');
       },
     });
 
@@ -747,9 +743,6 @@ export function createStudioController({
     });
   }
 
-  /* ------------------------------------------------------------------------
-     TOP BAR ACTIONS
-     ------------------------------------------------------------------------ */
   tabBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       activeTab = btn.dataset.studioTab;
@@ -775,14 +768,14 @@ export function createStudioController({
   exportBtn?.addEventListener('click', () => {
     const code = buildDataJsSource(getState(), swatches, studioConfig);
     triggerDownload('data.js', code);
-    showToast('File data.js diunduh! Timpa ke folder scripts/data.js lalu push ke GitHub/Vercel.');
+    showToast('data.js downloaded! Replace scripts/data.js and push to GitHub/Vercel.');
   });
 
   resetBtn?.addEventListener('click', async () => {
     await onResetDefaults();
     selectedProjectIndex = 0;
     render();
-    showToast('Konten dikembalikan ke template awal.');
+    showToast('Restored to default template.');
   });
 
   return { open, close };
