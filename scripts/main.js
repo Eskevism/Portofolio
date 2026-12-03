@@ -88,6 +88,7 @@ function hydrateProfileAndBento() {
   document.getElementById('heroSuffix').textContent = p.heroHeadlineSuffix;
   document.getElementById('heroDesc').textContent = p.heroDescription;
   document.getElementById('aboutBioText').textContent = p.aboutBio;
+  document.getElementById('portraitLocationBadge').textContent = `✦ Based in ${p.location.split(',')[0]}`;
 
   const allWorksCountBtn = document.getElementById('allWorksCountBtn');
   if (allWorksCountBtn) {
@@ -100,13 +101,44 @@ function hydrateProfileAndBento() {
     portraitImg.alt = p.portrait.alt || `Portrait of ${p.name}`;
   }
 
-  startLiveAgeTicker(p.birthDate || '2005-07-29');
+  const bentoPosterImg = document.getElementById('bentoPosterImg');
+  if (bentoPosterImg) bentoPosterImg.src = appState.bento.posterImage;
+
+  const bentoSquareImg = document.getElementById('bentoSquareImg');
+  if (bentoSquareImg) bentoSquareImg.src = appState.bento.squareImage;
 
   const skillCloud = document.getElementById('skillCloud');
   if (skillCloud) {
     skillCloud.innerHTML = appState.bento.skills
       .map((skill) => `<span class="skill-pill">${escapeHtml(skill)}</span>`)
       .join('');
+  }
+
+  const statsContainer = document.getElementById('aboutStats');
+  if (statsContainer) {
+    const birthDate = p.birthDate || '2005-07-29';
+    const liveAgeBox = `
+      <div class="stat-box">
+        <span class="stat-box__num" id="liveAgeYears">-- y.o.</span>
+        <span class="stat-box__label">Born Jul 29, 2005</span>
+        <span class="stat-box__sub" id="liveAgeTicker">--d --h --m --s</span>
+      </div>
+    `;
+
+    const extraStatsHtml = p.stats
+      .slice(0, 2)
+      .map(
+        (stat) => `
+          <div class="stat-box">
+            <span class="stat-box__num">${escapeHtml(stat.number)}</span>
+            <span class="stat-box__label">${escapeHtml(stat.label)}</span>
+          </div>
+        `,
+      )
+      .join('');
+
+    statsContainer.innerHTML = liveAgeBox + extraStatsHtml;
+    startLiveAgeTicker(birthDate);
   }
 
   const socialRow = document.getElementById('socialRow');
@@ -172,25 +204,26 @@ function initHeroStage() {
   });
 
   if (shuffleBtn) {
-    const accents = [
-      { accent: '#ff5a36', name: 'Vermilion Pop' },
-      { accent: '#2a4dff', name: 'Electric Cobalt' },
-      { accent: '#ff6b9d', name: 'Bubblegum Ink' },
-      { accent: '#0f9d58', name: 'Botanical Mint' },
-      { accent: '#7c3aed', name: 'Cyber Violet' },
+    const vibes = [
+      { accent: '#ff5a36', title: 'DKV Studio Play', sub: 'Design · Photo · Video · Motion' },
+      { accent: '#2a4dff', title: 'Grid & Rhythm', sub: 'Graphic Design & Editorial Craft' },
+      { accent: '#ff6b9d', title: 'Frame by Frame', sub: 'Motion Graphics & Video Cuts' },
+      { accent: '#0f9d58', title: 'Light & Lens', sub: 'Photography & Visual Storytelling' },
     ];
     let vibeIndex = 0;
 
     shuffleBtn.addEventListener('click', () => {
-      vibeIndex = (vibeIndex + 1) % accents.length;
-      const next = accents[vibeIndex];
+      vibeIndex = (vibeIndex + 1) % vibes.length;
+      const next = vibes[vibeIndex];
       document.documentElement.style.setProperty('--active-accent', next.accent);
       try {
         localStorage.setItem('dkv_active_accent', next.accent);
       } catch {
         // Ignore storage errors
       }
-      showToast(`Accent switched to ${next.name}`);
+      card.querySelector('.hero-card-3d__title').textContent = next.title;
+      card.querySelector('.hero-card-3d__sub').textContent = next.sub;
+      showToast(`Vibe switched to ${next.title}`);
     });
   }
 }
@@ -378,7 +411,7 @@ function initBentoGrid() {
   const typoWord = document.getElementById('typoWord');
   const typoSlider = document.getElementById('typoSpacingSlider');
   const cycleWordBtn = document.getElementById('cycleWordBtn');
-  const words = ['PURPOSE!', 'VISUALS', 'CRAFT', 'MOTION', 'DESIGN'];
+  const words = ['MOTION!', 'DESIGN', 'PHOTO', 'FRAME', 'RHYTHM'];
   let wordIdx = 0;
 
   if (typoWord && typoSlider) {
@@ -453,55 +486,25 @@ function initBentoGrid() {
   }
 
   const stampPad = document.getElementById('stampPad');
-  const stampPadHint = document.getElementById('stampPadHint');
-  const cycleStickerPackBtn = document.getElementById('cycleStickerPackBtn');
-  const stickerPackNameEl = document.getElementById('stickerPackName');
-  const clearStampsBtn = document.getElementById('clearStampsBtn');
-
-  const stickerPacks = [
-    { name: 'Studio Sparks', items: ['✦', '★', '✸', '◈', '⚡', '✿'] },
-    { name: 'Playful Faces', items: ['☺', '☻', '✌', '♡', '☀', '☾'] },
-    { name: 'Type Marks', items: ['&', '?', '!', '#', '%', '@'] },
-    { name: 'All Mix', items: ['✦', '★', '☺', '✌', '&', '⚡', '✿', '♡'] },
-  ];
-  let packIdx = 0;
+  const stamps = ['✦', '★', '☺', '✿', '⚡', '◈', '✸'];
   const stampColors = ['#ff5a36', '#2a4dff', '#ff6b9d', '#0f9d58', '#7c3aed'];
-
-  if (cycleStickerPackBtn && stickerPackNameEl) {
-    cycleStickerPackBtn.addEventListener('click', () => {
-      packIdx = (packIdx + 1) % stickerPacks.length;
-      stickerPackNameEl.textContent = stickerPacks[packIdx].name;
-      showToast(`Sticker pack: ${stickerPacks[packIdx].name}`);
-    });
-  }
-
-  if (clearStampsBtn && stampPad) {
-    clearStampsBtn.addEventListener('click', () => {
-      stampPad.querySelectorAll('.stamp-item').forEach((el) => el.remove());
-      if (stampPadHint) stampPadHint.hidden = false;
-      showToast('Sticker board cleared!');
-    });
-  }
 
   if (stampPad) {
     stampPad.addEventListener('click', (e) => {
       const rect = stampPad.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
-      const pool = stickerPacks[packIdx].items;
-
-      if (stampPadHint) stampPadHint.hidden = true;
 
       const stamp = document.createElement('span');
       stamp.className = 'stamp-item';
-      stamp.textContent = pool[Math.floor(Math.random() * pool.length)];
+      stamp.textContent = stamps[Math.floor(Math.random() * stamps.length)];
       stamp.style.left = `${x}px`;
       stamp.style.top = `${y}px`;
       stamp.style.color = stampColors[Math.floor(Math.random() * stampColors.length)];
       stamp.style.setProperty('--rot', `${Math.round(Math.random() * 44 - 22)}deg`);
 
       const existingStamps = stampPad.querySelectorAll('.stamp-item');
-      if (existingStamps.length >= 28) existingStamps[0].remove();
+      if (existingStamps.length >= 18) existingStamps[0].remove();
       stampPad.appendChild(stamp);
     });
   }
@@ -515,13 +518,13 @@ function initContactSection() {
   const emailBtn = document.getElementById('emailBtn');
   const whatsappBtn = document.getElementById('whatsappBtn');
   const copyEmailBtn = document.getElementById('copyEmailBtn');
-  let selectedTopic = 'Brand & Visual Identity';
+  let selectedTopic = 'Motion Graphics';
 
   function updateContactLinks() {
     const p = appState.profile;
-    const subject = encodeURIComponent(`Creative Inquiry: ${selectedTopic}`);
+    const subject = encodeURIComponent(`DKV Project Inquiry — ${selectedTopic}`);
     const body = encodeURIComponent(
-      `Hi ${p.name},\n\nI'd love to discuss ${selectedTopic} with you.`,
+      `Hi ${p.name},\n\nI'd love to collaborate with you on a ${selectedTopic} project.`,
     );
     if (emailBtn) {
       emailBtn.href = `mailto:${p.email}?subject=${subject}&body=${body}`;

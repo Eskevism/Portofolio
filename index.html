@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kevin Cahya Aryaputra - Creative Portfolio</title>
+  <title>Kevin Cahya Aryaputra — Visual Communication Design Portfolio</title>
   <meta
     name="description"
-    content="Creative portfolio of Kevin Cahya Aryaputra: Brand Identity, Art Direction, Graphic Design, Photography, and Motion."
+    content="Interactive portfolio of Kevin Cahya Aryaputra, Visual Communication Design (DKV) student at Unindra: Graphic Design, Photography, Video Editing, and Motion Graphics."
   />
 
   <!-- Prevent dark-mode flash on load -->
@@ -103,35 +103,36 @@
       <div class="container hero__grid">
         <div>
           <div class="hero__tag-row">
-            <span class="hero__pill hero__pill--accent" id="heroRolePill">Visual Communication Designer</span>
+            <span class="hero__pill hero__pill--accent" id="heroRolePill">Visual Communication Design (DKV)</span>
             <span class="hero__pill" id="heroLocation">📍 Depok, Indonesia</span>
           </div>
 
           <h1 class="hero__title" id="heroTitle">
             <span id="heroPrefix">Crafting</span>
-            <span class="hero__highlight" id="heroHighlight">expressive visuals</span><span id="heroSuffix"> with purpose.</span>
+            <span class="hero__highlight" id="heroHighlight">playful</span><span id="heroSuffix">, bold &amp; expressive visuals.</span>
           </h1>
 
           <p class="hero__desc" id="heroDesc">
-            Bridging bold creative direction with clear, client-focused visual solutions.
-            Let's build something memorable that actually works.
+            Hi, I'm Kevin. A Visual Communication Design (DKV) student at Unindra, class of 2023.
+            I spend most of my time crafting visuals across graphic design, photography, video editing,
+            and motion graphics. Feel free to scroll down and explore my selected works.
           </p>
 
           <div class="hero__actions">
             <a href="#featured-works" class="btn btn--primary" data-cursor="Explore">
-              View Selected Works ↓
+              Explore Selected Works ↓
             </a>
             <a href="#about-contact" class="btn btn--secondary" data-cursor="Say Hi">
-              Start a Conversation ↗
+              Let's Collaborate ↗
             </a>
           </div>
 
           <p class="hero__hint">
-            Tip: Move your cursor around the eye-box or hover the floating skill badges.
+            Tip: Move your cursor across the interactive artboard or click Shuffle Vibe!
           </p>
         </div>
 
-        <!-- Interactive Cursor-Reactive Eye-Box + Floating Skill Badges -->
+        <!-- Interactive Cursor-Reactive Stage -->
         <div
           class="hero-stage"
           id="heroStage"
@@ -141,23 +142,21 @@
           <div class="hero-stage__grid" aria-hidden="true"></div>
           <span class="hero-stage__coords" id="heroCoords">X: 00 · Y: 00</span>
 
-          <div class="sticker sticker--s1" data-depth="24">Brand Identity</div>
-          <div class="sticker sticker--s2" data-depth="-20">Art Direction</div>
-          <div class="sticker sticker--s3" data-depth="18">Graphic Design</div>
-          <div class="sticker sticker--s4" data-depth="-16">Editorial &amp; Layout</div>
-          <div class="sticker sticker--s5" data-depth="22">Digital Illustration</div>
-          <div class="sticker sticker--s6" data-depth="-22">Visual Storytelling</div>
-          <div class="sticker sticker--s7" data-depth="16">Motion &amp; Interactive</div>
+          <div class="sticker sticker--one" data-depth="24">Graphic Design ✦</div>
+          <div class="sticker sticker--two" data-depth="-20">Photography ★</div>
+          <div class="sticker sticker--three" data-depth="18">Motion &amp; Video ✺</div>
 
-          <div class="hero-card-3d hero-card-3d--eyes-only" id="heroCard3d" aria-label="Interactive tracking eyes">
+          <div class="hero-card-3d" id="heroCard3d">
             <div class="mascot-face" aria-hidden="true">
               <div class="mascot-eye"><div class="mascot-pupil"></div></div>
               <div class="mascot-eye"><div class="mascot-pupil"></div></div>
             </div>
+            <h2 class="hero-card-3d__title">DKV Studio Play</h2>
+            <p class="hero-card-3d__sub">Design · Photo · Video · Motion</p>
           </div>
 
           <button class="hero-stage__shuffle" id="shuffleStageBtn" type="button">
-            ↻ Shuffle Accent
+            ↻ Shuffle Vibe
           </button>
         </div>
       </div>
@@ -218,67 +217,24 @@
     </section>
 
     <!-- =====================================================================
-         3. PLAYGROUND / LAB SECTION (Sticker Slap Hero + Mood Palette + Type)
+         3. CUSTOM BENTO GRID SECTION
          ===================================================================== -->
     <section class="section" id="bento-lab" aria-labelledby="bentoHeading">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-eyebrow">02 · Interactive Playground</span>
-            <h2 class="section-title" id="bentoHeading">Sticker Slap &amp; Visual Lab</h2>
+            <span class="section-eyebrow">02 · Exploration Lab</span>
+            <h2 class="section-title" id="bentoHeading">Playground &amp; Craft</h2>
           </div>
           <p class="section-subtitle">
-            Tap anywhere on the canvas to slap down custom stickers, cycle through sticker packs,
-            or switch the site's accent mood.
+            Personal visual experiments beyond client briefs—from kinetic type testers and
+            risograph poster studies to a live mood color switcher.
           </p>
         </div>
 
         <div class="bento-grid">
-          <!-- Hero Interactive Toy: Sticker Slap Canvas -->
-          <article class="bento-card bento-card--full reveal">
-            <div class="sticker-card-head">
-              <div>
-                <span class="bento-card__badge">Sticker Canvas</span>
-                <h3 class="bento-card__title">Sticker Slap Board</h3>
-                <p class="bento-card__desc" style="margin-bottom: 0;">
-                  Click or tap anywhere on the board to slap down stickers. Switch sticker styles or clear anytime.
-                </p>
-              </div>
-              <div class="sticker-toolbar">
-                <button type="button" class="btn btn--secondary btn--sm" id="cycleStickerPackBtn">
-                  Pack: <strong id="stickerPackName">Studio Sparks</strong> ↻
-                </button>
-                <button type="button" class="btn btn--secondary btn--sm" id="clearStampsBtn">
-                  Clear Board
-                </button>
-              </div>
-            </div>
-
-            <div class="stamp-pad stamp-pad--hero" id="stampPad" data-cursor="Slap!">
-              <span class="stamp-pad__hint" id="stampPadHint">Click or tap anywhere here to slap down a sticker ✦</span>
-            </div>
-          </article>
-
-          <!-- Card 2: Expanded 12-Color Interactive Mood Palette -->
-          <article class="bento-card bento-card--half reveal">
-            <div>
-              <span class="bento-card__badge">Color System · 12 Moods</span>
-              <h3 class="bento-card__title">Mood Palette Switcher</h3>
-              <p class="bento-card__desc">
-                Click any swatch to switch the site accent color and copy its HEX code.
-              </p>
-            </div>
-            <div class="swatch-row" id="swatchRow" role="group" aria-label="Mood color swatches">
-              <!-- Swatches rendered from scripts/data.js -->
-            </div>
-            <div class="swatch-active-pill" id="swatchActivePill">
-              <span class="swatch-active-pill__dot" aria-hidden="true"></span>
-              <span id="swatchActiveText">Vermilion Pop · #FF5A36</span>
-            </div>
-          </article>
-
-          <!-- Card 3: Kinetic Typography Playground -->
-          <article class="bento-card bento-card--half bento-card--typo reveal">
+          <!-- Card 1: Kinetic Typography Playground -->
+          <article class="bento-card bento-card--wide bento-card--typo reveal">
             <div>
               <span class="bento-card__badge">Type Experiment</span>
               <h3 class="bento-card__title">Kinetic Type Tester</h3>
@@ -287,7 +243,7 @@
               </p>
             </div>
             <div class="typo-stage">
-              <p class="typo-stage__word" id="typoWord">PURPOSE!</p>
+              <p class="typo-stage__word" id="typoWord">MOTION!</p>
             </div>
             <div class="typo-controls">
               <label for="typoSpacingSlider" class="sr-only">Adjust letter spacing</label>
@@ -302,6 +258,85 @@
               <button class="btn btn--secondary btn--sm" id="cycleWordBtn" type="button">
                 Next Word ↻
               </button>
+            </div>
+          </article>
+
+          <!-- Card 2: Poster Risograph Placeholder (4:5 Ratio) -->
+          <article class="bento-card bento-card--tall reveal">
+            <div>
+              <span class="bento-card__badge">Poster Lab · 4:5 Ratio</span>
+              <h3 class="bento-card__title">Risograph Print Study</h3>
+              <p class="bento-card__desc">
+                Weekly poster series exploring organic geometry, bold contrast, and print grain.
+              </p>
+            </div>
+            <div class="bento-card__poster">
+              <img
+                id="bentoPosterImg"
+                src="./assets/experiments/exp-poster.svg"
+                alt="Risograph poster study placeholder (4:5 ratio)"
+                loading="lazy"
+              />
+            </div>
+          </article>
+
+          <!-- Card 3: Expanded 12-Color Interactive Mood Palette -->
+          <article class="bento-card bento-card--wide reveal">
+            <div>
+              <span class="bento-card__badge">Color System · 12 Moods</span>
+              <h3 class="bento-card__title">Mood Palette Switcher</h3>
+              <p class="bento-card__desc">
+                Click any swatch to transform the site accent color and copy its HEX code instantly.
+              </p>
+            </div>
+            <div class="swatch-row" id="swatchRow" role="group" aria-label="Mood color swatches">
+              <!-- Swatches rendered from scripts/data.js -->
+            </div>
+            <div class="swatch-active-pill" id="swatchActivePill">
+              <span class="swatch-active-pill__dot" aria-hidden="true"></span>
+              <span id="swatchActiveText">Vermilion Pop · #FF5A36</span>
+            </div>
+          </article>
+
+          <!-- Card 4: Core Design Skills -->
+          <article class="bento-card bento-card--third reveal">
+            <div>
+              <span class="bento-card__badge">DKV Capabilities</span>
+              <h3 class="bento-card__title">Focus &amp; Skills</h3>
+              <p class="bento-card__desc">
+                Visual disciplines I work across from concept sketches to final cut.
+              </p>
+            </div>
+            <div class="skill-cloud" id="skillCloud">
+              <!-- Pills rendered from portfolio state -->
+            </div>
+          </article>
+
+          <!-- Card 5: 3D & Icon Visual Lab (1:1 Ratio) -->
+          <article class="bento-card bento-card--third reveal">
+            <div>
+              <span class="bento-card__badge">3D &amp; Icons · 1:1 Ratio</span>
+              <h3 class="bento-card__title">Modular Toy Icons</h3>
+            </div>
+            <div class="bento-card__square">
+              <img
+                id="bentoSquareImg"
+                src="./assets/experiments/exp-square.svg"
+                alt="Modular 3D icon study placeholder (1:1 ratio)"
+                loading="lazy"
+              />
+            </div>
+          </article>
+
+          <!-- Card 6: Interactive Sticker Stamp Pad -->
+          <article class="bento-card bento-card--third reveal">
+            <div>
+              <span class="bento-card__badge">Micro-Interaction</span>
+              <h3 class="bento-card__title">Sticker Stamp Pad</h3>
+              <p class="bento-card__desc">Click anywhere inside the pad below to drop playful stamps!</p>
+            </div>
+            <div class="stamp-pad" id="stampPad" data-cursor="Click!">
+              <span class="stamp-pad__hint">Click here to drop stickers ✦</span>
             </div>
           </article>
         </div>
@@ -320,42 +355,35 @@
             alt="Portrait of Kevin Cahya Aryaputra"
             loading="lazy"
           />
-          <div class="portrait-age-overlay" id="portraitAgeOverlay">
-            <span class="portrait-age-overlay__main" id="liveAgeYears">-- y.o.</span>
-            <span class="portrait-age-overlay__meta">Born Jul 29, 2005 · <span id="liveAgeTicker">--d --h --m --s</span></span>
-          </div>
+          <span class="portrait-badge" id="portraitLocationBadge">✦ Based in Depok</span>
         </div>
 
         <div class="reveal">
           <span class="section-eyebrow">03 · Profile &amp; Contact</span>
           <h2 class="section-title" id="aboutHeading">About Me</h2>
           <p class="hero__desc" id="aboutBioText" style="margin-top: 1rem;">
-            I'm Kevin Cahya Aryaputra, a visual designer based in Depok, Indonesia.
-            I focus on turning brand ideas into clear, expressive visuals across graphic design,
-            art direction, photography, and motion.
+            I'm Kevin Cahya Aryaputra, a Visual Communication Design student at Universitas
+            Indraprasta PGRI (Unindra), class of 2023, based in Depok.
           </p>
 
-          <div class="skill-cloud" id="skillCloud" style="margin-bottom: 1.5rem;">
-            <!-- Skill pills rendered dynamically -->
+          <div class="about-stats" id="aboutStats">
+            <!-- Stats + Live Age Counter rendered dynamically -->
           </div>
 
           <div class="contact-panel">
-            <p class="contact-panel__label">1. What are we building together?</p>
+            <p class="contact-panel__label">1. Pick a project topic (optional):</p>
             <div class="topic-chips" id="topicChips">
-              <button type="button" class="topic-chip is-selected" data-topic="Brand & Visual Identity">
-                Brand &amp; Visual Identity
+              <button type="button" class="topic-chip is-selected" data-topic="Motion Graphics">
+                Motion Graphics
               </button>
-              <button type="button" class="topic-chip" data-topic="Creative Direction / Campaign">
-                Creative Direction / Campaign
+              <button type="button" class="topic-chip" data-topic="Graphic Design">
+                Graphic Design
               </button>
-              <button type="button" class="topic-chip" data-topic="Custom Design & Illustration">
-                Custom Design &amp; Illustration
+              <button type="button" class="topic-chip" data-topic="Photography">
+                Photography
               </button>
-              <button type="button" class="topic-chip" data-topic="Collaboration / Open Inquiry">
-                Collaboration / Open Inquiry
-              </button>
-              <button type="button" class="topic-chip" data-topic="Something else / Just saying hi">
-                Something else / Just saying hi
+              <button type="button" class="topic-chip" data-topic="Video Editing">
+                Video Editing
               </button>
             </div>
 
@@ -460,7 +488,7 @@
        ======================================================================= -->
   <footer class="site-footer">
     <div class="container footer-row">
-      <span>© <span id="footerYear">2026</span> <strong id="footerName">Kevin Cahya Aryaputra</strong> · Creative Portfolio.</span>
+      <span>© <span id="footerYear">2026</span> <strong id="footerName">Kevin Cahya Aryaputra</strong> — DKV Portfolio.</span>
       <span>Visual Communication Design · Depok, Indonesia.</span>
     </div>
   </footer>

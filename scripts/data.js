@@ -15,26 +15,26 @@ export const STUDIO_CONFIG = {
 export const PORTFOLIO_PROFILE = {
   brandMark: 'KC',
   name: 'Kevin Cahya Aryaputra',
-  role: 'Visual Communication Designer',
+  role: 'Visual Communication Design (DKV)',
   location: 'Depok, Indonesia',
-  birthDate: '2005-07-29',
+  birthDate: '2005-07-29', // YYYY-MM-DD — powers the live age counter
   availability: 'Open for creative projects & collabs',
   heroHeadlinePrefix: 'Crafting',
-  heroHeadlineHighlight: 'expressive visuals',
-  heroHeadlineSuffix: ' with purpose.',
+  heroHeadlineHighlight: 'playful',
+  heroHeadlineSuffix: ', bold & expressive visuals.',
   heroDescription:
-    "Bridging bold creative direction with clear, client-focused visual solutions. Let's build something memorable that actually works.",
+    "Hi, I'm Kevin. A Visual Communication Design (DKV) student at Unindra, class of 2023. I spend most of my time crafting visuals across graphic design, photography, video editing, and motion graphics. Feel free to scroll down and explore my selected works.",
   aboutBio:
-    "I'm Kevin Cahya Aryaputra, a visual designer based in Depok, Indonesia. I focus on turning brand ideas into clear, expressive visuals across graphic design, art direction, photography, and motion.",
+    "I'm Kevin Cahya Aryaputra, a Visual Communication Design student at Universitas Indraprasta PGRI (Unindra), class of 2023, based in Depok. I love blending graphic design, photography, video editing, and motion graphics into visual stories that feel energetic, tactile, and memorable.",
   email: 'hello@kevincahya.id',
   whatsappNumber: '6281234567890',
   portrait: {
     src: './assets/profile/designer-portrait.svg', // [CUSTOMIZE] 3:4 Ratio (900x1200 px)
-    alt: 'Portrait of Kevin Cahya Aryaputra (3:4 Ratio)',
+    alt: 'Portrait of Kevin Cahya Aryaputra — 3:4 Ratio',
   },
   stats: [
-    { number: '4+', label: 'Creative Disciplines' },
-    { number: 'Depok', label: 'Indonesia' },
+    { number: '2023', label: 'Unindra DKV Batch' },
+    { number: '4', label: 'Core Disciplines' },
   ],
   socials: [
     { label: 'Instagram', url: 'https://instagram.com/' },
@@ -152,7 +152,7 @@ export const FEATURED_PROJECTS = [
       {
         type: 'text',
         content:
-          'A motion studio deserves more than a static mark. We created a kit of modular 3D primitives (spheres, capsules, and prisms) animated to bounce on beat for showreel bumpers, social reels, and title cards.',
+          'A motion studio deserves more than a static mark. We created a kit of modular 3D primitives—spheres, capsules, and prisms—animated to bounce on beat for showreel bumpers, social reels, and title cards.',
       },
       {
         type: 'image',
@@ -303,11 +303,12 @@ export const BENTO_SWATCHES = [
 ];
 
 export const CORE_SKILLS = [
-  'Brand Identity',
-  'Art Direction',
+  'Motion Graphics',
   'Graphic Design',
-  'Editorial & Layout',
-  'Digital Illustration',
+  'Photography',
+  'Video Editing',
+  'Brand Identity',
+  'Color Grading',
   'Visual Storytelling',
-  'Motion & Interactive',
+  'Kinetic Typography',
 ];
