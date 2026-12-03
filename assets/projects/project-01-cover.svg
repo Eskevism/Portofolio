@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <rect width="1600" height="1000" fill="#FFF3E0"/>
+  <rect x="60" y="60" width="1480" height="880" rx="36" fill="#FF5A36"/>
+  <circle cx="1180" cy="480" r="290" fill="#FFD23F"/>
+  <path d="M220 740C350 480 560 400 780 540C1000 680 1200 600 1380 340" stroke="#16161A" stroke-width="32" stroke-linecap="round"/>
+  <rect x="140" y="140" width="560" height="300" rx="24" fill="#FFFDF8" stroke="#16161A" stroke-width="8"/>
+  <text x="180" y="250" fill="#16161A" font-family="sans-serif" font-size="76" font-weight="800">KOPI RISO</text>
+  <text x="180" y="320" fill="#FF5A36" font-family="sans-serif" font-size="36" font-weight="700">BRANDING &amp; PACKAGING</text>
+  <rect x="180" y="360" width="210" height="44" rx="22" fill="#16161A"/>
+  <text x="285" y="390" text-anchor="middle" fill="#FFFDF8" font-family="monospace" font-size="20" font-weight="700">16:10 · 1600×1000</text>
+  <circle cx="1220" cy="240" r="46" fill="#3A86FF" stroke="#16161A" stroke-width="8"/>
+  <rect x="960" y="690" width="460" height="160" rx="24" fill="#FFFDF8" stroke="#16161A" stroke-width="8"/>
+  <text x="1000" y="762" fill="#16161A" font-family="sans-serif" font-size="34" font-weight="800">PLACEHOLDER KARYA #01</text>
+  <text x="1000" y="808" fill="#5B5B66" font-family="monospace" font-size="22">Ganti di: assets/projects/project-01-cover.svg</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <rect width="1200" height="900" fill="#FFF7ED"/>
+  <rect x="64" y="64" width="1072" height="772" rx="32" fill="#16161A"/>
+  <rect x="120" y="120" width="460" height="660" rx="24" fill="#FF5A36"/>
+  <rect x="620" y="120" width="460" height="310" rx="24" fill="#FFD23F"/>
+  <rect x="620" y="470" width="460" height="310" rx="24" fill="#FFFDF8"/>
+  <circle cx="350" cy="450" r="140" fill="#FFFDF8"/>
+  <text x="660" y="250" fill="#16161A" font-family="sans-serif" font-size="48" font-weight="800">GALERI DETAIL A</text>
+  <text x="660" y="310" fill="#16161A" font-family="monospace" font-size="24">RASIO 4:3 (1200×900 px)</text>
+  <text x="660" y="590" fill="#16161A" font-family="sans-serif" font-size="36" font-weight="700">Sistem Grid &amp; Warna</text>
+  <text x="660" y="645" fill="#5B5B66" font-family="monospace" font-size="20">assets/projects/gallery-detail-01.svg</text>
+</svg>

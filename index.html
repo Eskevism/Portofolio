@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raka Adriansyah — Portofolio Desain Komunikasi Visual (DKV)</title>
+  <meta
+    name="description"
+    content="Portofolio interaktif Desainer Komunikasi Visual (DKV): Branding, Editorial, Packaging, Blog Studi Kasus, Eksperimen Tipografi, dan Pengalaman Digital."
+  />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <!-- Custom Interactive Cursor (Desktop) -->
+  <div class="custom-cursor" id="customCursor" aria-hidden="true">
+    <div class="custom-cursor__dot"></div>
+    <span class="custom-cursor__label" id="customCursorLabel">Lihat</span>
+  </div>
+
+  <!-- =======================================================================
+       HEADER & NAVIGATION
+       ======================================================================= -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#top" class="brand-mark" data-cursor="Home">
+        <span class="brand-mark__badge" id="brandBadge">RA</span>
+        <span id="brandName">Raka Adriansyah</span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        id="navToggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        Menu ☰
+      </button>
+
+      <nav aria-label="Navigasi utama">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#featured-works">Highlight</a></li>
+          <li><a href="./works.html">Semua Karya</a></li>
+          <li><a href="#bento-lab">Eksplorasi</a></li>
+          <li><a href="#about-contact">Tentang</a></li>
+          <li><a href="#about-contact">Kontak</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="availabilityText">Tersedia untuk proyek</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =====================================================================
+         1. HERO SECTION
+         ===================================================================== -->
+    <section class="hero section" aria-labelledby="heroTitle">
+      <div class="container hero__grid">
+        <div>
+          <div class="hero__tag-row">
+            <span class="hero__pill hero__pill--accent" id="heroRolePill">Desainer Komunikasi Visual</span>
+            <span class="hero__pill" id="heroLocation">📍 Bandung, Indonesia</span>
+          </div>
+
+          <h1 class="hero__title" id="heroTitle">
+            <span id="heroPrefix">Meracik visual yang</span>
+            <span class="hero__highlight" id="heroHighlight">playful</span><span id="heroSuffix">, berkarakter, &amp; berkesan.</span>
+          </h1>
+
+          <p class="hero__desc" id="heroDesc">
+            Halo! Saya desainer DKV yang mengeksplorasi batas antara identitas merek,
+            tipografi ekspresif, desain kemasan, dan pengalaman digital interaktif agar
+            setiap cerita brand terasa hidup.
+          </p>
+
+          <div class="hero__actions">
+            <a href="#featured-works" class="btn btn--primary" data-cursor="Explore">
+              Lihat Karya Pilihan ↓
+            </a>
+            <a href="#about-contact" class="btn btn--secondary" data-cursor="Say Hi">
+              Ajak Kolaborasi ↗
+            </a>
+          </div>
+
+          <p class="hero__hint">
+            Tip: Gerakkan kursor ke artboard di samping atau klik tombol acak komposisi!
+          </p>
+        </div>
+
+        <!-- Interactive Cursor-Reactive Stage -->
+        <div
+          class="hero-stage"
+          id="heroStage"
+          data-cursor="Move Me"
+          aria-label="Kanvas visual interaktif merespons kursor"
+        >
+          <div class="hero-stage__grid" aria-hidden="true"></div>
+          <span class="hero-stage__coords" id="heroCoords">X: 00 · Y: 00</span>
+
+          <div class="sticker sticker--one" data-depth="24">Branding ✦</div>
+          <div class="sticker sticker--two" data-depth="-20">Tipografi ★</div>
+          <div class="sticker sticker--three" data-depth="18">Motion ✺</div>
+
+          <div class="hero-card-3d" id="heroCard3d">
+            <div class="mascot-face" aria-hidden="true">
+              <div class="mascot-eye"><div class="mascot-pupil"></div></div>
+              <div class="mascot-eye"><div class="mascot-pupil"></div></div>
+            </div>
+            <h2 class="hero-card-3d__title">DKV Studio Play</h2>
+            <p class="hero-card-3d__sub">Visual Storytelling &amp; Interactive Craft</p>
+          </div>
+
+          <button class="hero-stage__shuffle" id="shuffleStageBtn" type="button">
+            ↻ Acak Vibe
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         2. FEATURED WORKS CAROUSEL
+         ===================================================================== -->
+    <section class="section" id="featured-works" aria-labelledby="worksHeading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">01 · Karya &amp; Cerita Studi Kasus</span>
+            <h2 class="section-title" id="worksHeading">Featured Works</h2>
+          </div>
+
+          <div class="carousel-controls-top">
+            <a href="./works.html" class="btn btn--secondary btn--sm" id="allWorksCountBtn">
+              Semua Karya (7) →
+            </a>
+            <span class="carousel-counter" id="carouselCounter" aria-live="polite">01 / 04</span>
+            <button
+              class="carousel-btn"
+              id="prevSlideBtn"
+              type="button"
+              aria-label="Slide sebelumnya"
+            >
+              ←
+            </button>
+            <button
+              class="carousel-btn"
+              id="nextSlideBtn"
+              type="button"
+              aria-label="Slide berikutnya"
+            >
+              →
+            </button>
+          </div>
+        </div>
+
+        <div class="carousel-shell">
+          <div
+            class="carousel-viewport"
+            id="carouselViewport"
+            data-cursor="Drag / Click"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Showcase karya unggulan"
+          >
+            <div class="carousel-track" id="carouselTrack">
+              <!-- Kartu proyek dirender dinamis dari state portofolio -->
+            </div>
+          </div>
+
+          <div class="carousel-dots" id="carouselDots" aria-label="Indikator slide"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. CUSTOM BENTO GRID SECTION
+         ===================================================================== -->
+    <section class="section" id="bento-lab" aria-labelledby="bentoHeading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">02 · Lab Eksplorasi</span>
+            <h2 class="section-title" id="bentoHeading">Playground &amp; Keahlian</h2>
+          </div>
+          <p class="section-subtitle">
+            Ruang eksperimen pribadi di luar proyek klien—mulai dari uji tipografi kinetik,
+            eksplorasi poster risograph, hingga palet warna interaktif.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Card 1: Kinetic Typography Playground -->
+          <article class="bento-card bento-card--wide bento-card--typo reveal">
+            <div>
+              <span class="bento-card__badge">Eksperimen Tipografi</span>
+              <h3 class="bento-card__title">Kinetic Type Tester</h3>
+              <p class="bento-card__desc">
+                Geser slider untuk menguji ritme tracking dan kemiringan huruf secara real-time.
+              </p>
+            </div>
+            <div class="typo-stage">
+              <p class="typo-stage__word" id="typoWord">AKSARA!</p>
+            </div>
+            <div class="typo-controls">
+              <label for="typoSpacingSlider" class="sr-only">Atur jarak huruf</label>
+              <input
+                class="typo-slider"
+                id="typoSpacingSlider"
+                type="range"
+                min="-4"
+                max="18"
+                value="2"
+              />
+              <button class="btn btn--secondary btn--sm" id="cycleWordBtn" type="button">
+                Ganti Kata ↻
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 2: Poster Risograph Placeholder (Rasio 4:5) -->
+          <article class="bento-card bento-card--tall reveal">
+            <div>
+              <span class="bento-card__badge">Poster Lab · Rasio 4:5</span>
+              <h3 class="bento-card__title">Eksperimen Cetak Riso</h3>
+              <p class="bento-card__desc">
+                Seri poster mingguan mengeksplorasi kontras bentuk organik &amp; tekstur grain.
+              </p>
+            </div>
+            <div class="bento-card__poster">
+              <img
+                id="bentoPosterImg"
+                src="./assets/experiments/exp-poster.svg"
+                alt="Placeholder eksperimen poster risograph rasio 4:5"
+                loading="lazy"
+              />
+            </div>
+          </article>
+
+          <!-- Card 3: Interactive Theme Accent Switcher -->
+          <article class="bento-card bento-card--wide reveal">
+            <div>
+              <span class="bento-card__badge">Color System</span>
+              <h3 class="bento-card__title">Mood Palette Switcher</h3>
+              <p class="bento-card__desc">
+                Klik swatch untuk langsung mengganti warna aksen website sekaligus menyalin kode HEX-nya.
+              </p>
+            </div>
+            <div class="swatch-row" id="swatchRow" role="group" aria-label="Pilihan warna tema">
+              <!-- Swatches dirender dari scripts/data.js -->
+            </div>
+          </article>
+
+          <!-- Card 4: Core Design Skills -->
+          <article class="bento-card bento-card--third reveal">
+            <div>
+              <span class="bento-card__badge">Kompetensi DKV</span>
+              <h3 class="bento-card__title">Fokus &amp; Keahlian</h3>
+              <p class="bento-card__desc">
+                Spektrum disiplin visual yang saya kerjakan dari konsep hingga produksi.
+              </p>
+            </div>
+            <div class="skill-cloud" id="skillCloud">
+              <!-- Pills dirender dari state portofolio -->
+            </div>
+          </article>
+
+          <!-- Card 5: 3D & Icon Visual Lab (Rasio 1:1) -->
+          <article class="bento-card bento-card--third reveal">
+            <div>
+              <span class="bento-card__badge">3D &amp; Ikon · Rasio 1:1</span>
+              <h3 class="bento-card__title">Modular Toy Icons</h3>
+            </div>
+            <div class="bento-card__square">
+              <img
+                id="bentoSquareImg"
+                src="./assets/experiments/exp-square.svg"
+                alt="Placeholder eksperimen 3D dan ikon rasio 1:1"
+                loading="lazy"
+              />
+            </div>
+          </article>
+
+          <!-- Card 6: Interactive Sticker Stamp Pad -->
+          <article class="bento-card bento-card--third reveal">
+            <div>
+              <span class="bento-card__badge">Micro-Interaction</span>
+              <h3 class="bento-card__title">Kanvas Stempel</h3>
+              <p class="bento-card__desc">Klik di mana saja pada area di bawah untuk menempel stiker!</p>
+            </div>
+            <div class="stamp-pad" id="stampPad" data-cursor="Click!">
+              <span class="stamp-pad__hint">Klik di sini untuk tempel stiker ✦</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. ABOUT & INTERACTIVE CONTACT
+         ===================================================================== -->
+    <section class="section" id="about-contact" aria-labelledby="aboutHeading">
+      <div class="container about-grid">
+        <div class="portrait-frame reveal">
+          <img
+            id="portraitImg"
+            src="./assets/profile/designer-portrait.svg"
+            alt="Foto profil desainer DKV"
+            loading="lazy"
+          />
+          <span class="portrait-badge" id="portraitLocationBadge">✦ Berbasis di Bandung</span>
+        </div>
+
+        <div class="reveal">
+          <span class="section-eyebrow">03 · Profil &amp; Kontak</span>
+          <h2 class="section-title" id="aboutHeading">Tentang Saya</h2>
+          <p class="hero__desc" id="aboutBioText" style="margin-top: 1rem;">
+            Saya Raka Adriansyah, seorang Desainer Komunikasi Visual yang percaya bahwa desain
+            yang baik bukan hanya rapi secara grid, tetapi juga mampu memancing senyum, rasa
+            ingin tahu, dan koneksi emosional dengan audiens.
+          </p>
+
+          <div class="about-stats" id="aboutStats">
+            <!-- Statistik dirender dari state portofolio -->
+          </div>
+
+          <div class="contact-panel">
+            <p class="contact-panel__label">1. Pilih topik proyek (opsional):</p>
+            <div class="topic-chips" id="topicChips">
+              <button type="button" class="topic-chip is-selected" data-topic="Branding & Identity">
+                Branding &amp; Identity
+              </button>
+              <button type="button" class="topic-chip" data-topic="Packaging Design">
+                Packaging Design
+              </button>
+              <button type="button" class="topic-chip" data-topic="Editorial & Ilustrasi">
+                Editorial &amp; Ilustrasi
+              </button>
+              <button type="button" class="topic-chip" data-topic="Motion & UI Visuals">
+                Motion &amp; UI Visuals
+              </button>
+            </div>
+
+            <p class="contact-panel__label">2. Hubungi langsung melalui:</p>
+            <div class="contact-actions">
+              <a
+                href="mailto:halo@raka-dkv.id"
+                class="btn btn--primary"
+                id="emailBtn"
+                data-cursor="Email"
+              >
+                ✉ Kirim Email
+              </a>
+              <a
+                href="https://wa.me/6281234567890"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--secondary"
+                id="whatsappBtn"
+                data-cursor="WhatsApp"
+              >
+                💬 Chat WhatsApp
+              </a>
+              <button
+                type="button"
+                class="btn btn--secondary"
+                id="copyEmailBtn"
+                data-cursor="Copy"
+              >
+                ⧉ Salin Email
+              </button>
+            </div>
+
+            <div class="social-row" id="socialRow" aria-label="Tautan media sosial">
+              <!-- Tautan media sosial dirender dari state portofolio -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       BLOG-STYLE PROJECT READER MODAL
+       ======================================================================= -->
+  <div
+    class="modal-backdrop"
+    id="projectModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog" id="modalDialog">
+      <div class="modal-header">
+        <div>
+          <span class="project-card__category" id="modalCategory">Kategori</span>
+          <h2 class="section-title" id="modalTitle" style="font-size: clamp(1.6rem, 3vw, 2.3rem); margin-top: 0.45rem;">
+            Judul Proyek
+          </h2>
+        </div>
+        <button
+          class="modal-close"
+          id="modalCloseBtn"
+          type="button"
+          aria-label="Tutup detail proyek"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="modal-gallery-main">
+        <img id="modalCoverImg" src="" alt="" />
+      </div>
+
+      <div class="modal-meta-strip">
+        <div class="modal-meta-item">
+          <strong>Peran Pengerjaan</strong>
+          <span id="modalRole"></span>
+        </div>
+        <div class="modal-meta-item">
+          <strong>Klien &amp; Tahun</strong>
+          <span id="modalClientYear"></span>
+        </div>
+        <div class="modal-meta-item">
+          <strong>Tools Utama</strong>
+          <span id="modalTools"></span>
+        </div>
+      </div>
+
+      <article class="blog-story" id="modalStoryContainer">
+        <!-- Blok artikel blog (heading, paragraf, foto, kutipan) dirender dinamis -->
+      </article>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- =======================================================================
+       FOOTER
+       ======================================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>© <span id="footerYear">2026</span> <strong id="footerName">Raka Adriansyah</strong> — Portofolio DKV.</span>
+      <span>Dibuat dengan HTML, CSS &amp; Vanilla JS · Siap deploy ke Vercel.</span>
+    </div>
+  </footer>
+
+  <script type="module" src="./scripts/main.js"></script>
+</body>
+</html>

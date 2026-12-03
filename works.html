@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Semua Karya &amp; Cerita — Portofolio DKV</title>
+  <meta
+    name="description"
+    content="Arsip lengkap seluruh karya, studi kasus, dan blog proses kreatif Desain Komunikasi Visual."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <!-- Custom Interactive Cursor (Desktop) -->
+  <div class="custom-cursor" id="customCursor" aria-hidden="true">
+    <div class="custom-cursor__dot"></div>
+    <span class="custom-cursor__label" id="customCursorLabel">Lihat</span>
+  </div>
+
+  <!-- Header & Navigation -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="./index.html" class="brand-mark" data-cursor="Home">
+        <span class="brand-mark__badge" id="brandBadge">RA</span>
+        <span id="brandName">Raka Adriansyah</span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        id="navToggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        Menu ☰
+      </button>
+
+      <nav aria-label="Navigasi utama">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="./index.html">Beranda</a></li>
+          <li><a href="./works.html" style="background: var(--accent-lime);">Semua Karya</a></li>
+          <li><a href="./index.html#bento-lab">Eksplorasi</a></li>
+          <li><a href="./index.html#about-contact">Kontak</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="availabilityText">Tersedia untuk proyek</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="works-hero">
+      <div class="container">
+        <div class="section-header" style="margin-bottom: 1.75rem;">
+          <div>
+            <span class="section-eyebrow" id="archiveTotalCount">Arsip Karya &amp; Blog</span>
+            <h1 class="section-title">Semua Karya &amp; Cerita</h1>
+          </div>
+          <a href="./index.html" class="btn btn--secondary btn--sm">
+            ← Kembali ke Beranda
+          </a>
+        </div>
+
+        <div class="works-toolbar">
+          <div class="filter-pills" id="archiveFilterPills" role="group" aria-label="Filter kategori karya"></div>
+          <label for="archiveSearchInput" class="sr-only">Cari karya</label>
+          <input
+            type="search"
+            id="archiveSearchInput"
+            class="works-search"
+            placeholder="Cari judul, klien, atau kategori..."
+          />
+        </div>
+
+        <div class="works-archive-grid" id="worksArchiveGrid">
+          <!-- Seluruh kartu karya dirender dinamis dari scripts/works.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Blog-Style Project Reader Modal -->
+  <div
+    class="modal-backdrop"
+    id="projectModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog" id="modalDialog">
+      <div class="modal-header">
+        <div>
+          <span class="project-card__category" id="modalCategory">Kategori</span>
+          <h2 class="section-title" id="modalTitle" style="font-size: clamp(1.6rem, 3vw, 2.3rem); margin-top: 0.45rem;">
+            Judul Proyek
+          </h2>
+        </div>
+        <button
+          class="modal-close"
+          id="modalCloseBtn"
+          type="button"
+          aria-label="Tutup detail proyek"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="modal-gallery-main">
+        <img id="modalCoverImg" src="" alt="" />
+      </div>
+
+      <div class="modal-meta-strip">
+        <div class="modal-meta-item">
+          <strong>Peran Pengerjaan</strong>
+          <span id="modalRole"></span>
+        </div>
+        <div class="modal-meta-item">
+          <strong>Klien &amp; Tahun</strong>
+          <span id="modalClientYear"></span>
+        </div>
+        <div class="modal-meta-item">
+          <strong>Tools Utama</strong>
+          <span id="modalTools"></span>
+        </div>
+      </div>
+
+      <article class="blog-story" id="modalStoryContainer"></article>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>© <span id="footerYear">2026</span> <strong id="footerName">Raka Adriansyah</strong> — Portofolio DKV.</span>
+      <span><a href="./index.html">Kembali ke Beranda ↑</a></span>
+    </div>
+  </footer>
+
+  <script type="module" src="./scripts/works.js"></script>
+</body>
+</html>

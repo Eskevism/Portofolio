@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <rect width="800" height="1000" fill="#16161A"/>
+  <rect x="44" y="44" width="712" height="912" rx="30" fill="#FF5A36"/>
+  <circle cx="400" cy="390" r="210" fill="#FFD23F"/>
+  <path d="M160 660C280 560 520 760 640 620" stroke="#16161A" stroke-width="26" stroke-linecap="round"/>
+  <rect x="88" y="88" width="624" height="130" rx="20" fill="#FFFDF8"/>
+  <text x="120" y="150" fill="#16161A" font-family="sans-serif" font-size="42" font-weight="800">RISO POSTER LAB</text>
+  <text x="120" y="192" fill="#FF5A36" font-family="monospace" font-size="22" font-weight="700">4:5 PORTRAIT · 800×1000 px</text>
+  <rect x="88" y="760" width="624" height="140" rx="20" fill="#16161A"/>
+  <text x="120" y="820" fill="#FFFDF8" font-family="sans-serif" font-size="28" font-weight="700">Eksperimen Poster &amp; Tekstur</text>
+  <text x="120" y="864" fill="#B8F35B" font-family="monospace" font-size="19">assets/experiments/exp-poster.svg</text>
+</svg>

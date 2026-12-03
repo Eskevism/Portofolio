@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" fill="none">
+  <rect width="900" height="1200" fill="#FFD23F"/>
+  <rect x="48" y="48" width="804" height="1104" rx="36" fill="#FFFDF8" stroke="#16161A" stroke-width="10"/>
+  <circle cx="450" cy="430" r="200" fill="#FF5A36" stroke="#16161A" stroke-width="10"/>
+  <circle cx="385" cy="395" r="22" fill="#16161A"/>
+  <circle cx="515" cy="395" r="22" fill="#16161A"/>
+  <path d="M385 485C415 530 485 530 515 485" stroke="#16161A" stroke-width="16" stroke-linecap="round"/>
+  <rect x="190" y="650" width="520" height="240" rx="120" fill="#3A86FF" stroke="#16161A" stroke-width="10"/>
+  <rect x="110" y="930" width="680" height="160" rx="26" fill="#16161A"/>
+  <text x="450" y="998" text-anchor="middle" fill="#FFFDF8" font-family="sans-serif" font-size="38" font-weight="800">FOTO PROFIL DESAINER</text>
+  <text x="450" y="1050" text-anchor="middle" fill="#B8F35B" font-family="monospace" font-size="24" font-weight="700">RASIO 3:4 · 900×1200 px</text>
+</svg>

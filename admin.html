@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Studio Admin — Portofolio DKV</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/main.css" />
+  <style>
+    .admin-gate-wrap {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+    }
+    .admin-gate-card {
+      width: min(100%, 480px);
+      background: var(--bg-surface);
+      border: var(--border-ink);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-hard-lg);
+      padding: 2rem;
+    }
+    .admin-page-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .admin-page-shell .studio-shell {
+      width: min(100% - 2rem, 1340px);
+      margin: 1rem auto;
+      flex: 1;
+    }
+  </style>
+</head>
+<body>
+  <!-- Gate: Loading / Locked / Password Login -->
+  <div class="admin-gate-wrap" id="adminGate">
+    <div class="admin-gate-card" id="adminGateContent">
+      <p style="margin:0; font-weight:700;">Memeriksa keamanan sesi admin...</p>
+    </div>
+  </div>
+
+  <!-- Dedicated Studio Workspace (hanya muncul jika localhost atau terautentikasi server) -->
+  <div class="admin-page-shell" id="adminWorkspace" hidden>
+    <div class="studio-shell">
+      <div class="studio-topbar">
+        <div class="studio-topbar__left">
+          <span class="studio-badge" id="studioTitle">STUDIO ADMIN</span>
+          <div class="studio-tabs" role="tablist">
+            <button type="button" class="studio-tab is-active" data-studio-tab="projects">
+              Karya &amp; Blog
+            </button>
+            <button type="button" class="studio-tab" data-studio-tab="profile">
+              Profil &amp; Hero
+            </button>
+            <button type="button" class="studio-tab" data-studio-tab="bento">
+              Bento &amp; Foto
+            </button>
+          </div>
+        </div>
+
+        <div class="studio-topbar__right">
+          <a href="./index.html" class="btn btn--secondary btn--sm">↗ Beranda</a>
+          <a href="./works.html" class="btn btn--secondary btn--sm">↗ Semua Karya</a>
+          <button type="button" class="btn btn--secondary btn--sm" id="studioPreviewBtn">
+            👁 Preview Blog
+          </button>
+          <button type="button" class="btn btn--primary btn--sm" id="studioExportBtn">
+            ⬇ Export data.js (Siap Deploy)
+          </button>
+          <button type="button" class="btn btn--secondary btn--sm" id="studioResetBtn">
+            ↺ Reset
+          </button>
+          <button type="button" class="btn btn--secondary btn--sm" id="adminLogoutBtn" hidden>
+            Keluar
+          </button>
+        </div>
+      </div>
+
+      <div class="studio-body" id="studioBody"></div>
+    </div>
+  </div>
+
+  <!-- Preview Blog Modal -->
+  <div
+    class="modal-backdrop"
+    id="projectModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog" id="modalDialog">
+      <div class="modal-header">
+        <div>
+          <span class="project-card__category" id="modalCategory">Kategori</span>
+          <h2 class="section-title" id="modalTitle" style="font-size: clamp(1.6rem, 3vw, 2.3rem); margin-top: 0.45rem;">
+            Judul Proyek
+          </h2>
+        </div>
+        <button
+          class="modal-close"
+          id="modalCloseBtn"
+          type="button"
+          aria-label="Tutup pratinjau"
+        >
+          ✕
+        </button>
+      </div>
+      <div class="modal-gallery-main">
+        <img id="modalCoverImg" src="" alt="" />
+      </div>
+      <div class="modal-meta-strip">
+        <div class="modal-meta-item">
+          <strong>Peran Pengerjaan</strong>
+          <span id="modalRole"></span>
+        </div>
+        <div class="modal-meta-item">
+          <strong>Klien &amp; Tahun</strong>
+          <span id="modalClientYear"></span>
+        </div>
+        <div class="modal-meta-item">
+          <strong>Tools Utama</strong>
+          <span id="modalTools"></span>
+        </div>
+      </div>
+      <article class="blog-story" id="modalStoryContainer"></article>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./scripts/admin.js"></script>
+</body>
+</html>
