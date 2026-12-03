@@ -355,68 +355,13 @@ html[data-theme="dark"] .theme-switch__thumb {
 
 @media (max-width: 780px) {
   .nav-right-controls {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  flex-shrink: 0;
-}
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-shrink: 0;
+  }
 
-.theme-switch {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.35rem 0.7rem;
-  border-radius: var(--radius-pill);
-  border: var(--border-ink);
-  background: var(--bg-surface);
-  color: var(--ink-primary);
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  font-weight: 700;
-  cursor: pointer;
-  white-space: nowrap;
-  box-shadow: 2px 2px 0 var(--shadow-color);
-  transition: transform 0.2s var(--ease-bounce), background-color 0.2s ease;
-}
-
-.theme-switch:hover {
-  transform: translateY(-2px);
-  background: var(--accent-sun);
-  color: var(--ink-on-bright);
-}
-
-.theme-switch__track {
-  width: 34px;
-  height: 18px;
-  border-radius: var(--radius-pill);
-  background: var(--bg-surface-muted);
-  border: 1.5px solid var(--border-color);
-  position: relative;
-  display: inline-block;
-  transition: background-color 0.25s ease;
-}
-
-.theme-switch__thumb {
-  position: absolute;
-  top: 1px;
-  left: 1px;
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  background: var(--active-accent);
-  transition: transform 0.24s var(--ease-bounce);
-}
-
-html[data-theme="dark"] .theme-switch__track {
-  background: var(--active-accent);
-}
-
-html[data-theme="dark"] .theme-switch__thumb {
-  background: #ffffff;
-  transform: translateX(16px);
-}
-
-.nav-toggle {
+  .nav-toggle {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
@@ -630,10 +575,13 @@ html[data-theme="dark"] .theme-switch__thumb {
   background: var(--bg-surface);
   border: var(--border-ink);
   box-shadow: var(--shadow-hard-lg);
-  padding: 1.5rem;
+  padding: 3.75rem 1.25rem 3.85rem;
   overflow: hidden;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
   user-select: none;
   perspective: 900px;
 }
@@ -686,8 +634,7 @@ html[data-theme="dark"] .theme-switch__thumb {
 .hero-card-3d {
   position: relative;
   z-index: 2;
-  width: min(100%, 300px);
-  padding: 1.5rem;
+  padding: 1.45rem 1.85rem;
   border-radius: 22px;
   background: var(--active-accent);
   color: #fff;
@@ -702,12 +649,12 @@ html[data-theme="dark"] .theme-switch__thumb {
   display: flex;
   justify-content: center;
   gap: 0.85rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0;
 }
 
 .mascot-eye {
-  width: 54px;
-  height: 54px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
   background: #ffffff;
   border: var(--border-ink);
@@ -724,56 +671,86 @@ html[data-theme="dark"] .theme-switch__thumb {
   transition: transform 0.08s linear;
 }
 
-.hero-card-3d__title {
-  margin: 0 0 0.25rem;
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 800;
-}
-
-.hero-card-3d__sub {
-  margin: 0;
-  font-size: 0.86rem;
-  opacity: 0.94;
+.hero-skills-ring {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  max-width: 100%;
 }
 
 .sticker {
-  position: absolute;
+  position: relative;
   z-index: 3;
-  padding: 0.5rem 0.95rem;
+  padding: 0.44rem 0.88rem;
   border-radius: var(--radius-pill);
   border: var(--border-ink);
+  background: var(--bg-surface-muted);
+  color: var(--ink-primary);
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 0.84rem;
-  box-shadow: 3px 3px 0 var(--ink-primary);
+  font-size: 0.78rem;
+  box-shadow: 3px 3px 0 var(--shadow-color);
   pointer-events: auto;
-  cursor: pointer;
-  transition: transform 0.22s var(--ease-spring);
+  cursor: default;
+  transform: rotate(var(--rot, 0deg));
+  transition:
+    transform 0.22s var(--ease-spring),
+    scale 0.2s var(--ease-bounce),
+    background-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
-.sticker--one {
-  top: 3.3rem;
-  right: 1.25rem;
+.sticker:hover {
+  scale: 1.07;
+  box-shadow: 5px 5px 0 var(--shadow-color);
+}
+
+.sticker--1 {
+  --rot: -3deg;
   background: var(--accent-lime);
   color: var(--ink-on-bright);
-  transform: rotate(7deg);
 }
 
-.sticker--two {
-  bottom: 3.7rem;
-  left: 1.15rem;
+.sticker--2 {
+  --rot: 2.5deg;
+}
+
+.sticker--2:hover,
+.sticker--5:hover {
+  background: var(--accent-sun);
+  color: var(--ink-on-bright);
+}
+
+.sticker--3 {
+  --rot: -2deg;
+  background: var(--accent-sun);
+  color: var(--ink-on-bright);
+}
+
+.sticker--4 {
+  --rot: 3deg;
   background: var(--accent-pink);
   color: #fff;
-  transform: rotate(-8deg);
 }
 
-.sticker--three {
-  top: 52%;
-  right: 0.85rem;
+.sticker--5 {
+  --rot: -2.5deg;
+}
+
+.sticker--6 {
+  --rot: 2deg;
   background: var(--accent-cobalt);
   color: #fff;
-  transform: rotate(-4deg);
+}
+
+.sticker--7 {
+  --rot: -1.5deg;
+  background: var(--accent-mint);
+  color: var(--ink-on-bright);
 }
 
 @media (max-width: 960px) {
@@ -994,7 +971,7 @@ html[data-theme="dark"] .theme-switch__thumb {
 }
 
 /* ==========================================================================
-   3. CUSTOM BENTO GRID SECTION
+   3. CUSTOM BENTO GRID SECTION (Sticker Slap Canvas)
    ========================================================================== */
 .bento-grid {
   display: grid;
@@ -1021,6 +998,10 @@ html[data-theme="dark"] .theme-switch__thumb {
   box-shadow: var(--shadow-hard-lg);
 }
 
+.bento-card--full {
+  grid-column: span 12;
+}
+
 .bento-card--wide {
   grid-column: span 7;
 }
@@ -1036,6 +1017,15 @@ html[data-theme="dark"] .theme-switch__thumb {
 
 .bento-card--third {
   grid-column: span 4;
+}
+
+.bento-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.15rem;
 }
 
 .bento-card__badge {
@@ -1066,175 +1056,9 @@ html[data-theme="dark"] .theme-switch__thumb {
   font-size: 0.92rem;
 }
 
-/* Bento 1: Kinetic Typography Playground */
-.bento-card--typo {
-  background: #141418;
-  color: #ffffff;
-}
-
-.bento-card--typo .bento-card__badge {
-  background: var(--accent-lime);
-  color: #141418;
-  border-color: #141418;
-}
-
-.bento-card--typo .bento-card__desc {
-  color: rgba(255, 255, 255, 0.78);
-}
-
-.typo-stage {
-  padding: 1.35rem 1rem;
-  border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px dashed rgba(255, 255, 255, 0.32);
-  text-align: center;
-  margin-bottom: 1rem;
-}
-
-.typo-stage__word {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 4.5vw, 3.3rem);
-  font-weight: 800;
-  line-height: 1;
-  color: var(--accent-sun);
-  transition: letter-spacing 0.12s ease, transform 0.12s ease;
-}
-
-.typo-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.typo-slider {
-  flex: 1;
-  min-width: 140px;
-  accent-color: var(--accent-lime);
-  cursor: pointer;
-}
-
-/* Bento 2: Poster Experiment Card */
-.bento-card__poster {
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  border: var(--border-ink);
-  aspect-ratio: 4 / 5;
-  margin-top: auto;
-  background: var(--bg-surface-muted);
-}
-
-.bento-card__poster img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.45s var(--ease-spring);
-}
-
-.bento-card:hover .bento-card__poster img {
-  transform: scale(1.04) rotate(0.8deg);
-}
-
-/* Bento 3: Interactive Mood & Color Swatches */
-.swatch-row {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
-  gap: 0.65rem;
-  margin-top: 0.4rem;
-}
-
-.swatch-btn {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  border-radius: 14px;
-  border: var(--border-ink);
-  cursor: pointer;
-  box-shadow: 2px 2px 0 var(--shadow-color);
-  transition: transform 0.2s var(--ease-bounce);
-  position: relative;
-}
-
-.swatch-btn:hover,
-.swatch-btn.is-active {
-  transform: translateY(-3px) scale(1.08);
-}
-
-.swatch-btn.is-active::after {
-  content: "✓";
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  font-weight: 900;
-  color: #141418;
-  background: rgba(255, 255, 255, 0.52);
-  border-radius: 12px;
-}
-
-.swatch-active-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin-top: 0.9rem;
-  padding: 0.35rem 0.8rem;
-  border-radius: var(--radius-pill);
-  border: 1.5px solid var(--border-color);
-  background: var(--bg-surface-muted);
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  font-weight: 700;
-  align-self: flex-start;
-}
-
-.swatch-active-pill__dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--active-accent);
-  border: 1px solid var(--border-color);
-}
-
-/* Bento 4: Core Skills & Tools Pills */
-.skill-cloud {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-}
-
-.skill-pill {
-  padding: 0.45rem 0.85rem;
-  border-radius: var(--radius-pill);
-  border: 1.5px solid var(--border-color);
-  background: var(--bg-surface-muted);
-  font-size: 0.82rem;
-  font-weight: 700;
-  transition: transform 0.2s var(--ease-bounce), background-color 0.2s ease, color 0.2s ease;
-}
-
-.skill-pill:hover {
-  background: var(--accent-sun);
-  color: var(--ink-on-bright);
-  transform: translateY(-2px) rotate(-2deg);
-}
-
-/* Bento 5: Square Visual Lab */
-.bento-card__square {
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  border: var(--border-ink);
-  aspect-ratio: 1 / 1;
-}
-
-.bento-card__square img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* Bento 6: Interactive Sticker Stamp Pad */
+/* Interactive Sticker Stamp Pad */
 .stamp-pad {
-  min-height: 170px;
+  min-height: 280px;
   border-radius: var(--radius-md);
   border: 2px dashed var(--ink-primary);
   background: var(--bg-surface-muted);
@@ -1244,11 +1068,12 @@ html[data-theme="dark"] .theme-switch__thumb {
   place-items: center;
   cursor: crosshair;
   user-select: none;
+  touch-action: manipulation;
 }
 
 .stamp-pad__hint {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   color: var(--ink-secondary);
   pointer-events: none;
   text-align: center;
@@ -1257,7 +1082,7 @@ html[data-theme="dark"] .theme-switch__thumb {
 
 .stamp-item {
   position: absolute;
-  font-size: 1.75rem;
+  font-size: 2rem;
   line-height: 1;
   transform: translate(-50%, -50%) scale(0);
   animation: stampPop 0.35s var(--ease-bounce) forwards;
@@ -1317,26 +1142,69 @@ html[data-theme="dark"] .theme-switch__thumb {
 
 .portrait-badge {
   position: absolute;
+  top: 1rem;
   left: 1rem;
-  bottom: 1rem;
-  padding: 0.5rem 0.95rem;
+  padding: 0.45rem 0.9rem;
   border-radius: var(--radius-pill);
   background: var(--bg-surface);
   border: var(--border-ink);
   font-weight: 800;
-  font-size: 0.82rem;
-  box-shadow: 3px 3px 0 var(--ink-primary);
+  font-size: 0.8rem;
+  box-shadow: 3px 3px 0 var(--shadow-color);
+}
+
+.portrait-age-badge {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: 16px;
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  border: var(--border-ink);
+  box-shadow: 3px 3px 0 var(--shadow-color);
+  max-width: calc(100% - 32px);
+}
+
+.portrait-age-badge__years {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--active-accent);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.portrait-age-badge__meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.portrait-age-badge__ticker {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .about-stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.85rem;
   margin-block: 1.5rem 2rem;
 }
 
 .stat-box {
-  padding: 1rem;
+  min-width: 170px;
+  padding: 1rem 1.25rem;
   border-radius: var(--radius-md);
   background: var(--bg-surface);
   border: var(--border-ink);

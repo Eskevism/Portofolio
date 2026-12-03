@@ -20,12 +20,12 @@ export const PORTFOLIO_PROFILE = {
   birthDate: '2005-07-29', // YYYY-MM-DD — powers the live age counter
   availability: 'Open for creative projects & collabs',
   heroHeadlinePrefix: 'Crafting',
-  heroHeadlineHighlight: 'playful',
-  heroHeadlineSuffix: ', bold & expressive visuals.',
+  heroHeadlineHighlight: 'expressive',
+  heroHeadlineSuffix: 'visuals that connect.',
   heroDescription:
-    "Hi, I'm Kevin. A Visual Communication Design (DKV) student at Unindra, class of 2023. I spend most of my time crafting visuals across graphic design, photography, video editing, and motion graphics. Feel free to scroll down and explore my selected works.",
+    'Thoughtful design and creative direction tailored to bring your brand’s story to life.',
   aboutBio:
-    "I'm Kevin Cahya Aryaputra, a Visual Communication Design student at Universitas Indraprasta PGRI (Unindra), class of 2023, based in Depok. I love blending graphic design, photography, video editing, and motion graphics into visual stories that feel energetic, tactile, and memorable.",
+    "I'm Kevin Cahya Aryaputra, a visual designer based in Depok. I love blending graphic design, illustration, editorial layout, and motion into visual stories that feel energetic, tactile, and memorable.",
   email: 'hello@kevincahya.id',
   whatsappNumber: '6281234567890',
   portrait: {
@@ -33,7 +33,6 @@ export const PORTFOLIO_PROFILE = {
     alt: 'Portrait of Kevin Cahya Aryaputra — 3:4 Ratio',
   },
   stats: [
-    { number: '2023', label: 'Unindra DKV Batch' },
     { number: '4', label: 'Core Disciplines' },
   ],
   socials: [
@@ -303,12 +302,11 @@ export const BENTO_SWATCHES = [
 ];
 
 export const CORE_SKILLS = [
-  'Motion Graphics',
-  'Graphic Design',
-  'Photography',
-  'Video Editing',
   'Brand Identity',
-  'Color Grading',
+  'Art Direction',
+  'Graphic Design',
+  'Editorial Layout',
+  'Illustration',
   'Visual Storytelling',
-  'Kinetic Typography',
+  'Motion Design',
 ];
