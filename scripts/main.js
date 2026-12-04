@@ -28,6 +28,8 @@ const DEFAULT_STATE = {
 
 let appState = structuredClone(DEFAULT_STATE);
 let ageTimer = null;
+let skillsFilter = 'all';
+let activeSkillToolIndex = null;
 
 function getHighlightedProjects() {
   const highlighted = appState.projects.filter((p) => p.featured !== false);
@@ -75,7 +77,119 @@ function startLiveAgeTicker(birthDateStr) {
 }
 
 /* ==========================================================================
-   0. HYDRATE PROFILE & BENTO
+   INTERACTIVE SKILLS & TOOLS WIDGET
+   ========================================================================== */
+function getChipTextColor(hex = '') {
+  const lightBgs = ['#b8f35b', '#ffd23f', '#3dd6a3'];
+  return lightBgs.includes(String(hex).toLowerCase()) ? '#141418' : '#ffffff';
+}
+
+function renderSkillsToolsWidget() {
+  const container = document.getElementById('skillsToolsPanel');
+  if (!container) return;
+
+  const items = Array.isArray(appState.profile.skillsTools)
+    ? appState.profile.skillsTools
+    : [];
+
+  const filtered = items
+    .map((item, idx) => ({ ...item, _idx: idx }))
+    .filter((item) => skillsFilter === 'all' || item.kind === skillsFilter);
+
+  const selectedItem =
+    activeSkillToolIndex !== null && items[activeSkillToolIndex]
+      ? items[activeSkillToolIndex]
+      : null;
+
+  container.innerHTML = `
+    <div class="skills-tools-head">
+      <div class="skills-tools-title-wrap">
+        <span class="skills-tools-eyebrow">⚡ Skills &amp; Tools</span>
+        <span class="skills-tools-count">${items.length} Loaded</span>
+      </div>
+
+      <div class="skills-tools-controls">
+        <div class="skills-filter-group" role="group" aria-label="Filter skills and tools">
+          <button type="button" class="skills-filter-btn ${skillsFilter === 'all' ? 'is-active' : ''}" data-st-filter="all">All</button>
+          <button type="button" class="skills-filter-btn ${skillsFilter === 'skill' ? 'is-active' : ''}" data-st-filter="skill">Skills</button>
+          <button type="button" class="skills-filter-btn ${skillsFilter === 'tool' ? 'is-active' : ''}" data-st-filter="tool">Tools</button>
+        </div>
+        <button type="button" class="skills-shuffle-btn" id="shuffleSkillsBtn" title="Shuffle & pick random highlight">
+          🎲 Shuffle
+        </button>
+      </div>
+    </div>
+
+    <div class="skills-tools-cloud">
+      ${
+        filtered.length > 0
+          ? filtered
+              .map((item) => {
+                const isSelected = activeSkillToolIndex === item._idx;
+                const bg = item.color || '#b8f35b';
+                const fg = getChipTextColor(bg);
+                return `
+                  <button
+                    type="button"
+                    class="skill-tool-chip ${isSelected ? 'is-popped' : ''}"
+                    data-st-idx="${item._idx}"
+                    style="--chip-bg: ${escapeHtml(bg)}; --chip-fg: ${fg};"
+                  >
+                    <span class="skill-tool-chip__icon">${escapeHtml(item.icon || '✦')}</span>
+                    <span class="skill-tool-chip__name">${escapeHtml(item.name)}</span>
+                    <span class="skill-tool-chip__kind">${item.kind === 'tool' ? 'Tool' : 'Skill'}</span>
+                  </button>
+                `;
+              })
+              .join('')
+          : '<p class="skills-tools-empty">No items in this filter yet.</p>'
+      }
+    </div>
+
+    <div class="skills-tools-status" aria-live="polite">
+      ${
+        selectedItem
+          ? `<span>${escapeHtml(selectedItem.icon || '✦')} <strong>${escapeHtml(selectedItem.name)}</strong> — ${
+              selectedItem.kind === 'tool' ? 'Go-to Creative Tool' : 'Core Visual Discipline'
+            }!</span>`
+          : '<span>Click any badge to equip or hit Shuffle to explore!</span>'
+      }
+    </div>
+  `;
+
+  container.querySelectorAll('[data-st-filter]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      skillsFilter = btn.dataset.stFilter || 'all';
+      renderSkillsToolsWidget();
+    });
+  });
+
+  container.querySelectorAll('[data-st-idx]').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const idx = Number(chip.dataset.stIdx);
+      activeSkillToolIndex = activeSkillToolIndex === idx ? null : idx;
+      renderSkillsToolsWidget();
+      const picked = items[idx];
+      if (picked && activeSkillToolIndex !== null) {
+        showToast(`${picked.icon || '✦'} ${picked.name} equipped!`);
+      }
+    });
+  });
+
+  container.querySelector('#shuffleSkillsBtn')?.addEventListener('click', () => {
+    if (items.length <= 1) return;
+    for (let i = items.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    activeSkillToolIndex = 0;
+    renderSkillsToolsWidget();
+    showToast(`🎲 Spotlight: ${items[0].icon || '✦'} ${items[0].name}!`);
+  });
+}
+
+/* ==========================================================================
+0. HYDRATE PROFILE & BENTO
    ========================================================================== */
 function hydrateProfileAndBento() {
   const p = appState.profile;
@@ -115,27 +229,11 @@ function hydrateProfileAndBento() {
   }
 
   startLiveAgeTicker(p.birthDate || '2005-07-29');
-
-  const statsContainer = document.getElementById('aboutStats');
-  if (statsContainer) {
-    const filteredStats = (p.stats || []).filter(
-      (stat) => !/unindra|batch/i.test(stat.label || ''),
-    );
-    statsContainer.innerHTML = filteredStats
-      .map(
-        (stat) => `
-          <div class="stat-box">
-            <span class="stat-box__num">${escapeHtml(stat.number)}</span>
-            <span class="stat-box__label">${escapeHtml(stat.label)}</span>
-          </div>
-        `,
-      )
-      .join('');
-  }
+  renderSkillsToolsWidget();
 
   const socialRow = document.getElementById('socialRow');
   if (socialRow) {
-    socialRow.innerHTML = p.socials
+    socialRow.innerHTML = (p.socials || [])
       .map(
         (social) => `
           <a
@@ -153,7 +251,7 @@ function hydrateProfileAndBento() {
 }
 
 /* ==========================================================================
-   1. HERO CURSOR-REACTIVE STAGE
+1. HERO CURSOR-REACTIVE STAGE
    ========================================================================== */
 function initHeroStage() {
   const stage = document.getElementById('heroStage');
@@ -220,7 +318,7 @@ function initHeroStage() {
 }
 
 /* ==========================================================================
-   2. FEATURED WORKS HIGHLIGHT CAROUSEL
+2. FEATURED WORKS HIGHLIGHT CAROUSEL
    ========================================================================== */
 function createCarousel(blogModal) {
   const viewport = document.getElementById('carouselViewport');
@@ -396,7 +494,7 @@ function createCarousel(blogModal) {
 }
 
 /* ==========================================================================
-   3. PLAYGROUND STICKER CANVAS INTERACTION
+3. PLAYGROUND STICKER CANVAS INTERACTION
    ========================================================================== */
 function initBentoGrid() {
   const stampPad = document.getElementById('stampPad');
@@ -437,7 +535,7 @@ function initBentoGrid() {
 }
 
 /* ==========================================================================
-   4. INTERACTIVE CONTACT
+4. INTERACTIVE CONTACT
    ========================================================================== */
 function initContactSection() {
   const topicChips = document.querySelectorAll('.topic-chip');
