@@ -1,13 +1,16 @@
 import {
   PORTFOLIO_PROFILE,
+  SKILLS_TOOLS,
   FEATURED_PROJECTS,
-  BENTO_SWATCHES,
   CORE_SKILLS,
 } from './data.js';
 import { loadPortfolioState } from './storage.js';
 import {
   showToast,
   escapeHtml,
+  normalizeExternalUrl,
+  renderSkillToolIcon,
+  SOCIAL_PLATFORMS,
   initThemeSwitch,
   hydrateShellChrome,
   initMobileNav,
@@ -18,6 +21,7 @@ import {
 
 const DEFAULT_STATE = {
   profile: PORTFOLIO_PROFILE,
+  skillsTools: SKILLS_TOOLS,
   projects: FEATURED_PROJECTS,
   bento: {
     posterImage: './assets/experiments/exp-poster.svg',
@@ -75,8 +79,77 @@ function startLiveAgeTicker(birthDateStr) {
 }
 
 /* ==========================================================================
-   0. HYDRATE PROFILE & BENTO
+   0. HYDRATE PROFILE, SKILLS & TOOLS, SOCIALS & BENTO
    ========================================================================== */
+function renderSkillsAndTools() {
+  const grid = document.getElementById('skillsToolsGrid');
+  const countEl = document.getElementById('skillsToolsCount');
+  const items = Array.isArray(appState.skillsTools) ? appState.skillsTools : [];
+
+  if (countEl) {
+    countEl.textContent = `${items.length} ${items.length === 1 ? 'Item' : 'Items'}`;
+  }
+
+  if (!grid) return;
+
+  if (items.length === 0) {
+    grid.innerHTML = `
+      <div class="skills-tools-empty">
+        No skills or tools added yet.
+      </div>
+    `;
+    return;
+  }
+
+  grid.innerHTML = items
+    .map(
+      (item) => `
+        <article class="skill-tool-card">
+          <div class="skill-tool-card__icon">${renderSkillToolIcon(item)}</div>
+          <span class="skill-tool-card__name">${escapeHtml(item.name || 'Untitled Skill')}</span>
+        </article>
+      `,
+    )
+    .join('');
+}
+
+function renderAboutSocialLinks(profile) {
+  const wrapper = document.getElementById('aboutSocials');
+  const socialRow = document.getElementById('socialRow');
+  if (!socialRow) return;
+
+  const linkMap = profile.socialLinks || {};
+  const activePlatforms = SOCIAL_PLATFORMS.map((platform) => ({
+    ...platform,
+    url: normalizeExternalUrl(linkMap[platform.key] || ''),
+  })).filter((platform) => Boolean(platform.url));
+
+  if (activePlatforms.length === 0) {
+    socialRow.innerHTML = '';
+    if (wrapper) wrapper.hidden = true;
+    return;
+  }
+
+  if (wrapper) wrapper.hidden = false;
+  socialRow.innerHTML = activePlatforms
+    .map(
+      (platform) => `
+        <a
+          href="${escapeHtml(platform.url)}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-link"
+          aria-label="${escapeHtml(platform.label)}"
+          data-cursor="${escapeHtml(platform.label)}"
+        >
+          ${platform.svg}
+          <span>${escapeHtml(platform.label)}</span>
+        </a>
+      `,
+    )
+    .join('');
+}
+
 function hydrateProfileAndBento() {
   const p = appState.profile;
   hydrateShellChrome(p);
@@ -115,41 +188,8 @@ function hydrateProfileAndBento() {
   }
 
   startLiveAgeTicker(p.birthDate || '2005-07-29');
-
-  const statsContainer = document.getElementById('aboutStats');
-  if (statsContainer) {
-    const filteredStats = (p.stats || []).filter(
-      (stat) => !/unindra|batch/i.test(stat.label || ''),
-    );
-    statsContainer.innerHTML = filteredStats
-      .map(
-        (stat) => `
-          <div class="stat-box">
-            <span class="stat-box__num">${escapeHtml(stat.number)}</span>
-            <span class="stat-box__label">${escapeHtml(stat.label)}</span>
-          </div>
-        `,
-      )
-      .join('');
-  }
-
-  const socialRow = document.getElementById('socialRow');
-  if (socialRow) {
-    socialRow.innerHTML = p.socials
-      .map(
-        (social) => `
-          <a
-            href="${escapeHtml(social.url)}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="social-link"
-          >
-            ${escapeHtml(social.label)} ↗
-          </a>
-        `,
-      )
-      .join('');
-  }
+  renderSkillsAndTools();
+  renderAboutSocialLinks(p);
 }
 
 /* ==========================================================================

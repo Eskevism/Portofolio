@@ -1,5 +1,6 @@
 import {
   PORTFOLIO_PROFILE,
+  SKILLS_TOOLS,
   FEATURED_PROJECTS,
   CORE_SKILLS,
 } from './data.js';
@@ -15,6 +16,7 @@ import {
 
 const DEFAULT_STATE = {
   profile: PORTFOLIO_PROFILE,
+  skillsTools: SKILLS_TOOLS,
   projects: FEATURED_PROJECTS,
   bento: {
     posterImage: './assets/experiments/exp-poster.svg',

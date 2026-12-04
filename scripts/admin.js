@@ -1,6 +1,7 @@
 import {
   STUDIO_CONFIG,
   PORTFOLIO_PROFILE,
+  SKILLS_TOOLS,
   FEATURED_PROJECTS,
   BENTO_SWATCHES,
   CORE_SKILLS,
@@ -15,6 +16,7 @@ import { createStudioController } from './studio.js';
 
 const DEFAULT_STATE = {
   profile: PORTFOLIO_PROFILE,
+  skillsTools: SKILLS_TOOLS,
   projects: FEATURED_PROJECTS,
   bento: {
     posterImage: './assets/experiments/exp-poster.svg',
@@ -130,9 +132,13 @@ async function startStudioWorkspace(showLogout) {
 
   const studioCtrl = createStudioController({
     getState: () => appState,
-    commitState: (nextState) => {
+    commitState: async (nextState, opts = {}) => {
       appState = nextState;
       clearTimeout(saveTimer);
+      if (opts.immediate) {
+        await savePortfolioState(appState);
+        return;
+      }
       saveTimer = setTimeout(() => {
         savePortfolioState(appState);
       }, 150);
