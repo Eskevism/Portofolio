@@ -75,7 +75,7 @@ export function createStudioController({
     el.appendChild(input);
 
     el.addEventListener('click', (e) => {
-      if (e.target.closest('button, input, textarea, select')) return;
+      if (e.target.closest('button, input, textarea')) return;
       input.click();
     });
 
@@ -587,269 +587,64 @@ export function createStudioController({
   }
 
   /* ------------------------------------------------------------------------
-     TAB 2: PROFILE, HERO, SKILLS & TOOLS, SOCIALS
+     TAB 2: PROFILE & HERO EDITOR
      ------------------------------------------------------------------------ */
   function renderProfileTab(state) {
     const p = state.profile;
-    p.skillsTools = Array.isArray(p.skillsTools) ? p.skillsTools : [];
-    p.socials = Array.isArray(p.socials) ? p.socials : [];
-
-    const emojiOptions = ['✦', '🎨', '✏️', '⚡', '🎬', '◈', '✒️', '🖼️', '🎞️', '📷', '🧊', '🎯'];
-    const colorOptions = [
-      { label: 'Lime', value: '#b8f35b' },
-      { label: 'Sun', value: '#ffd23f' },
-      { label: 'Mint', value: '#3dd6a3' },
-      { label: 'Coral', value: '#ff5a36' },
-      { label: 'Pink', value: '#ff6b9d' },
-      { label: 'Cobalt', value: '#2a4dff' },
-      { label: 'Violet', value: '#7c3aed' },
-    ];
-    const quickPresets = [
-      { name: 'Figma', kind: 'tool', icon: '◈', color: '#ff5a36' },
-      { name: 'Illustrator', kind: 'tool', icon: '✒️', color: '#ffd23f' },
-      { name: 'Photoshop', kind: 'tool', icon: '🖼️', color: '#2a4dff' },
-      { name: 'After Effects', kind: 'tool', icon: '🎬', color: '#7c3aed' },
-      { name: 'Premiere Pro', kind: 'tool', icon: '🎞️', color: '#ff6b9d' },
-      { name: 'Blender', kind: 'tool', icon: '🧊', color: '#3dd6a3' },
-      { name: 'InDesign', kind: 'tool', icon: '📰', color: '#ff6b9d' },
-      { name: 'Brand Identity', kind: 'skill', icon: '✦', color: '#b8f35b' },
-      { name: 'Art Direction', kind: 'skill', icon: '🎯', color: '#ffd23f' },
-      { name: 'Illustration', kind: 'skill', icon: '✏️', color: '#ff5a36' },
-      { name: 'Motion Design', kind: 'skill', icon: '⚡', color: '#2a4dff' },
-    ];
-    const socialPresets = [
-      { label: 'Instagram', url: 'https://instagram.com/' },
-      { label: 'Behance', url: 'https://behance.net/' },
-      { label: 'TikTok', url: 'https://tiktok.com/@' },
-      { label: 'Dribbble', url: 'https://dribbble.com/' },
-      { label: 'YouTube', url: 'https://youtube.com/' },
-      { label: 'LinkedIn', url: 'https://linkedin.com/in/' },
-    ];
-
     studioBody.innerHTML = `
-      <div style="display:grid; gap:1.25rem; max-width:920px; margin-inline:auto;">
-        <div class="studio-panel">
-          <h3 style="margin-top:0; font-family:var(--font-display);">Edit Profile, Hero &amp; Contact</h3>
-          <div class="studio-form-grid">
-            <div class="studio-field">
-              <label for="profName">Full Name</label>
-              <input class="studio-input" id="profName" value="${escapeHtml(p.name)}" />
-            </div>
-            <div class="studio-field">
-              <label for="profMark">Badge Initials</label>
-              <input class="studio-input" id="profMark" maxlength="4" value="${escapeHtml(p.brandMark)}" />
-            </div>
-            <div class="studio-field">
-              <label for="profRole">Role / Major</label>
-              <input class="studio-input" id="profRole" value="${escapeHtml(p.role)}" />
-            </div>
-            <div class="studio-field">
-              <label for="profLocation">Location</label>
-              <input class="studio-input" id="profLocation" value="${escapeHtml(p.location)}" />
-            </div>
-            <div class="studio-field">
-              <label for="profBirthDate">Birthdate (Live Age)</label>
-              <input class="studio-input" id="profBirthDate" type="date" value="${escapeHtml(p.birthDate || '2005-07-29')}" />
-            </div>
-            <div class="studio-field">
-              <label for="profEmail">Contact Email</label>
-              <input class="studio-input" id="profEmail" value="${escapeHtml(p.email)}" />
-            </div>
-            <div class="studio-field">
-              <label for="profWa">WhatsApp Number (628xxx)</label>
-              <input class="studio-input" id="profWa" value="${escapeHtml(p.whatsappNumber)}" />
-            </div>
-            <div class="studio-field">
-              <label for="profHighlight">Hero Highlight Word</label>
-              <input class="studio-input" id="profHighlight" value="${escapeHtml(p.heroHeadlineHighlight)}" />
-            </div>
-            <div class="studio-field studio-field--full">
-              <label for="profAvail">Availability Status</label>
-              <input class="studio-input" id="profAvail" value="${escapeHtml(p.availability)}" />
-            </div>
-            <div class="studio-field studio-field--full">
-              <label for="profHeroDesc">Hero Description</label>
-              <textarea class="studio-textarea" id="profHeroDesc">${escapeHtml(p.heroDescription)}</textarea>
-            </div>
-            <div class="studio-field studio-field--full">
-              <label for="profBio">About Bio</label>
-              <textarea class="studio-textarea" id="profBio">${escapeHtml(p.aboutBio)}</textarea>
-            </div>
-            <div class="studio-field studio-field--full">
-              <label>Portrait Photo (3:4 Ratio — Drag &amp; Drop)</label>
-              <div class="studio-dropzone" id="portraitDropzone">
-                <img class="studio-dropzone__preview" style="max-width:220px; margin-inline:auto;" src="${escapeHtml(p.portrait.src)}" alt="Portrait preview" />
-                <div class="studio-dropzone__hint">Drag &amp; drop a portrait photo or click here</div>
-              </div>
-            </div>
+      <div class="studio-panel" style="max-width:860px; margin-inline:auto;">
+        <h3 style="margin-top:0; font-family:var(--font-display);">Edit Profile, Hero &amp; Contact</h3>
+        <div class="studio-form-grid">
+          <div class="studio-field">
+            <label for="profName">Full Name</label>
+            <input class="studio-input" id="profName" value="${escapeHtml(p.name)}" />
           </div>
-        </div>
-
-        <div class="studio-panel">
-          <div style="margin-bottom:0.85rem;">
-            <h3 style="margin:0; font-family:var(--font-display);">⚡ Skills &amp; Tools Deck (${p.skillsTools.length})</h3>
-            <p style="margin:0.2rem 0 0; font-size:0.82rem; color:var(--ink-secondary);">
-              Customize the interactive badges shown in your About section.
-            </p>
+          <div class="studio-field">
+            <label for="profMark">Badge Initials</label>
+            <input class="studio-input" id="profMark" maxlength="4" value="${escapeHtml(p.brandMark)}" />
           </div>
-
-          <div class="studio-st-deck" id="studioStDeck">
-            ${
-              p.skillsTools.length > 0
-                ? p.skillsTools
-                    .map((item, idx) => {
-                      const lightBgs = ['#b8f35b', '#ffd23f', '#3dd6a3'];
-                      const fg = lightBgs.includes(String(item.color).toLowerCase()) ? '#141418' : '#ffffff';
-                      return `
-                        <div class="studio-st-card" style="--chip-bg:${escapeHtml(item.color || '#b8f35b')}; --chip-fg:${fg};">
-                          <span class="studio-st-card__badge">
-                            <span>${escapeHtml(item.icon || '✦')}</span>
-                            <strong>${escapeHtml(item.name)}</strong>
-                            <small>${item.kind === 'tool' ? 'Tool' : 'Skill'}</small>
-                          </span>
-                          <div class="studio-st-card__actions">
-                            <button type="button" class="icon-btn" data-st-move="${idx}" data-dir="-1" ${idx === 0 ? 'disabled' : ''} title="Move left">←</button>
-                            <button type="button" class="icon-btn" data-st-move="${idx}" data-dir="1" ${idx === p.skillsTools.length - 1 ? 'disabled' : ''} title="Move right">→</button>
-                            <button type="button" class="icon-btn" data-st-toggle="${idx}" title="Switch Skill / Tool">⇄</button>
-                            <button type="button" class="icon-btn icon-btn--danger" data-st-del="${idx}" title="Remove">✕</button>
-                          </div>
-                        </div>
-                      `;
-                    })
-                    .join('')
-                : '<p style="margin:0; font-size:0.85rem; color:var(--ink-secondary);">No skills or tools yet. Add one below!</p>'
-            }
+          <div class="studio-field">
+            <label for="profRole">Role / Major</label>
+            <input class="studio-input" id="profRole" value="${escapeHtml(p.role)}" />
           </div>
-
-          <div style="margin-block:1rem;">
-            <span class="studio-mini-label">Quick-Add Popular DKV Presets (1-Click):</span>
-            <div class="studio-preset-row">
-              ${quickPresets
-                .map((preset, i) => {
-                  const exists = p.skillsTools.some(
-                    (it) => it.name.toLowerCase() === preset.name.toLowerCase(),
-                  );
-                  return `
-                    <button
-                      type="button"
-                      class="studio-preset-btn ${exists ? 'is-added' : ''}"
-                      data-st-preset="${i}"
-                    >
-                      ${exists ? '✓' : '+'} ${escapeHtml(preset.icon)} ${escapeHtml(preset.name)}
-                    </button>
-                  `;
-                })
-                .join('')}
+          <div class="studio-field">
+            <label for="profLocation">Location</label>
+            <input class="studio-input" id="profLocation" value="${escapeHtml(p.location)}" />
+          </div>
+          <div class="studio-field">
+            <label for="profBirthDate">Birthdate (Live Age)</label>
+            <input class="studio-input" id="profBirthDate" type="date" value="${escapeHtml(p.birthDate || '2005-07-29')}" />
+          </div>
+          <div class="studio-field">
+            <label for="profEmail">Contact Email</label>
+            <input class="studio-input" id="profEmail" value="${escapeHtml(p.email)}" />
+          </div>
+          <div class="studio-field">
+            <label for="profWa">WhatsApp Number (628xxx)</label>
+            <input class="studio-input" id="profWa" value="${escapeHtml(p.whatsappNumber)}" />
+          </div>
+          <div class="studio-field">
+            <label for="profHighlight">Hero Highlight Word</label>
+            <input class="studio-input" id="profHighlight" value="${escapeHtml(p.heroHeadlineHighlight)}" />
+          </div>
+          <div class="studio-field studio-field--full">
+            <label for="profAvail">Availability Status</label>
+            <input class="studio-input" id="profAvail" value="${escapeHtml(p.availability)}" />
+          </div>
+          <div class="studio-field studio-field--full">
+            <label for="profHeroDesc">Hero Description</label>
+            <textarea class="studio-textarea" id="profHeroDesc">${escapeHtml(p.heroDescription)}</textarea>
+          </div>
+          <div class="studio-field studio-field--full">
+            <label for="profBio">About Bio</label>
+            <textarea class="studio-textarea" id="profBio">${escapeHtml(p.aboutBio)}</textarea>
+          </div>
+          <div class="studio-field studio-field--full">
+            <label>Portrait Photo (3:4 Ratio — Drag &amp; Drop)</label>
+            <div class="studio-dropzone" id="portraitDropzone">
+              <img class="studio-dropzone__preview" style="max-width:220px; margin-inline:auto;" src="${escapeHtml(p.portrait.src)}" alt="Portrait preview" />
+              <div class="studio-dropzone__hint">Drag &amp; drop a portrait photo or click here</div>
             </div>
-          </div>
-
-          <div class="studio-st-composer">
-            <div class="studio-form-grid" style="margin-bottom:0.75rem;">
-              <div class="studio-field">
-                <label for="stNewName">Custom Name</label>
-                <input class="studio-input" id="stNewName" placeholder="e.g. 3D Typography or Blender" />
-              </div>
-              <div class="studio-field">
-                <label for="stNewKind">Category</label>
-                <select class="studio-input" id="stNewKind">
-                  <option value="skill">Skill (Discipline)</option>
-                  <option value="tool">Tool (Software / Gear)</option>
-                </select>
-              </div>
-            </div>
-
-            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.85rem;">
-              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem;">
-                <span class="studio-mini-label" style="margin:0 0.25rem 0 0;">Icon:</span>
-                <input class="studio-input" id="stNewIcon" value="✦" maxlength="4" style="width:54px; text-align:center; padding:0.35rem;" />
-                ${emojiOptions
-                  .map(
-                    (em) => `<button type="button" class="studio-emoji-btn" data-st-emoji="${em}">${em}</button>`,
-                  )
-                  .join('')}
-              </div>
-
-              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem;">
-                <span class="studio-mini-label" style="margin:0 0.25rem 0 0;">Color:</span>
-                <input type="hidden" id="stNewColor" value="#b8f35b" />
-                ${colorOptions
-                  .map(
-                    (c, i) => `
-                      <button
-                        type="button"
-                        class="studio-color-dot ${i === 0 ? 'is-selected' : ''}"
-                        data-st-color="${c.value}"
-                        style="background:${c.value};"
-                        title="${c.label}"
-                        aria-label="${c.label}"
-                      ></button>
-                    `,
-                  )
-                  .join('')}
-              </div>
-
-              <button type="button" class="btn btn--primary btn--sm" id="stAddCustomBtn">
-                + Add Badge
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="studio-panel">
-          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.6rem; margin-bottom:0.85rem;">
-            <div>
-              <h3 style="margin:0; font-family:var(--font-display);">🔗 Social &amp; Contact Links (${p.socials.length})</h3>
-              <p style="margin:0.2rem 0 0; font-size:0.82rem; color:var(--ink-secondary);">
-                Displayed at the bottom of your Contact Me panel (Instagram, Behance, YouTube, LinkedIn, etc.).
-              </p>
-            </div>
-            <button type="button" class="btn btn--primary btn--sm" id="addSocialBtn">+ Add Link</button>
-          </div>
-
-          <div class="studio-preset-row" style="margin-bottom:0.9rem;">
-            ${socialPresets
-              .map(
-                (sp, i) => `
-                  <button type="button" class="studio-preset-btn" data-social-preset="${i}">
-                    + ${escapeHtml(sp.label)}
-                  </button>
-                `,
-              )
-              .join('')}
-          </div>
-
-          <div class="studio-social-list" id="studioSocialList">
-            ${
-              p.socials.length > 0
-                ? p.socials
-                    .map(
-                      (soc, idx) => `
-                        <div class="studio-social-row">
-                          <input
-                            class="studio-input"
-                            data-soc-field="label"
-                            data-soc-idx="${idx}"
-                            value="${escapeHtml(soc.label)}"
-                            placeholder="Platform (e.g. Instagram)"
-                          />
-                          <input
-                            class="studio-input"
-                            data-soc-field="url"
-                            data-soc-idx="${idx}"
-                            value="${escapeHtml(soc.url)}"
-                            placeholder="https://..."
-                          />
-                          <div style="display:flex; gap:0.35rem;">
-                            <button type="button" class="icon-btn" data-soc-move="${idx}" data-dir="-1" ${idx === 0 ? 'disabled' : ''} aria-label="Move up">↑</button>
-                            <button type="button" class="icon-btn" data-soc-move="${idx}" data-dir="1" ${idx === p.socials.length - 1 ? 'disabled' : ''} aria-label="Move down">↓</button>
-                            <button type="button" class="icon-btn icon-btn--danger" data-soc-del="${idx}" aria-label="Delete link">✕</button>
-                          </div>
-                        </div>
-                      `,
-                    )
-                    .join('')
-                : '<p style="margin:0; font-size:0.85rem; color:var(--ink-secondary);">No social links yet.</p>'
-            }
           </div>
         </div>
       </div>
@@ -886,158 +681,6 @@ export function createStudioController({
           showToast(err.message);
         }
       },
-    });
-
-    studioBody.querySelectorAll('[data-st-move]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const idx = Number(btn.dataset.stMove);
-        const dir = Number(btn.dataset.dir);
-        const target = idx + dir;
-        if (target < 0 || target >= p.skillsTools.length) return;
-        const [moved] = p.skillsTools.splice(idx, 1);
-        p.skillsTools.splice(target, 0, moved);
-        commitState(state, { rerenderPage: true });
-        render();
-      });
-    });
-
-    studioBody.querySelectorAll('[data-st-toggle]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const idx = Number(btn.dataset.stToggle);
-        const item = p.skillsTools[idx];
-        if (!item) return;
-        item.kind = item.kind === 'tool' ? 'skill' : 'tool';
-        commitState(state, { rerenderPage: true });
-        render();
-        showToast(`${item.name} switched to ${item.kind === 'tool' ? 'Tool' : 'Skill'}!`);
-      });
-    });
-
-    studioBody.querySelectorAll('[data-st-del]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const idx = Number(btn.dataset.stDel);
-        p.skillsTools.splice(idx, 1);
-        commitState(state, { rerenderPage: true });
-        render();
-        showToast('Badge removed.');
-      });
-    });
-
-    studioBody.querySelectorAll('[data-st-preset]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const preset = quickPresets[Number(btn.dataset.stPreset)];
-        if (!preset) return;
-        const existsIdx = p.skillsTools.findIndex(
-          (it) => it.name.toLowerCase() === preset.name.toLowerCase(),
-        );
-        if (existsIdx >= 0) {
-          p.skillsTools.splice(existsIdx, 1);
-          showToast(`Removed ${preset.name}`);
-        } else {
-          p.skillsTools.push({ ...preset });
-          showToast(`Added ${preset.icon} ${preset.name}!`);
-        }
-        commitState(state, { rerenderPage: true });
-        render();
-      });
-    });
-
-    studioBody.querySelectorAll('[data-st-emoji]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const iconInput = studioBody.querySelector('#stNewIcon');
-        if (iconInput) iconInput.value = btn.dataset.stEmoji;
-      });
-    });
-
-    studioBody.querySelectorAll('[data-st-color]').forEach((dot) => {
-      dot.addEventListener('click', () => {
-        studioBody.querySelectorAll('[data-st-color]').forEach((d) => d.classList.remove('is-selected'));
-        dot.classList.add('is-selected');
-        const colorInput = studioBody.querySelector('#stNewColor');
-        if (colorInput) colorInput.value = dot.dataset.stColor;
-      });
-    });
-
-    const addCustomSkillTool = () => {
-      const nameEl = studioBody.querySelector('#stNewName');
-      const kindEl = studioBody.querySelector('#stNewKind');
-      const iconEl = studioBody.querySelector('#stNewIcon');
-      const colorEl = studioBody.querySelector('#stNewColor');
-      const name = (nameEl?.value || '').trim();
-      if (!name) {
-        showToast('Please enter a skill or tool name!');
-        nameEl?.focus();
-        return;
-      }
-      p.skillsTools.push({
-        name,
-        kind: kindEl?.value === 'tool' ? 'tool' : 'skill',
-        icon: (iconEl?.value || '✦').trim() || '✦',
-        color: colorEl?.value || '#b8f35b',
-      });
-      commitState(state, { rerenderPage: true });
-      render();
-      showToast(`Added ${name}!`);
-    };
-
-    studioBody.querySelector('#stAddCustomBtn')?.addEventListener('click', addCustomSkillTool);
-    studioBody.querySelector('#stNewName')?.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        addCustomSkillTool();
-      }
-    });
-
-    studioBody.querySelector('#addSocialBtn')?.addEventListener('click', () => {
-      p.socials.push({ label: 'New Platform', url: 'https://' });
-      commitState(state, { rerenderPage: true });
-      render();
-      showToast('New social link added!');
-    });
-
-    studioBody.querySelectorAll('[data-social-preset]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const sp = socialPresets[Number(btn.dataset.socialPreset)];
-        if (!sp) return;
-        p.socials.push({ ...sp });
-        commitState(state, { rerenderPage: true });
-        render();
-        showToast(`Added ${sp.label} link! Update your username URL.`);
-      });
-    });
-
-    studioBody.querySelectorAll('[data-soc-field]').forEach((input) => {
-      input.addEventListener('input', () => {
-        const idx = Number(input.dataset.socIdx);
-        const field = input.dataset.socField;
-        if (p.socials[idx]) {
-          p.socials[idx][field] = input.value;
-          commitState(state, { rerenderPage: true });
-        }
-      });
-    });
-
-    studioBody.querySelectorAll('[data-soc-move]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const idx = Number(btn.dataset.socMove);
-        const dir = Number(btn.dataset.dir);
-        const target = idx + dir;
-        if (target < 0 || target >= p.socials.length) return;
-        const [moved] = p.socials.splice(idx, 1);
-        p.socials.splice(target, 0, moved);
-        commitState(state, { rerenderPage: true });
-        render();
-      });
-    });
-
-    studioBody.querySelectorAll('[data-soc-del]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const idx = Number(btn.dataset.socDel);
-        p.socials.splice(idx, 1);
-        commitState(state, { rerenderPage: true });
-        render();
-        showToast('Social link removed.');
-      });
     });
   }
 
