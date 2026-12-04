@@ -2,26 +2,15 @@
  * ============================================================================
  * STORAGE, IMAGE COMPRESSION & EXPORT HELPER
  * ============================================================================
+ * Menyimpan draf editan Studio Mode di IndexedDB (kapasitas besar untuk foto
+ * drag & drop) dengan fallback localStorage, serta menghasilkan file
+ * `scripts/data.js` siap deploy ke Vercel.
  */
 
 const DB_NAME = 'dkv_portfolio_studio_db';
 const STORE_NAME = 'studio_state';
 const STATE_KEY = 'active_portfolio_v1';
 const LS_FALLBACK_KEY = 'dkv_portfolio_studio_fallback_v1';
-
-export const DEFAULT_SKILLS_TOOLS = [
-  { name: 'Brand Identity', kind: 'skill', icon: '✦', color: '#b8f35b' },
-  { name: 'Art Direction', kind: 'skill', icon: '🎯', color: '#ffd23f' },
-  { name: 'Graphic Design', kind: 'skill', icon: '🎨', color: '#ff6b9d' },
-  { name: 'Editorial Layout', kind: 'skill', icon: '📰', color: '#3dd6a3' },
-  { name: 'Illustration', kind: 'skill', icon: '✏️', color: '#ff5a36' },
-  { name: 'Motion Design', kind: 'skill', icon: '⚡', color: '#2a4dff' },
-  { name: 'Figma', kind: 'tool', icon: '◈', color: '#ff5a36' },
-  { name: 'Illustrator', kind: 'tool', icon: '✒️', color: '#ffd23f' },
-  { name: 'Photoshop', kind: 'tool', icon: '🖼️', color: '#2a4dff' },
-  { name: 'After Effects', kind: 'tool', icon: '🎬', color: '#7c3aed' },
-  { name: 'Premiere Pro', kind: 'tool', icon: '🎞️', color: '#ff6b9d' },
-];
 
 function openDatabase() {
   return new Promise((resolve, reject) => {
@@ -62,7 +51,7 @@ export async function loadPortfolioState(defaultState) {
     // Ignore parse errors
   }
 
-  return mergeWithDefaults({}, defaultState);
+  return structuredClone(defaultState);
 }
 
 export async function savePortfolioState(state) {
@@ -104,17 +93,9 @@ export async function clearPortfolioState() {
   }
 }
 
-function mergeWithDefaults(saved = {}, defaults) {
-  const mergedProfile = { ...defaults.profile, ...(saved.profile || {}) };
-  if (!Array.isArray(mergedProfile.skillsTools)) {
-    mergedProfile.skillsTools = structuredClone(DEFAULT_SKILLS_TOOLS);
-  }
-  if (!Array.isArray(mergedProfile.socials)) {
-    mergedProfile.socials = [];
-  }
-
+function mergeWithDefaults(saved, defaults) {
   return {
-    profile: mergedProfile,
+    profile: { ...defaults.profile, ...(saved.profile || {}) },
     projects: Array.isArray(saved.projects) ? saved.projects : structuredClone(defaults.projects),
     bento: {
       posterImage: saved.bento?.posterImage || defaults.bento.posterImage,
@@ -126,6 +107,10 @@ function mergeWithDefaults(saved = {}, defaults) {
   };
 }
 
+/**
+ * Mengompres foto yang di-drag & drop agar ringan saat disimpan dan
+ * tetap tajam saat diekspor ke data.js (maks lebar 1400px).
+ */
 export function compressImageFile(file, maxWidth = 1400, quality = 0.84) {
   return new Promise((resolve, reject) => {
     if (!file || !file.type.startsWith('image/')) {
@@ -133,6 +118,7 @@ export function compressImageFile(file, maxWidth = 1400, quality = 0.84) {
       return;
     }
 
+    // Jika SVG, baca langsung sebagai data URL tanpa rasterisasi
     if (file.type === 'image/svg+xml') {
       const reader = new FileReader();
       reader.onload = () => resolve(String(reader.result));
@@ -170,6 +156,9 @@ export function compressImageFile(file, maxWidth = 1400, quality = 0.84) {
   });
 }
 
+/**
+ * Menghasilkan file `scripts/data.js` lengkap siap timpa & deploy ke Vercel.
+ */
 export function buildDataJsSource(state, swatches, studioConfig) {
   const serialize = (val) => JSON.stringify(val, null, 2);
 
