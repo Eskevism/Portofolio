@@ -93,56 +93,10 @@ export async function clearPortfolioState() {
   }
 }
 
-function normalizeSocialLinks(savedProfile = {}, defaultProfile = {}) {
-  const defaultLinks = defaultProfile.socialLinks || {
-    instagram: '',
-    tiktok: '',
-    linkedin: '',
-    behance: '',
-  };
-
-  if (savedProfile.socialLinks && typeof savedProfile.socialLinks === 'object') {
-    return {
-      instagram: savedProfile.socialLinks.instagram ?? defaultLinks.instagram ?? '',
-      tiktok: savedProfile.socialLinks.tiktok ?? defaultLinks.tiktok ?? '',
-      linkedin: savedProfile.socialLinks.linkedin ?? defaultLinks.linkedin ?? '',
-      behance: savedProfile.socialLinks.behance ?? defaultLinks.behance ?? '',
-    };
-  }
-
-  if (Array.isArray(savedProfile.socials)) {
-    const findUrl = (key) => {
-      const match = savedProfile.socials.find(
-        (s) => String(s.label || '').toLowerCase() === key,
-      );
-      return match?.url || '';
-    };
-    return {
-      instagram: findUrl('instagram') || defaultLinks.instagram || '',
-      tiktok: findUrl('tiktok') || defaultLinks.tiktok || '',
-      linkedin: findUrl('linkedin') || defaultLinks.linkedin || '',
-      behance: findUrl('behance') || defaultLinks.behance || '',
-    };
-  }
-
-  return { ...defaultLinks };
-}
-
 function mergeWithDefaults(saved, defaults) {
-  const mergedProfile = {
-    ...defaults.profile,
-    ...(saved.profile || {}),
-    socialLinks: normalizeSocialLinks(saved.profile, defaults.profile),
-  };
-
   return {
-    profile: mergedProfile,
-    skillsTools: Array.isArray(saved.skillsTools)
-      ? saved.skillsTools
-      : structuredClone(defaults.skillsTools || []),
-    projects: Array.isArray(saved.projects)
-      ? saved.projects
-      : structuredClone(defaults.projects),
+    profile: { ...defaults.profile, ...(saved.profile || {}) },
+    projects: Array.isArray(saved.projects) ? saved.projects : structuredClone(defaults.projects),
     bento: {
       posterImage: saved.bento?.posterImage || defaults.bento.posterImage,
       squareImage: saved.bento?.squareImage || defaults.bento.squareImage,
@@ -220,8 +174,6 @@ export function buildDataJsSource(state, swatches, studioConfig) {
 export const STUDIO_CONFIG = ${serialize(studioConfig)};
 
 export const PORTFOLIO_PROFILE = ${serialize(state.profile)};
-
-export const SKILLS_TOOLS = ${serialize(state.skillsTools || [])};
 
 export const FEATURED_PROJECTS = ${serialize(state.projects)};
 
