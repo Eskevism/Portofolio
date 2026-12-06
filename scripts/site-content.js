@@ -99,9 +99,18 @@ export function toAbsoluteUrl(value = '') {
   return raw;
 }
 
-/** Item yang URL-nya terisi — hanya ini yang tampil di halaman publik. */
+/**
+ * Item yang URL-nya terisi — hanya ini yang tampil di halaman publik.
+ * Kalau data lamanya masih berbentuk `profile.socialLinks` (mis. data.js lama
+ * yang belum di-export ulang), otomatis dibaca juga supaya ikon sosial tidak
+ * hilang dari halaman.
+ */
 export function getActiveSocials(profile = {}) {
-  return normalizeSocials(profile.socials).filter((item) => item.url !== '');
+  const source = profile || {};
+  const list = Array.isArray(source.socials)
+    ? source.socials
+    : socialsFromLegacyLinks(source.socialLinks || {});
+  return normalizeSocials(list).filter((item) => item.url !== '');
 }
 
 export function isImageIcon(icon = '') {

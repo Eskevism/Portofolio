@@ -6,6 +6,7 @@ import {
 import {
   SOCIAL_PLATFORMS,
   normalizeSocials,
+  socialsFromLegacyLinks,
   isImageIcon,
   getInitials,
 } from './site-content.js';
@@ -757,7 +758,11 @@ export function createStudioController({
      ------------------------------------------------------------------------ */
   function renderSkillsTab(state) {
     if (!Array.isArray(state.skills)) state.skills = [];
-    if (!Array.isArray(state.profile.socials)) state.profile.socials = [];
+    if (!Array.isArray(state.profile.socials)) {
+      state.profile.socials = state.profile.socialLinks
+        ? socialsFromLegacyLinks(state.profile.socialLinks)
+        : [];
+    }
     if (selectedSkillIndex >= state.skills.length) {
       selectedSkillIndex = Math.max(0, state.skills.length - 1);
     }
