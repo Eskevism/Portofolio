@@ -33,7 +33,7 @@ export const PORTFOLIO_PROFILE = {
     {
       "id": "instagram",
       "label": "Instagram",
-      "url": "https://instagram.com/eskevism",
+      "url": "https://instagram.com/",
       "icon": "instagram"
     },
     {
@@ -45,7 +45,7 @@ export const PORTFOLIO_PROFILE = {
     {
       "id": "linkedin",
       "label": "LinkedIn",
-      "url": "https://linkedin.com/kevinaryaputra",
+      "url": "https://linkedin.com/",
       "icon": "linkedin"
     },
     {
@@ -370,14 +370,14 @@ export const SKILLS_TOOLS = [
     "icon": "✦"
   },
   {
-    "id": "graphic-design",
-    "name": "Graphic Design",
-    "icon": "✎"
-  },
-  {
     "id": "art-direction",
     "name": "Art Direction",
     "icon": "◈"
+  },
+  {
+    "id": "graphic-design",
+    "name": "Graphic Design",
+    "icon": "✎"
   },
   {
     "id": "editorial-layout",
