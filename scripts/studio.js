@@ -3,6 +3,12 @@ import {
   buildDataJsSource,
   triggerDownload,
 } from './storage.js';
+import {
+  SOCIAL_PLATFORMS,
+  normalizeSocialLinks,
+  isImageIcon,
+  getInitials,
+} from './site-content.js';
 
 /**
  * ============================================================================
@@ -28,6 +34,7 @@ export function createStudioController({
 
   let activeTab = 'projects';
   let selectedProjectIndex = 0;
+  let selectedSkillIndex = 0;
 
   function escapeHtml(str = '') {
     return String(str)
@@ -119,8 +126,10 @@ export function createStudioController({
       renderProjectsTab(state);
     } else if (activeTab === 'profile') {
       renderProfileTab(state);
-    } else {
+    } else if (activeTab === 'bento') {
       renderBentoTab(state);
+    } else {
+      renderSkillsTab(state);
     }
   }
 
@@ -740,6 +749,270 @@ export function createStudioController({
         .map((s) => s.trim())
         .filter(Boolean);
       commitState(state, { rerenderPage: true });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     TAB 4: SKILLS & TOOLS + SOCIAL MEDIA LINKS
+     ------------------------------------------------------------------------ */
+  function renderSkillsTab(state) {
+    if (!Array.isArray(state.skills)) state.skills = [];
+    if (!state.profile.socialLinks) state.profile.socialLinks = normalizeSocialLinks();
+    if (selectedSkillIndex >= state.skills.length) {
+      selectedSkillIndex = Math.max(0, state.skills.length - 1);
+    }
+
+    const skill = state.skills[selectedSkillIndex];
+    const socialLinks = normalizeSocialLinks(state.profile.socialLinks);
+
+    const iconPreview = (item) => {
+      const icon = String(item.icon || '').trim();
+      if (icon && isImageIcon(icon)) {
+        return `<img src="${escapeHtml(icon)}" alt="" />`;
+      }
+      return `<span>${escapeHtml(icon || getInitials(item.name))}</span>`;
+    };
+
+    studioBody.innerHTML = `
+      <div class="studio-grid">
+        <aside class="studio-panel">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+            <strong style="font-family:var(--font-display);">Skills &amp; Tools (${state.skills.length})</strong>
+            <button type="button" class="btn btn--primary btn--sm" id="addSkillBtn">+ Add Item</button>
+          </div>
+          <p style="margin:0.45rem 0 0; font-size:0.78rem; color:var(--ink-secondary);">
+            Drag ⋮⋮ to reorder the cards on the public page.
+          </p>
+          <div class="studio-skill-list" id="studioSkillList">
+            ${
+              state.skills.length === 0
+                ? '<p style="font-size:0.85rem; color:var(--ink-secondary);">No items yet. Click “+ Add Item”.</p>'
+                : state.skills
+                    .map(
+                      (item, idx) => `
+                        <div
+                          class="studio-skill-item ${idx === selectedSkillIndex ? 'is-selected' : ''}"
+                          data-skill-idx="${idx}"
+                          draggable="true"
+                        >
+                          <span class="drag-handle" title="Drag to reorder">⋮⋮</span>
+                          <span class="studio-skill-item__icon">${iconPreview(item)}</span>
+                          <span class="studio-skill-item__name">${escapeHtml(item.name)}</span>
+                          <button type="button" class="icon-btn" data-move-skill="${idx}" data-dir="-1" ${idx === 0 ? 'disabled' : ''} aria-label="Move up">↑</button>
+                          <button type="button" class="icon-btn" data-move-skill="${idx}" data-dir="1" ${idx === state.skills.length - 1 ? 'disabled' : ''} aria-label="Move down">↓</button>
+                          <button type="button" class="icon-btn icon-btn--danger" data-del-skill="${idx}" aria-label="Delete skill">✕</button>
+                        </div>
+                      `,
+                    )
+                    .join('')
+            }
+          </div>
+        </aside>
+
+        <section class="studio-panel">
+          <h3 style="margin-top:0; font-family:var(--font-display);">Cards &amp; Social Media</h3>
+          ${
+            skill
+              ? `
+                <div class="studio-form-grid">
+                  <div class="studio-field">
+                    <label for="skillName">Skill / Tool Name</label>
+                    <input class="studio-input" id="skillName" value="${escapeHtml(skill.name)}" />
+                  </div>
+                  <div class="studio-field">
+                    <label for="skillIcon">Icon / Emoji / Short Text</label>
+                    <input class="studio-input" id="skillIcon" maxlength="6" value="${escapeHtml(skill.icon || '')}" placeholder="✦ or Ai" />
+                  </div>
+                  <div class="studio-field studio-field--full">
+                    <label>Logo / Icon Image (optional — overrides the text above)</label>
+                    <div class="studio-dropzone" id="skillIconDropzone">
+                      <span class="studio-skill-preview">${iconPreview(skill)}</span>
+                      <div class="studio-dropzone__hint">Drag &amp; drop a logo (SVG/PNG) or click to browse</div>
+                      <div class="studio-dropzone__sub">Saved with the same state as the rest of the site</div>
+                      ${
+                        skill.icon && isImageIcon(skill.icon)
+                          ? '<button type="button" class="btn btn--secondary btn--sm" id="clearSkillIconBtn" style="margin-top:0.6rem;">Use text icon instead</button>'
+                          : ''
+                      }
+                    </div>
+                  </div>
+                </div>
+              `
+              : '<p style="font-size:0.85rem; color:var(--ink-secondary);">Add a skill first to edit its name and icon.</p>'
+          }
+
+          <hr class="studio-rule" />
+
+          <strong style="font-family:var(--font-display); font-size:1.05rem;">Social Media Links</strong>
+          <p style="margin:0.25rem 0 0.9rem; font-size:0.8rem; color:var(--ink-secondary);">
+            These render in the About Me section. Leave a field blank and that icon is hidden automatically.
+          </p>
+          <div class="studio-form-grid">
+            ${SOCIAL_PLATFORMS.map(
+              (platform) => `
+                <div class="studio-field">
+                  <label for="social-${platform.key}">${escapeHtml(platform.label)} URL</label>
+                  <input
+                    class="studio-input"
+                    id="social-${platform.key}"
+                    data-social-key="${platform.key}"
+                    type="url"
+                    inputmode="url"
+                    placeholder="${escapeHtml(platform.placeholder)}"
+                    value="${escapeHtml(socialLinks[platform.key])}"
+                  />
+                </div>
+              `,
+            ).join('')}
+          </div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.75rem; margin-top:0.35rem;">
+            <button type="button" class="btn btn--primary btn--sm" id="saveSocialBtn">💾 Save Social Links</button>
+            <span id="socialActiveCount" style="font-family:var(--font-mono); font-size:0.76rem; color:var(--ink-secondary);">
+              ${SOCIAL_PLATFORMS.filter((platform) => socialLinks[platform.key] !== '').length} of ${SOCIAL_PLATFORMS.length} active
+            </span>
+          </div>
+        </section>
+      </div>
+    `;
+
+    /* Create */
+    studioBody.querySelector('#addSkillBtn')?.addEventListener('click', () => {
+      state.skills.push({
+        id: `skill-${Date.now()}`,
+        name: 'New Skill',
+        icon: '',
+      });
+      selectedSkillIndex = state.skills.length - 1;
+      commitState(state, { rerenderPage: true });
+      render();
+      showToast('New skill card added!');
+    });
+
+    /* Read / select + drag reorder */
+    let draggedSkillIdx = null;
+    studioBody.querySelectorAll('.studio-skill-item').forEach((item) => {
+      const idx = Number(item.dataset.skillIdx);
+
+      item.addEventListener('click', (e) => {
+        if (e.target.closest('button')) return;
+        selectedSkillIndex = idx;
+        render();
+      });
+
+      item.addEventListener('dragstart', () => {
+        draggedSkillIdx = idx;
+      });
+      item.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        item.classList.add('is-drag-over');
+      });
+      item.addEventListener('dragleave', () => {
+        item.classList.remove('is-drag-over');
+      });
+      item.addEventListener('drop', (e) => {
+        e.preventDefault();
+        item.classList.remove('is-drag-over');
+        if (draggedSkillIdx === null || draggedSkillIdx === idx) return;
+        const [moved] = state.skills.splice(draggedSkillIdx, 1);
+        state.skills.splice(idx, 0, moved);
+        selectedSkillIndex = idx;
+        draggedSkillIdx = null;
+        commitState(state, { rerenderPage: true });
+        render();
+        showToast('Skill order updated!');
+      });
+    });
+
+    /* Update name / text icon */
+    studioBody.querySelector('#skillName')?.addEventListener('input', (e) => {
+      state.skills[selectedSkillIndex].name = e.target.value;
+      const label = studioBody.querySelector(
+        `.studio-skill-item[data-skill-idx="${selectedSkillIndex}"] .studio-skill-item__name`,
+      );
+      if (label) label.textContent = e.target.value || 'Untitled';
+      commitState(state, { rerenderPage: true });
+    });
+
+    studioBody.querySelector('#skillIcon')?.addEventListener('input', (e) => {
+      state.skills[selectedSkillIndex].icon = e.target.value;
+      commitState(state, { rerenderPage: true });
+    });
+
+    /* Update / delete icon image */
+    bindDropzone(studioBody.querySelector('#skillIconDropzone'), {
+      multiple: false,
+      onFiles: async ([file]) => {
+        try {
+          state.skills[selectedSkillIndex].icon = await compressImageFile(file, 320, 0.9);
+          commitState(state, { rerenderPage: true });
+          render();
+          showToast('Skill icon updated!');
+        } catch (err) {
+          showToast(err.message);
+        }
+      },
+    });
+
+    studioBody.querySelector('#clearSkillIconBtn')?.addEventListener('click', () => {
+      state.skills[selectedSkillIndex].icon = '';
+      commitState(state, { rerenderPage: true });
+      render();
+      showToast('Switched to text initials icon.');
+    });
+
+    /* Delete + move */
+    studioBody.querySelectorAll('[data-del-skill]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const delIdx = Number(btn.dataset.delSkill);
+        state.skills.splice(delIdx, 1);
+        selectedSkillIndex = Math.max(0, selectedSkillIndex - 1);
+        commitState(state, { rerenderPage: true });
+        render();
+        showToast('Skill removed.');
+      });
+    });
+
+    studioBody.querySelectorAll('[data-move-skill]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const idx = Number(btn.dataset.moveSkill);
+        const target = idx + Number(btn.dataset.dir);
+        if (target < 0 || target >= state.skills.length) return;
+        const [moved] = state.skills.splice(idx, 1);
+        state.skills.splice(target, 0, moved);
+        selectedSkillIndex = target;
+        commitState(state, { rerenderPage: true });
+        render();
+      });
+    });
+
+    /* Social media links */
+    const updateActiveCount = () => {
+      const live = normalizeSocialLinks(state.profile.socialLinks);
+      const activeCount = SOCIAL_PLATFORMS.filter((platform) => live[platform.key] !== '').length;
+      const countEl = studioBody.querySelector('#socialActiveCount');
+      if (countEl) {
+        countEl.textContent = `${activeCount} of ${SOCIAL_PLATFORMS.length} active`;
+      }
+    };
+
+    studioBody.querySelectorAll('[data-social-key]').forEach((input) => {
+      input.addEventListener('input', () => {
+        state.profile.socialLinks = {
+          ...normalizeSocialLinks(state.profile.socialLinks),
+          [input.dataset.socialKey]: input.value.trim(),
+        };
+        commitState(state, { rerenderPage: true });
+        updateActiveCount();
+      });
+    });
+
+    studioBody.querySelector('#saveSocialBtn')?.addEventListener('click', () => {
+      state.profile.socialLinks = normalizeSocialLinks(state.profile.socialLinks);
+      commitState(state, { rerenderPage: true });
+      updateActiveCount();
+      showToast('Social media links saved to the About Me section!');
     });
   }
 

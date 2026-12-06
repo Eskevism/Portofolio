@@ -3,8 +3,10 @@ import {
   FEATURED_PROJECTS,
   BENTO_SWATCHES,
   CORE_SKILLS,
+  SKILLS_TOOLS,
 } from './data.js';
-import { loadPortfolioState } from './storage.js';
+import { loadPortfolioState, subscribeToPortfolioState } from './storage.js';
+import { renderSkillCardsHTML, renderSocialLinksHTML } from './site-content.js';
 import {
   showToast,
   escapeHtml,
@@ -24,6 +26,7 @@ const DEFAULT_STATE = {
     squareImage: './assets/experiments/exp-square.svg',
     skills: CORE_SKILLS,
   },
+  skills: SKILLS_TOOLS,
 };
 
 let appState = structuredClone(DEFAULT_STATE);
@@ -116,39 +119,17 @@ function hydrateProfileAndBento() {
 
   startLiveAgeTicker(p.birthDate || '2005-07-29');
 
-  const statsContainer = document.getElementById('aboutStats');
-  if (statsContainer) {
-    const filteredStats = (p.stats || []).filter(
-      (stat) => !/unindra|batch/i.test(stat.label || ''),
-    );
-    statsContainer.innerHTML = filteredStats
-      .map(
-        (stat) => `
-          <div class="stat-box">
-            <span class="stat-box__num">${escapeHtml(stat.number)}</span>
-            <span class="stat-box__label">${escapeHtml(stat.label)}</span>
-          </div>
-        `,
-      )
-      .join('');
+  const skillsGrid = document.getElementById('skillsGrid');
+  if (skillsGrid) {
+    const skills = Array.isArray(appState.skills) ? appState.skills : [];
+    skillsGrid.innerHTML = renderSkillCardsHTML(skills);
+    const skillsCount = document.getElementById('skillsCount');
+    if (skillsCount) skillsCount.textContent = String(skills.length);
   }
 
   const socialRow = document.getElementById('socialRow');
   if (socialRow) {
-    socialRow.innerHTML = p.socials
-      .map(
-        (social) => `
-          <a
-            href="${escapeHtml(social.url)}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="social-link"
-          >
-            ${escapeHtml(social.label)} ↗
-          </a>
-        `,
-      )
-      .join('');
+    socialRow.innerHTML = renderSocialLinksHTML(p);
   }
 }
 
@@ -503,5 +484,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   initScrollReveal();
 
   const blogModal = createBlogModal();
-  createCarousel(blogModal);
+  const carousel = createCarousel(blogModal);
+
+  // Live sync: edits saved in the Studio Admin tab re-render this page.
+  subscribeToPortfolioState(async () => {
+    appState = await loadPortfolioState(DEFAULT_STATE);
+    hydrateProfileAndBento();
+    carousel.refresh();
+  });
 });

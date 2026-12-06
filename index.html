@@ -355,8 +355,17 @@
             illustration, editorial layout, and motion into visual stories that feel energetic, tactile, and memorable.
           </p>
 
-          <div class="about-stats" id="aboutStats">
-            <!-- Stats rendered dynamically -->
+          <div class="skills-block">
+            <div class="skills-block__head">
+              <h3 class="skills-block__title" id="skillsHeading">Skills &amp; Tools</h3>
+              <span class="skills-block__count" id="skillsCount">0</span>
+            </div>
+            <p class="skills-block__sub">
+              Disciplines and tools I reach for daily — customize these from the Studio Admin panel.
+            </p>
+            <div class="skills-grid" id="skillsGrid" aria-labelledby="skillsHeading">
+              <!-- Skill & tool cards rendered from scripts/data.js + Studio state -->
+            </div>
           </div>
 
           <div class="contact-panel">
@@ -410,7 +419,7 @@
             </div>
 
             <div class="social-row" id="socialRow" aria-label="Social media links">
-              <!-- Social links rendered from scripts/data.js -->
+              <!-- Social links rendered from PORTFOLIO_PROFILE.socialLinks (empty URLs are hidden) -->
             </div>
           </div>
         </div>

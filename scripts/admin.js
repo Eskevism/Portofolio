@@ -4,6 +4,7 @@ import {
   FEATURED_PROJECTS,
   BENTO_SWATCHES,
   CORE_SKILLS,
+  SKILLS_TOOLS,
 } from './data.js';
 import {
   loadPortfolioState,
@@ -21,6 +22,7 @@ const DEFAULT_STATE = {
     squareImage: './assets/experiments/exp-square.svg',
     skills: CORE_SKILLS,
   },
+  skills: SKILLS_TOOLS,
 };
 
 const gateEl = document.getElementById('adminGate');

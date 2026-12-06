@@ -7,7 +7,10 @@
  * `scripts/data.js` siap deploy ke Vercel.
  */
 
+import { normalizeSkills, normalizeSocialLinks } from './site-content.js';
+
 const DB_NAME = 'dkv_portfolio_studio_db';
+const CHANNEL_NAME = 'dkv_portfolio_state';
 const STORE_NAME = 'studio_state';
 const STATE_KEY = 'active_portfolio_v1';
 const LS_FALLBACK_KEY = 'dkv_portfolio_studio_fallback_v1';
@@ -63,14 +66,45 @@ export async function savePortfolioState(state) {
       tx.oncomplete = () => resolve();
       tx.onerror = () => reject(tx.error);
     });
+    notifyStateChange();
     return true;
   } catch {
     try {
       localStorage.setItem(LS_FALLBACK_KEY, JSON.stringify(state));
+      notifyStateChange();
       return true;
     } catch {
       return false;
     }
+  }
+}
+
+function notifyStateChange() {
+  try {
+    if (!('BroadcastChannel' in window)) return;
+    const channel = new BroadcastChannel(CHANNEL_NAME);
+    channel.postMessage({ type: 'state-updated', at: Date.now() });
+    channel.close();
+  } catch {
+    // BroadcastChannel not available — the next page load still reads IndexedDB
+  }
+}
+
+/**
+ * Halaman publik mendengarkan perubahan dari tab Studio Admin supaya kartu
+ * Skills & Tools dan tautan sosial ikut ter-render ulang secara langsung.
+ * Mengembalikan fungsi unsubscribe.
+ */
+export function subscribeToPortfolioState(callback) {
+  try {
+    if (!('BroadcastChannel' in window)) return () => {};
+    const channel = new BroadcastChannel(CHANNEL_NAME);
+    channel.onmessage = (event) => {
+      if (event.data && event.data.type === 'state-updated') callback();
+    };
+    return () => channel.close();
+  } catch {
+    return () => {};
   }
 }
 
@@ -94,8 +128,16 @@ export async function clearPortfolioState() {
 }
 
 function mergeWithDefaults(saved, defaults) {
+  const savedProfile = saved.profile || {};
   return {
-    profile: { ...defaults.profile, ...(saved.profile || {}) },
+    profile: {
+      ...defaults.profile,
+      ...savedProfile,
+      socialLinks: normalizeSocialLinks({
+        ...(defaults.profile.socialLinks || {}),
+        ...(savedProfile.socialLinks || {}),
+      }),
+    },
     projects: Array.isArray(saved.projects) ? saved.projects : structuredClone(defaults.projects),
     bento: {
       posterImage: saved.bento?.posterImage || defaults.bento.posterImage,
@@ -104,6 +146,9 @@ function mergeWithDefaults(saved, defaults) {
         ? saved.bento.skills
         : structuredClone(defaults.bento.skills),
     },
+    skills: Array.isArray(saved.skills)
+      ? normalizeSkills(saved.skills)
+      : structuredClone(defaults.skills || []),
   };
 }
 
@@ -180,6 +225,8 @@ export const FEATURED_PROJECTS = ${serialize(state.projects)};
 export const BENTO_SWATCHES = ${serialize(swatches)};
 
 export const CORE_SKILLS = ${serialize(state.bento.skills)};
+
+export const SKILLS_TOOLS = ${serialize(state.skills || [])};
 `;
 }
 
