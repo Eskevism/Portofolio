@@ -33,7 +33,7 @@ export const PORTFOLIO_PROFILE = {
     {
       "id": "instagram",
       "label": "Instagram",
-      "url": "https://instagram.com/",
+      "url": "https://instagram.com/eskevism",
       "icon": "instagram"
     },
     {
