@@ -5,7 +5,7 @@ import {
 } from './storage.js';
 import {
   SOCIAL_PLATFORMS,
-  normalizeSocialLinks,
+  normalizeSocials,
   isImageIcon,
   getInitials,
 } from './site-content.js';
@@ -757,13 +757,13 @@ export function createStudioController({
      ------------------------------------------------------------------------ */
   function renderSkillsTab(state) {
     if (!Array.isArray(state.skills)) state.skills = [];
-    if (!state.profile.socialLinks) state.profile.socialLinks = normalizeSocialLinks();
+    if (!Array.isArray(state.profile.socials)) state.profile.socials = [];
     if (selectedSkillIndex >= state.skills.length) {
       selectedSkillIndex = Math.max(0, state.skills.length - 1);
     }
 
     const skill = state.skills[selectedSkillIndex];
-    const socialLinks = normalizeSocialLinks(state.profile.socialLinks);
+    const socials = normalizeSocials(state.profile.socials);
 
     const iconPreview = (item) => {
       const icon = String(item.icon || '').trim();
@@ -771,6 +771,16 @@ export function createStudioController({
         return `<img src="${escapeHtml(icon)}" alt="" />`;
       }
       return `<span>${escapeHtml(icon || getInitials(item.name))}</span>`;
+    };
+
+    const socialIconPreview = (item) => {
+      const icon = String(item.icon || '').trim();
+      const preset = SOCIAL_PLATFORMS.find((platform) => platform.key === icon);
+      if (preset) return preset.icon;
+      if (icon && isImageIcon(icon)) {
+        return `<img src="${escapeHtml(icon)}" alt="" />`;
+      }
+      return `<span>${escapeHtml(icon || getInitials(item.label))}</span>`;
     };
 
     studioBody.innerHTML = `
@@ -781,7 +791,7 @@ export function createStudioController({
             <button type="button" class="btn btn--primary btn--sm" id="addSkillBtn">+ Add Item</button>
           </div>
           <p style="margin:0.45rem 0 0; font-size:0.78rem; color:var(--ink-secondary);">
-            Drag ⋮⋮ to reorder the cards on the public page.
+            Drag ⋮⋮ to reorder the tags on the public page.
           </p>
           <div class="studio-skill-list" id="studioSkillList">
             ${
@@ -810,7 +820,7 @@ export function createStudioController({
         </aside>
 
         <section class="studio-panel">
-          <h3 style="margin-top:0; font-family:var(--font-display);">Cards &amp; Social Media</h3>
+          <h3 style="margin-top:0; font-family:var(--font-display);">Skill Detail &amp; Social Media</h3>
           ${
             skill
               ? `
@@ -843,34 +853,93 @@ export function createStudioController({
 
           <hr class="studio-rule" />
 
-          <strong style="font-family:var(--font-display); font-size:1.05rem;">Social Media Links</strong>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.6rem;">
+            <strong style="font-family:var(--font-display); font-size:1.05rem;">Social Media Links</strong>
+            <button type="button" class="btn btn--secondary btn--sm" id="addSocialBtn">+ Add Social Link</button>
+          </div>
           <p style="margin:0.25rem 0 0.9rem; font-size:0.8rem; color:var(--ink-secondary);">
-            These render in the About Me section. Leave a field blank and that icon is hidden automatically.
+            Add any platform: write the name, choose the logo (or upload your own), then paste the link.
+            Items with an empty link stay hidden on the public page.
           </p>
-          <div class="studio-form-grid">
-            ${SOCIAL_PLATFORMS.map(
-              (platform) => `
-                <div class="studio-field">
-                  <label for="social-${platform.key}">${escapeHtml(platform.label)} URL</label>
-                  <input
-                    class="studio-input"
-                    id="social-${platform.key}"
-                    data-social-key="${platform.key}"
-                    type="url"
-                    inputmode="url"
-                    placeholder="${escapeHtml(platform.placeholder)}"
-                    value="${escapeHtml(socialLinks[platform.key])}"
-                  />
-                </div>
-              `,
-            ).join('')}
+          <div class="studio-social-list" id="studioSocialList">
+            ${
+              socials.length === 0
+                ? '<p style="font-size:0.85rem; color:var(--ink-secondary);">No social links yet. Click “+ Add Social Link”.</p>'
+                : socials
+                    .map((item, idx) => {
+                      const rawIcon = String(item.icon || '').trim();
+                      const preset = SOCIAL_PLATFORMS.find((platform) => platform.key === rawIcon);
+                      const isCustom = !preset;
+                      const isImage = isImageIcon(rawIcon);
+                      return `
+                        <div class="studio-social-item" data-social-idx="${idx}">
+                          <div class="studio-social-item__top">
+                            <span class="studio-skill-item__icon">${socialIconPreview(item)}</span>
+                            <input
+                              class="studio-input"
+                              data-social-field="label"
+                              value="${escapeHtml(item.label)}"
+                              placeholder="Name (e.g. Instagram)"
+                              aria-label="Social media name"
+                              autocomplete="off"
+                            />
+                            <button type="button" class="icon-btn" data-social-move="-1" ${idx === 0 ? 'disabled' : ''} aria-label="Move up">↑</button>
+                            <button type="button" class="icon-btn" data-social-move="1" ${idx === socials.length - 1 ? 'disabled' : ''} aria-label="Move down">↓</button>
+                            <button type="button" class="icon-btn icon-btn--danger" data-social-del aria-label="Delete social link">✕</button>
+                          </div>
+                          <input
+                            class="studio-input"
+                            data-social-field="url"
+                            value="${escapeHtml(item.url)}"
+                            placeholder="https://instagram.com/username"
+                            aria-label="Social media link"
+                            inputmode="url"
+                            autocomplete="off"
+                            autocapitalize="off"
+                            spellcheck="false"
+                          />
+                          <div class="studio-social-item__logo">
+                            <select class="studio-input" data-social-field="preset" aria-label="Logo preset">
+                              ${SOCIAL_PLATFORMS.map(
+                                (platform) =>
+                                  `<option value="${platform.key}" ${rawIcon === platform.key ? 'selected' : ''}>${escapeHtml(platform.label)} logo</option>`,
+                              ).join('')}
+                              <option value="custom" ${isCustom ? 'selected' : ''}>Custom logo</option>
+                            </select>
+                            ${
+                              isCustom
+                                ? `
+                                  <input
+                                    class="studio-input studio-input--icon"
+                                    data-social-field="iconText"
+                                    maxlength="4"
+                                    value="${isImage ? '' : escapeHtml(rawIcon)}"
+                                    placeholder="IG / ✦"
+                                    aria-label="Logo text or emoji"
+                                    autocomplete="off"
+                                  />
+                                  <label class="btn btn--secondary btn--sm studio-upload">
+                                    ${isImage ? 'Replace logo' : 'Upload logo'}
+                                    <input type="file" accept="image/*" data-social-upload hidden />
+                                  </label>
+                                  ${
+                                    isImage
+                                      ? '<button type="button" class="icon-btn icon-btn--danger" data-social-clear-icon aria-label="Remove logo image">✕</button>'
+                                      : ''
+                                  }
+                                `
+                                : ''
+                            }
+                          </div>
+                        </div>
+                      `;
+                    })
+                    .join('')
+            }
           </div>
-          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.75rem; margin-top:0.35rem;">
-            <button type="button" class="btn btn--primary btn--sm" id="saveSocialBtn">💾 Save Social Links</button>
-            <span id="socialActiveCount" style="font-family:var(--font-mono); font-size:0.76rem; color:var(--ink-secondary);">
-              ${SOCIAL_PLATFORMS.filter((platform) => socialLinks[platform.key] !== '').length} of ${SOCIAL_PLATFORMS.length} active
-            </span>
-          </div>
+          <span id="socialActiveCount" style="font-family:var(--font-mono); font-size:0.76rem; color:var(--ink-secondary);">
+            ${socials.filter((item) => item.url !== '').length} of ${socials.length} shown on the public page
+          </span>
         </section>
       </div>
     `;
@@ -989,30 +1058,108 @@ export function createStudioController({
 
     /* Social media links */
     const updateActiveCount = () => {
-      const live = normalizeSocialLinks(state.profile.socialLinks);
-      const activeCount = SOCIAL_PLATFORMS.filter((platform) => live[platform.key] !== '').length;
+      const live = normalizeSocials(state.profile.socials);
+      const shown = live.filter((item) => item.url !== '').length;
       const countEl = studioBody.querySelector('#socialActiveCount');
       if (countEl) {
-        countEl.textContent = `${activeCount} of ${SOCIAL_PLATFORMS.length} active`;
+        countEl.textContent = `${shown} of ${live.length} shown on the public page`;
       }
     };
 
-    studioBody.querySelectorAll('[data-social-key]').forEach((input) => {
-      input.addEventListener('input', () => {
-        state.profile.socialLinks = {
-          ...normalizeSocialLinks(state.profile.socialLinks),
-          [input.dataset.socialKey]: input.value.trim(),
-        };
-        commitState(state, { rerenderPage: true });
-        updateActiveCount();
+    const commitSocials = () => {
+      state.profile.socials = normalizeSocials(state.profile.socials);
+      commitState(state, { rerenderPage: true });
+    };
+
+    studioBody.querySelector('#addSocialBtn')?.addEventListener('click', () => {
+      state.profile.socials = normalizeSocials(state.profile.socials);
+      state.profile.socials.push({
+        id: `social-${Date.now()}`,
+        label: 'New Social',
+        url: '',
+        icon: '',
       });
+      commitSocials();
+      render();
+      showToast('Social link added — set the name, logo and URL.');
     });
 
-    studioBody.querySelector('#saveSocialBtn')?.addEventListener('click', () => {
-      state.profile.socialLinks = normalizeSocialLinks(state.profile.socialLinks);
-      commitState(state, { rerenderPage: true });
-      updateActiveCount();
-      showToast('Social media links saved to the About Me section!');
+    studioBody.querySelectorAll('.studio-social-item').forEach((card) => {
+      const idx = Number(card.dataset.socialIdx);
+      const item = () => state.profile.socials[idx];
+
+      card.querySelectorAll('[data-social-field]').forEach((field) => {
+        const key = field.dataset.socialField;
+
+        if (key === 'preset') {
+          field.addEventListener('change', () => {
+            if (!item()) return;
+            if (field.value === 'custom') {
+              item().icon = '';
+            } else {
+              item().icon = field.value;
+              const preset = SOCIAL_PLATFORMS.find((platform) => platform.key === field.value);
+              if (preset && (!item().label || item().label === 'New Social')) {
+                item().label = preset.label;
+              }
+            }
+            commitSocials();
+            render();
+          });
+          return;
+        }
+
+        const stateKey = key === 'iconText' ? 'icon' : key;
+        field.addEventListener('input', () => {
+          if (!item()) return;
+          item()[stateKey] = field.value;
+          commitSocials();
+          updateActiveCount();
+        });
+
+        if (stateKey === 'icon') {
+          field.addEventListener('change', () => render());
+        }
+      });
+
+      card.querySelector('[data-social-upload]')?.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file || !item()) return;
+        try {
+          item().icon = await compressImageFile(file, 200, 0.9);
+          commitSocials();
+          render();
+          showToast('Social logo updated!');
+        } catch (err) {
+          showToast(err.message);
+        }
+      });
+
+      card.querySelector('[data-social-clear-icon]')?.addEventListener('click', () => {
+        if (!item()) return;
+        item().icon = '';
+        commitSocials();
+        render();
+      });
+
+      card.querySelector('[data-social-del]')?.addEventListener('click', () => {
+        state.profile.socials.splice(idx, 1);
+        commitSocials();
+        render();
+        showToast('Social link removed.');
+      });
+
+      card.querySelectorAll('[data-social-move]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const list = state.profile.socials;
+          const target = idx + Number(btn.dataset.socialMove);
+          if (target < 0 || target >= list.length) return;
+          const [moved] = list.splice(idx, 1);
+          list.splice(target, 0, moved);
+          commitSocials();
+          render();
+        });
+      });
     });
   }
 

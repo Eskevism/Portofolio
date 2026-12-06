@@ -1710,12 +1710,18 @@ html[data-theme="dark"] .theme-switch__thumb {
 
 .studio-grid {
   display: grid;
-  grid-template-columns: 300px 1fr;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
   gap: 1.25rem;
   align-items: start;
+  min-width: 0;
+}
+
+.studio-grid > * {
+  min-width: 0;
 }
 
 .studio-panel {
+  min-width: 0;
   background: var(--bg-surface);
   border: var(--border-ink);
   border-radius: var(--radius-md);
@@ -1778,9 +1784,16 @@ html[data-theme="dark"] .theme-switch__thumb {
 
 .studio-form-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 0.85rem;
   margin-bottom: 1rem;
+  min-width: 0;
+}
+
+/* Satu kolom penuh — dipakai daftar tautan sosial supaya field tidak
+   pernah terpotong atau berdempetan. */
+.studio-form-grid--stack {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .studio-field {
@@ -1803,6 +1816,8 @@ html[data-theme="dark"] .theme-switch__thumb {
 .studio-input,
 .studio-textarea {
   width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   padding: 0.65rem 0.85rem;
   border-radius: 12px;
   border: 1.5px solid var(--ink-primary);
@@ -2058,12 +2073,15 @@ html[data-theme="dark"] .theme-switch__thumb {
   }
 }
 
+@media (max-width: 1080px) {
+  .studio-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 900px) {
   .studio-grid {
-    grid-template-columns: 1fr;
-  }
-  .studio-form-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -2075,6 +2093,7 @@ html[data-theme="dark"] .theme-switch__thumb {
   bottom: 1.5rem;
   left: 50%;
   z-index: 700;
+  pointer-events: none;
   transform: translate(-50%, 120%);
   padding: 0.75rem 1.35rem;
   border-radius: var(--radius-pill);
@@ -2243,6 +2262,20 @@ html[data-theme="dark"] .theme-switch__thumb {
   display: block;
 }
 
+.social-link__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.social-link__glyph {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
 .social-link__label {
   font-size: 0.82rem;
   font-weight: 800;
@@ -2258,6 +2291,9 @@ html[data-theme="dark"] .theme-switch__thumb {
   display: grid;
   gap: 0.55rem;
   margin-block: 0.85rem;
+  max-height: min(62vh, 520px);
+  overflow-y: auto;
+  padding-right: 0.2rem;
 }
 
 .studio-skill-item {
@@ -2316,9 +2352,9 @@ html[data-theme="dark"] .theme-switch__thumb {
 .studio-skill-preview {
   display: inline-grid;
   place-items: center;
-  width: 72px;
-  height: 72px;
-  margin-bottom: 0.65rem;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 0.55rem;
   border-radius: 16px;
   border: 1.5px solid var(--ink-primary);
   background: var(--bg-surface);
@@ -2340,4 +2376,63 @@ html[data-theme="dark"] .theme-switch__thumb {
   border: none;
   border-top: 1px solid rgba(128, 128, 140, 0.24);
   margin: 1.35rem 0 1.1rem;
+}
+
+/* Studio Admin — daftar sosial media yang bisa ditambah sendiri */
+.studio-social-list {
+  display: grid;
+  gap: 0.7rem;
+  margin-block: 0.35rem 0.7rem;
+}
+
+.studio-social-item {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.7rem;
+  border-radius: 14px;
+  border: 1.5px solid var(--ink-primary);
+  background: var(--bg-surface-muted);
+}
+
+.studio-social-item__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.studio-social-item__top .studio-input {
+  flex: 1 1 160px;
+}
+
+.studio-social-item__logo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.studio-social-item__logo select {
+  flex: 0 1 190px;
+}
+
+.studio-input--icon {
+  flex: 0 1 96px;
+  text-align: center;
+}
+
+.studio-upload {
+  cursor: pointer;
+  white-space: nowrap;
+  margin: 0;
+}
+
+.studio-skill-item__icon svg {
+  width: 100%;
+  height: 100%;
+  padding: 5px;
+  display: block;
 }

@@ -56,9 +56,52 @@ export function normalizeSocialLinks(raw = {}) {
   return links;
 }
 
-export function getActiveSocialLinks(profile = {}) {
-  const links = normalizeSocialLinks(profile.socialLinks);
-  return SOCIAL_PLATFORMS.filter(({ key }) => links[key] !== '');
+/**
+ * Daftar sosial media milik user — bebas ditambah/dihapus dari Studio Admin.
+ * Item: { id, label, url, icon }. `icon` boleh berupa key preset
+ * (instagram/tiktok/linkedin/behance), gambar (data URL / URL), atau teks
+ * pendek seperti "IG" / "✦". Item tanpa label maupun URL tetap disimpan
+ * supaya tidak hilang saat sedang diketik di admin.
+ */
+export function normalizeSocials(list = []) {
+  if (!Array.isArray(list)) return [];
+  return list
+    .filter((item) => item && typeof item === 'object')
+    .map((item, index) => ({
+      id: String(item.id || `social-${index + 1}`),
+      label: String(item.label ?? '').trim(),
+      url: typeof item.url === 'string' ? item.url.trim() : '',
+      icon: typeof item.icon === 'string' ? item.icon.trim() : '',
+    }));
+}
+
+/** Ubah format lama { instagram: '...' } menjadi daftar sosial baru. */
+export function socialsFromLegacyLinks(links = {}) {
+  const normalized = normalizeSocialLinks(links);
+  return SOCIAL_PLATFORMS.map(({ key, label }) => ({
+    id: key,
+    label,
+    url: normalized[key],
+    icon: key,
+  }));
+}
+
+/**
+ * Terima "instagram.com/username" (tanpa https) dan jadikan URL absolut,
+ * supaya tautan yang diketik manual tetap bisa diklik di halaman publik.
+ */
+export function toAbsoluteUrl(value = '') {
+  const raw = String(value || '').trim();
+  if (!raw) return '';
+  if (/^https?:\/\//i.test(raw)) return raw;
+  if (raw.startsWith('//')) return `https:${raw}`;
+  if (/^[^\s/]+\.[a-z]{2,}(\/|$)/i.test(raw)) return `https://${raw}`;
+  return raw;
+}
+
+/** Item yang URL-nya terisi — hanya ini yang tampil di halaman publik. */
+export function getActiveSocials(profile = {}) {
+  return normalizeSocials(profile.socials).filter((item) => item.url !== '');
 }
 
 export function isImageIcon(icon = '') {
@@ -142,27 +185,40 @@ export function renderSkillCardsHTML(skills = []) {
 }
 
 /**
- * Render tautan sosial. Platform dengan URL kosong otomatis disembunyikan.
+ * Ikon satu tautan sosial: logo preset (SVG bawaan), gambar upload user,
+ * atau teks pendek / inisial sebagai fallback.
+ */
+export function renderSocialIcon(icon, label = '') {
+  const value = String(icon || '').trim();
+  const preset = SOCIAL_PLATFORMS.find((platform) => platform.key === value);
+  if (preset) return preset.icon;
+  if (value && isImageIcon(value)) {
+    return `<img class="social-link__img" src="${escapeHtml(value)}" alt="" loading="lazy" />`;
+  }
+  return `<span class="social-link__glyph" aria-hidden="true">${escapeHtml(value || getInitials(label))}</span>`;
+}
+
+/**
+ * Render tautan sosial. Item dengan URL kosong otomatis disembunyikan.
  */
 export function renderSocialLinksHTML(profile = {}) {
-  const links = normalizeSocialLinks(profile.socialLinks);
-  const active = SOCIAL_PLATFORMS.filter(({ key }) => links[key] !== '');
+  const active = getActiveSocials(profile);
 
   if (active.length === 0) return '';
 
   return active
     .map(
-      ({ key, label, icon }) => `
+      ({ id, label, url, icon }) => `
         <a
-          href="${escapeHtml(links[key])}"
+          href="${escapeHtml(toAbsoluteUrl(url))}"
           target="_blank"
           rel="noopener noreferrer"
           class="social-link"
-          data-social="${escapeHtml(key)}"
-          aria-label="${escapeHtml(label)} (opens in a new tab)"
-          data-cursor="${escapeHtml(label)}"
+          data-social="${escapeHtml(id)}"
+          aria-label="${escapeHtml(label || 'Social link')} (opens in a new tab)"
+          data-cursor="${escapeHtml(label || 'Open')}"
         >
-          <span class="social-link__icon">${icon}</span>
+          <span class="social-link__icon">${renderSocialIcon(icon, label)}</span>
           <span class="social-link__label">${escapeHtml(label)}</span>
         </a>
       `,

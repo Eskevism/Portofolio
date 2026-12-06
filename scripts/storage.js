@@ -7,7 +7,11 @@
  * `scripts/data.js` siap deploy ke Vercel.
  */
 
-import { normalizeSkills, normalizeSocialLinks } from './site-content.js';
+import {
+  normalizeSkills,
+  normalizeSocials,
+  socialsFromLegacyLinks,
+} from './site-content.js';
 
 const DB_NAME = 'dkv_portfolio_studio_db';
 const CHANNEL_NAME = 'dkv_portfolio_state';
@@ -129,15 +133,26 @@ export async function clearPortfolioState() {
 
 function mergeWithDefaults(saved, defaults) {
   const savedProfile = saved.profile || {};
+
+  /* Daftar sosial baru; data lama (profile.socialLinks) ikut dimigrasi. */
+  let socials;
+  if (Array.isArray(savedProfile.socials)) {
+    socials = normalizeSocials(savedProfile.socials);
+  } else if (savedProfile.socialLinks && typeof savedProfile.socialLinks === 'object') {
+    socials = socialsFromLegacyLinks(savedProfile.socialLinks);
+  } else {
+    socials = structuredClone(defaults.profile.socials || []);
+  }
+
+  const mergedProfile = {
+    ...defaults.profile,
+    ...savedProfile,
+    socials,
+  };
+  delete mergedProfile.socialLinks;
+
   return {
-    profile: {
-      ...defaults.profile,
-      ...savedProfile,
-      socialLinks: normalizeSocialLinks({
-        ...(defaults.profile.socialLinks || {}),
-        ...(savedProfile.socialLinks || {}),
-      }),
-    },
+    profile: mergedProfile,
     projects: Array.isArray(saved.projects) ? saved.projects : structuredClone(defaults.projects),
     bento: {
       posterImage: saved.bento?.posterImage || defaults.bento.posterImage,
