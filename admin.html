@@ -10,7 +10,7 @@
     (function () {
       try {
         var savedTheme = localStorage.getItem('dkv_theme_mode');
-        var theme = savedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        var theme = savedTheme === 'dark' ? 'dark' : 'light';
         document.documentElement.setAttribute('data-theme', theme);
       } catch (e) {}
     })();
@@ -53,6 +53,18 @@
   </style>
 </head>
 <body>
+  <!-- Ambient Frutiger Aero Sky, Bubbles & Aurora Backdrop -->
+  <div class="aero-ambient" aria-hidden="true">
+    <div class="aero-aurora"></div>
+    <div class="aero-sun-flare"></div>
+    <div class="aero-cloud aero-cloud--1"></div>
+    <div class="aero-cloud aero-cloud--2"></div>
+    <div class="aero-bubble aero-bubble--1"></div>
+    <div class="aero-bubble aero-bubble--3"></div>
+    <div class="aero-bubble aero-bubble--5"></div>
+    <div class="aero-meadow-horizon"></div>
+  </div>
+
   <!-- Gate: Loading / Locked / Password Login -->
   <div class="admin-gate-wrap" id="adminGate">
     <div class="admin-gate-card" id="adminGateContent">

@@ -179,10 +179,10 @@ function initHeroStage() {
 
   if (shuffleBtn) {
     const vibes = [
-      { accent: '#ff5a36', title: 'Vermilion Pop' },
-      { accent: '#2a4dff', title: 'Electric Cobalt' },
-      { accent: '#ff6b9d', title: 'Bubblegum Ink' },
-      { accent: '#0f9d58', title: 'Botanical Mint' },
+      { accent: '#0099ff', title: 'Aero Sky' },
+      { accent: '#66cc33', title: 'Meadow Lime' },
+      { accent: '#00b8d4', title: 'Crystal Aqua' },
+      { accent: '#ff8800', title: 'Sunlight Gold' },
     ];
     let vibeIndex = 0;
 
@@ -384,7 +384,7 @@ function initBentoGrid() {
   const stampHint = document.getElementById('stampPadHint');
   const clearStampsBtn = document.getElementById('clearStampsBtn');
   const stamps = ['✦', '★', '☺', '✿', '⚡', '◈', '✸'];
-  const stampColors = ['#ff5a36', '#2a4dff', '#ff6b9d', '#0f9d58', '#7c3aed'];
+  const stampColors = ['#0099ff', '#33ccff', '#66cc33', '#0066cc', '#ff8800'];
 
   if (stampPad) {
     stampPad.addEventListener('click', (e) => {

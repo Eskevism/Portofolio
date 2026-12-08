@@ -1,51 +1,117 @@
 /* ==========================================================================
-   DESIGN TOKENS — [CUSTOMIZE]
-   Light & Dark mode tokens, typography (Plus Jakarta Sans & Poppins),
-   borders, radii, and transitions.
+   DESIGN TOKENS — Frutiger Aero Aesthetic (Sky & Aqua + Midnight Aero)
+   Humanistic sans-serif typography, glossy glassmorphism, and nature-tech palette.
    ========================================================================== */
 
 :root {
-  /* Light Theme Palette (Warm Editorial Paper + Crisp Ink) */
-  --bg-canvas: #faf7f2;
-  --bg-surface: #ffffff;
-  --bg-surface-muted: #f2ece1;
-  --header-bg: rgba(250, 247, 242, 0.86);
-  --dot-grid-color: rgba(20, 20, 24, 0.06);
+  /* Frutiger Aero Light Theme (Sky, Aqua & Meadow) */
+  --aero-deep-blue: #0066cc;
+  --aero-sky-blue: #0099ff;
+  --aero-cyan: #33ccff;
+  --aero-aqua-light: #80e5ff;
+  --aero-ice: rgba(255, 255, 255, 0.65);
+  --aero-meadow: #66cc33;
+  --aero-lime: #99e600;
+  --aero-sun: #ffcc00;
+  --aero-orange: #ff8800;
 
-  --ink-primary: #141418;
-  --ink-secondary: #4e4e5a;
-  --ink-muted: #767685;
-  --ink-on-bright: #141418;
+  --bg-canvas: #d9f1ff;
+  --bg-sky-top: #2689eb;
+  --bg-sky-mid: #4da6ff;
+  --bg-sky-soft: #bfe8ff;
+  --bg-cloud-white: #e6f5ff;
+  --bg-meadow-bottom: #d6f5c4;
 
-  /* Playful DKV Accent Colors */
-  --accent-coral: #ff5a36;
-  --accent-cobalt: #2a4dff;
-  --accent-lime: #b8f35b;
-  --accent-sun: #ffd23f;
-  --accent-pink: #ff6b9d;
-  --accent-mint: #3dd6a3;
+  --bg-surface: rgba(255, 255, 255, 0.72);
+  --bg-surface-solid: #f4fbff;
+  --bg-surface-muted: rgba(220, 242, 255, 0.56);
+  --header-bg: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(216, 242, 255, 0.58) 100%
+  );
+  --dot-grid-color: rgba(0, 102, 204, 0.1);
 
-  /* Active Theme Accent (updated dynamically by Mood Palette Switcher) */
-  --active-accent: var(--accent-coral);
+  /* Glassmorphism & Beveled Panel Surfaces */
+  --glass-bg: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(220, 242, 255, 0.46) 100%
+  );
+  --glass-bg-strong: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(226, 245, 255, 0.68) 100%
+  );
+  --glass-border-light: rgba(255, 255, 255, 0.88);
+  --glass-border-shade: rgba(0, 102, 204, 0.26);
+  --glass-blur: blur(14px) saturate(160%);
+  --glass-shadow:
+    0 8px 24px rgba(0, 85, 170, 0.18),
+    inset 0 1px 1px rgba(255, 255, 255, 0.92);
+  --glass-shadow-hover:
+    0 14px 34px rgba(0, 119, 220, 0.26),
+    0 0 18px rgba(51, 204, 255, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.96);
 
-  /* Typography */
-  --font-display: 'Poppins', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  /* Typography Ink Colors */
+  --ink-primary: #0a2540;
+  --ink-secondary: #1b4369;
+  --ink-muted: #456e94;
+  --ink-on-bright: #0a2540;
+  --ink-on-sky: #ffffff;
+  --text-shadow-sky: 0 1px 3px rgba(0, 51, 102, 0.5);
+
+  /* Semantic Accents (Mapped for existing references + Aero palette) */
+  --accent-coral: #ff8800;
+  --accent-cobalt: #0066cc;
+  --accent-lime: #8be01a;
+  --accent-sun: #ffcc00;
+  --accent-pink: #33ccff;
+  --accent-mint: #66cc33;
+
+  /* Active Theme Accent (updated dynamically by Shuffle Vibe) */
+  --active-accent: #0099ff;
+
+  /* Glossy Gel Gradients */
+  --gel-aqua: linear-gradient(180deg, #5cd6ff 0%, #0099ff 50%, #0066cc 100%);
+  --gel-lime: linear-gradient(180deg, #b8f542 0%, #66cc33 50%, #44a318 100%);
+  --gel-sun: linear-gradient(180deg, #ffe666 0%, #ffcc00 50%, #ff8800 100%);
+  --gel-ice: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(225, 245, 255, 0.72) 52%,
+    rgba(192, 232, 255, 0.65) 100%
+  );
+  --gloss-sheen: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(255, 255, 255, 0.14) 50%,
+    rgba(255, 255, 255, 0) 51%
+  );
+
+  /* Humanist Sans-Serif Typography */
+  --font-display: 'Plus Jakarta Sans', 'Segoe UI', 'Frutiger', 'Poppins', 'Helvetica Neue', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Segoe UI', 'Frutiger', 'Helvetica Neue', system-ui, sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
 
-  /* Borders & Neo-Editorial Shadows */
-  --border-color: #141418;
-  --shadow-color: #141418;
-  --border-ink: 2px solid var(--border-color);
-  --border-subtle: 1px solid rgba(20, 20, 24, 0.12);
-  --shadow-hard: 4px 4px 0px var(--shadow-color);
-  --shadow-hard-lg: 8px 8px 0px var(--shadow-color);
-  --shadow-soft: 0 18px 45px rgba(20, 20, 24, 0.08);
+  /* Borders & Aero Shadows */
+  --border-color: rgba(0, 102, 204, 0.3);
+  --shadow-color: rgba(0, 85, 170, 0.22);
+  --border-ink: 1px solid rgba(255, 255, 255, 0.85);
+  --border-subtle: 1px solid rgba(0, 102, 204, 0.2);
+  --shadow-hard:
+    0 6px 18px rgba(0, 85, 170, 0.16),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  --shadow-hard-lg:
+    0 14px 36px rgba(0, 85, 170, 0.22),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95);
+  --shadow-soft: 0 12px 32px rgba(0, 85, 170, 0.15);
 
   /* Radii & Transitions */
   --radius-sm: 12px;
-  --radius-md: 20px;
-  --radius-lg: 28px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
   --radius-pill: 9999px;
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -53,20 +119,69 @@
   --container-max: 1240px;
 }
 
-/* Dark Mode Palette */
+/* Dark Mode Palette — Midnight Aero (Deep Bioluminescent Glass) */
 html[data-theme="dark"] {
-  --bg-canvas: #0f1015;
-  --bg-surface: #181a22;
-  --bg-surface-muted: #222532;
-  --header-bg: rgba(15, 16, 21, 0.86);
-  --dot-grid-color: rgba(255, 255, 255, 0.065);
+  --bg-canvas: #04152b;
+  --bg-sky-top: #031124;
+  --bg-sky-mid: #07284d;
+  --bg-sky-soft: #0a3c66;
+  --bg-cloud-white: #06213d;
+  --bg-meadow-bottom: #083d46;
 
-  --ink-primary: #f5f3ed;
-  --ink-secondary: #b9b8c6;
-  --ink-muted: #8b8a9c;
-  --ink-on-bright: #141418;
+  --bg-surface: rgba(12, 38, 70, 0.72);
+  --bg-surface-solid: #0b2340;
+  --bg-surface-muted: rgba(18, 56, 98, 0.56);
+  --header-bg: linear-gradient(
+    180deg,
+    rgba(10, 34, 66, 0.84) 0%,
+    rgba(6, 22, 44, 0.72) 100%
+  );
+  --dot-grid-color: rgba(128, 229, 255, 0.12);
 
-  --border-color: #3f4358;
-  --shadow-color: #040407;
-  --border-subtle: 1px solid rgba(255, 255, 255, 0.12);
+  --glass-bg: linear-gradient(
+    180deg,
+    rgba(20, 58, 102, 0.74) 0%,
+    rgba(8, 28, 54, 0.54) 100%
+  );
+  --glass-bg-strong: linear-gradient(
+    180deg,
+    rgba(24, 68, 118, 0.86) 0%,
+    rgba(10, 32, 62, 0.72) 100%
+  );
+  --glass-border-light: rgba(128, 229, 255, 0.45);
+  --glass-border-shade: rgba(0, 180, 255, 0.25);
+  --glass-shadow:
+    0 10px 28px rgba(0, 8, 24, 0.52),
+    0 0 14px rgba(0, 170, 255, 0.14),
+    inset 0 1px 1px rgba(180, 240, 255, 0.28);
+  --glass-shadow-hover:
+    0 14px 36px rgba(0, 8, 24, 0.62),
+    0 0 22px rgba(51, 204, 255, 0.36),
+    inset 0 1px 1px rgba(200, 245, 255, 0.4);
+
+  --ink-primary: #eef8ff;
+  --ink-secondary: #b7dcf7;
+  --ink-muted: #7eb5de;
+  --ink-on-bright: #072038;
+  --ink-on-sky: #ffffff;
+  --text-shadow-sky: 0 2px 6px rgba(0, 12, 32, 0.7);
+
+  --gel-ice: linear-gradient(
+    180deg,
+    rgba(36, 86, 138, 0.82) 0%,
+    rgba(16, 50, 90, 0.68) 52%,
+    rgba(10, 34, 66, 0.74) 100%
+  );
+
+  --border-color: rgba(128, 229, 255, 0.35);
+  --shadow-color: rgba(0, 10, 28, 0.55);
+  --border-ink: 1px solid rgba(128, 229, 255, 0.42);
+  --border-subtle: 1px solid rgba(128, 229, 255, 0.2);
+  --shadow-hard:
+    0 8px 22px rgba(0, 8, 24, 0.5),
+    inset 0 1px 1px rgba(180, 240, 255, 0.25);
+  --shadow-hard-lg:
+    0 14px 36px rgba(0, 8, 24, 0.62),
+    0 0 20px rgba(51, 204, 255, 0.24),
+    inset 0 1px 1px rgba(180, 240, 255, 0.34);
 }

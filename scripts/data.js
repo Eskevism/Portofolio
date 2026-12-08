@@ -31,16 +31,16 @@ export const PORTFOLIO_PROFILE = {
   },
   "socials": [
     {
-      "id": "tiktok",
-      "label": "TikTok",
-      "url": "https://tiktok.com/@eskevism",
-      "icon": "tiktok"
-    },
-    {
       "id": "instagram",
       "label": "Instagram",
-      "url": "https://instagram.com/eskevism",
+      "url": "https://instagram.com/",
       "icon": "instagram"
+    },
+    {
+      "id": "tiktok",
+      "label": "TikTok",
+      "url": "",
+      "icon": "tiktok"
     },
     {
       "id": "linkedin",

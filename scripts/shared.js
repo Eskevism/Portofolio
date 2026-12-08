@@ -43,8 +43,6 @@ export function initThemeSwitch() {
     const saved = localStorage.getItem('dkv_theme_mode');
     if (saved === 'dark' || saved === 'light') {
       initial = saved;
-    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      initial = 'dark';
     }
   } catch {
     // Ignore storage errors
@@ -61,7 +59,7 @@ export function initThemeSwitch() {
     } catch {
       // Ignore storage errors
     }
-    showToast(next === 'dark' ? 'Dark mode enabled' : 'Light mode enabled');
+    showToast(next === 'dark' ? 'Midnight Aero mode enabled' : 'Sky Aero mode enabled');
   });
 }
 
