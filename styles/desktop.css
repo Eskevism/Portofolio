@@ -973,6 +973,8 @@ a:visited { color: #551a8b; }
    PORTFOLIO WINDOW
    ========================================================================== */
 
+.explorer-toolbar [data-carousel] { display: none; }
+
 .explorer-toolbar {
   flex: none;
   display: flex;
@@ -1003,13 +1005,13 @@ a:visited { color: #551a8b; }
 .portfolio-scroll {
   flex: 1;
   min-height: 0;
-  display: flex;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-content: start;
   gap: 10px;
   padding: 12px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-snap-type: x mandatory;
+  overflow-x: hidden;
+  overflow-y: auto;
   background:
     radial-gradient(ellipse at 10% 0%, rgba(210, 248, 255, 0.8), transparent 42%),
     #effbff;
@@ -1017,7 +1019,8 @@ a:visited { color: #551a8b; }
 }
 
 .project-card {
-  flex: 0 0 206px;
+  width: 100%;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   padding: 4px;
@@ -1027,7 +1030,6 @@ a:visited { color: #551a8b; }
   box-shadow: 1px 1px 0 #808080;
   color: #111;
   text-align: left;
-  scroll-snap-align: start;
 }
 
 .project-card:hover,
@@ -2120,21 +2122,10 @@ a:visited { color: #551a8b; }
 
   .start-menu { width: calc(100vw - 8px); }
 
-  .explorer-toolbar [data-carousel] { display: none; }
   .portfolio-scroll {
-    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-content: start;
     gap: 8px;
     padding: 8px;
-    overflow-x: hidden;
-    overflow-y: auto;
-    scroll-snap-type: none;
-  }
-  .portfolio-scroll .project-card {
-    flex: none;
-    width: 100%;
-    min-width: 0;
   }
   .welcome-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; align-items: start; }
   .welcome-title { font-size: clamp(30px, 9vw, 38px); }

@@ -1027,6 +1027,12 @@ function initMediaPlayer() {
     playBtn.setAttribute('aria-label', isPlaying ? 'Pause' : 'Play');
   };
 
+  const setLoading = (loading) => {
+    player.classList.toggle('is-loading', loading);
+    const mode = document.getElementById('mpMode');
+    if (mode) mode.textContent = loading ? 'LOADING…' : playerTracks[trackIndex].mode;
+  };
+
   const renderTrack = () => {
     const track = playerTracks[trackIndex];
     const titleEl = document.getElementById('mpTrack');
@@ -1052,10 +1058,16 @@ function initMediaPlayer() {
       audio.load();
     }
 
+    if (audio.readyState < 3) {
+      setLoading(true);
+      showToast('Loading music. Press play once and wait a moment.');
+    }
+
     try {
       await audio.play();
     } catch {
       isPlaying = false;
+      setLoading(false);
       syncPlayButton();
       showToast(`Music is not in the repo yet. Add ${track.src.replace('./', '')}.`);
     }
@@ -1082,8 +1094,13 @@ function initMediaPlayer() {
     syncPlayButton();
   });
 
+  audio.addEventListener('playing', () => setLoading(false));
+  audio.addEventListener('canplay', () => setLoading(false));
+  audio.addEventListener('waiting', () => setLoading(true));
+
   audio.addEventListener('pause', () => {
     isPlaying = false;
+    setLoading(false);
     syncPlayButton();
   });
 
@@ -1093,6 +1110,7 @@ function initMediaPlayer() {
   audio.addEventListener('error', () => {
     if (!audio.getAttribute('src')) return;
     isPlaying = false;
+    setLoading(false);
     syncPlayButton();
     showToast(`Cannot play ${playerTracks[trackIndex].title}. Check the file in assets/music/.`);
   });
@@ -1114,6 +1132,9 @@ function initMediaPlayer() {
   });
 
   audio.volume = Number(volume?.value || 70) / 100;
+  audio.src = playerTracks[0].src;
+  audio.dataset.track = '0';
+  audio.load();
   renderTrack();
   syncPlayButton();
 }
