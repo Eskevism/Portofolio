@@ -3,515 +3,200 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kevin Cahya Aryaputra — Visual Communication Design Portfolio</title>
+  <title>Kevin's Creative Portofolio</title>
   <meta
     name="description"
-    content="Interactive portfolio of Kevin Cahya Aryaputra: Graphic Design, Art Direction, Brand Identity, Illustration, and Motion Design."
+    content="The retro-aero desktop portfolio of Kevin Cahya Aryaputra: visual communication designer, illustrator and art director based in Depok, Indonesia."
   />
 
-  <!-- Prevent theme flash on load (defaults to bright Frutiger Aero light mode) -->
-  <script>
-    (function () {
-      try {
-        var savedTheme = localStorage.getItem('dkv_theme_mode');
-        var theme = savedTheme === 'dark' ? 'dark' : 'light';
-        document.documentElement.setAttribute('data-theme', theme);
-        var savedAccent = localStorage.getItem('dkv_active_accent');
-        if (savedAccent) document.documentElement.style.setProperty('--active-accent', savedAccent);
-      } catch (e) {}
-    })();
-  </script>
-
-  <!-- Google Fonts: Plus Jakarta Sans & Poppins -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap"
-    rel="stylesheet"
-  />
-
-  <link rel="stylesheet" href="./styles/tokens.css" />
-  <link rel="stylesheet" href="./styles/main.css" />
+  <link rel="stylesheet" href="./styles/desktop.css" />
 </head>
 <body>
-  <!-- Ambient Frutiger Aero Sky, Bubbles, Aurora & Meadow Backdrop -->
-  <div class="aero-ambient" aria-hidden="true">
-    <div class="aero-aurora"></div>
-    <div class="aero-sun-flare"></div>
-    <div class="aero-cloud aero-cloud--1"></div>
-    <div class="aero-cloud aero-cloud--2"></div>
-    <div class="aero-cloud aero-cloud--3"></div>
-    <div class="aero-bokeh aero-bokeh--1"></div>
-    <div class="aero-bokeh aero-bokeh--2"></div>
-    <div class="aero-bokeh aero-bokeh--3"></div>
-    <div class="aero-bubble aero-bubble--1"></div>
-    <div class="aero-bubble aero-bubble--2"></div>
-    <div class="aero-bubble aero-bubble--3"></div>
-    <div class="aero-bubble aero-bubble--4"></div>
-    <div class="aero-bubble aero-bubble--5"></div>
-    <div class="aero-meadow-horizon"></div>
-  </div>
+  <!-- =======================================================================
+       DESKTOP WALLPAPER — Frutiger Aero sky, meadow, bubbles & collage
+       ======================================================================= -->
+  <div class="desktop-wallpaper" aria-hidden="true">
+    <div class="wp-sun"></div>
+    <div class="wp-flare wp-flare--1"></div>
+    <div class="wp-flare wp-flare--2"></div>
 
-  <!-- Custom Interactive Cursor (Desktop) -->
-  <div class="custom-cursor" id="customCursor" aria-hidden="true">
-    <div class="custom-cursor__dot"></div>
-    <span class="custom-cursor__label" id="customCursorLabel">View</span>
+    <div class="wp-cloud wp-cloud--1"></div>
+    <div class="wp-cloud wp-cloud--2"></div>
+    <div class="wp-cloud wp-cloud--3"></div>
+
+    <svg class="wp-skyline" viewBox="0 0 1440 230" preserveAspectRatio="none">
+      <g fill="#a9e5ff" opacity="0.85">
+        <rect x="34" y="110" width="44" height="120" />
+        <rect x="86" y="82" width="30" height="148" />
+        <rect x="126" y="128" width="62" height="102" />
+        <rect x="200" y="95" width="34" height="135" />
+        <rect x="242" y="140" width="54" height="90" />
+        <rect x="314" y="66" width="40" height="164" />
+        <rect x="364" y="116" width="28" height="114" />
+        <rect x="410" y="88" width="54" height="142" />
+        <rect x="478" y="132" width="38" height="98" />
+        <rect x="530" y="70" width="34" height="160" />
+        <rect x="578" y="112" width="62" height="118" />
+        <rect x="654" y="52" width="38" height="178" />
+        <rect x="704" y="118" width="46" height="112" />
+        <rect x="764" y="84" width="30" height="146" />
+        <rect x="808" y="126" width="58" height="104" />
+        <rect x="880" y="60" width="40" height="170" />
+        <rect x="932" y="104" width="34" height="126" />
+        <rect x="978" y="136" width="52" height="94" />
+        <rect x="1044" y="80" width="28" height="150" />
+        <rect x="1086" y="118" width="62" height="112" />
+        <rect x="1162" y="56" width="38" height="174" />
+        <rect x="1214" y="104" width="44" height="126" />
+        <rect x="1272" y="136" width="54" height="94" />
+        <rect x="1340" y="88" width="34" height="142" />
+      </g>
+      <g fill="#61caef" opacity="0.45">
+        <rect x="150" y="150" width="7" height="9" /><rect x="163" y="150" width="7" height="9" />
+        <rect x="150" y="166" width="7" height="9" /><rect x="163" y="166" width="7" height="9" />
+        <rect x="328" y="90" width="7" height="9" /><rect x="341" y="90" width="7" height="9" />
+        <rect x="328" y="106" width="7" height="9" /><rect x="341" y="106" width="7" height="9" />
+        <rect x="668" y="78" width="7" height="9" /><rect x="681" y="78" width="7" height="9" />
+        <rect x="668" y="94" width="7" height="9" /><rect x="681" y="94" width="7" height="9" />
+        <rect x="894" y="84" width="7" height="9" /><rect x="907" y="84" width="7" height="9" />
+        <rect x="894" y="100" width="7" height="9" /><rect x="907" y="100" width="7" height="9" />
+        <rect x="1176" y="80" width="7" height="9" /><rect x="1189" y="80" width="7" height="9" />
+        <rect x="1176" y="96" width="7" height="9" /><rect x="1189" y="96" width="7" height="9" />
+      </g>
+    </svg>
+
+    <div class="wp-meadow"></div>
+    <div class="wp-hill wp-hill--left"></div>
+    <div class="wp-hill wp-hill--right"></div>
+
+    <div class="wp-bubble wp-bubble--1"></div>
+    <div class="wp-bubble wp-bubble--2"></div>
+    <div class="wp-bubble wp-bubble--3"></div>
+    <div class="wp-bubble wp-bubble--4"></div>
+
+    <div class="wp-sparkle wp-sparkle--1">✦</div>
+    <div class="wp-sparkle wp-sparkle--2">✧</div>
+    <div class="wp-sparkle wp-sparkle--3">✦</div>
+
+    <svg class="wp-crane" viewBox="0 0 140 120">
+      <g stroke="#69798b" stroke-width="1.4" stroke-linejoin="round">
+        <polygon points="62,44 88,54 72,78 48,66" fill="#f8fbff" />
+        <polygon points="62,44 18,18 44,54" fill="#e8eff6" />
+        <polygon points="88,54 124,30 98,62" fill="#f8fbff" />
+        <polygon points="72,78 54,108 64,72" fill="#d8e2ec" />
+        <polygon points="88,54 118,12 108,20 96,50" fill="#eef4fa" />
+        <polygon points="118,12 132,8 124,20" fill="#cfdae5" />
+        <path d="M62 44L72 78M88 54L48 66M88 54L108 20" fill="none" opacity=".55" />
+      </g>
+    </svg>
+
+    <svg class="wp-fish" viewBox="0 0 150 96">
+      <g transform="rotate(-10 75 48)">
+        <path
+          d="M18 48 C33 20, 74 17, 99 37 L132 18 L121 46 L132 74 L99 59 C74 79 33 76 18 48 Z"
+          fill="#ff8a1e"
+          stroke="#b64a00"
+          stroke-width="2"
+        />
+        <path d="M64 26 C78 10, 95 13, 105 24 C92 24, 80 29, 72 36 Z" fill="#ffc04f" />
+        <path d="M64 70 C78 86, 95 83, 105 72 C92 72, 80 67, 72 60 Z" fill="#ffc04f" />
+        <path d="M46 46 C56 38, 68 40, 74 47 C68 54, 56 56, 46 46 Z" fill="#ffb347" opacity="0.85" />
+        <circle cx="42" cy="42" r="5.5" fill="#fff" />
+        <circle cx="43" cy="42" r="2.7" fill="#24180d" />
+        <path d="M28 55 q7 4 14 1" stroke="#b64a00" stroke-width="2" fill="none" />
+      </g>
+    </svg>
   </div>
 
   <!-- =======================================================================
-       HEADER & NAVIGATION
+       DESKTOP SHORTCUTS
        ======================================================================= -->
-  <header class="site-header">
-    <div class="container nav-bar">
-      <a href="#top" class="brand-mark" data-cursor="Home">
-        <span class="brand-mark__badge" id="brandBadge">KC</span>
-        <span id="brandName">Kevin Cahya Aryaputra</span>
-      </a>
+  <div class="desktop-icons" id="desktopIcons" aria-label="Desktop shortcuts"></div>
 
-      <button
-        class="nav-toggle"
-        id="navToggle"
-        type="button"
-        aria-expanded="false"
-        aria-controls="navLinks"
-      >
-        Menu ☰
-      </button>
+  <!-- =======================================================================
+       WINDOW LAYER
+       ======================================================================= -->
+  <main class="window-layer" id="windowLayer" aria-label="Desktop windows"></main>
 
-      <nav aria-label="Primary navigation">
-        <ul class="nav-links" id="navLinks">
-          <li><a href="#featured-works">Highlights</a></li>
-          <li><a href="./works.html">All Works</a></li>
-          <li><a href="#bento-lab">Playground</a></li>
-          <li><a href="#about-contact">About</a></li>
-          <li><a href="#about-contact">Contact</a></li>
-        </ul>
-      </nav>
-
-      <div class="nav-right-controls">
-        <button
-          type="button"
-          class="theme-switch"
-          id="themeSwitchBtn"
-          role="switch"
-          aria-checked="false"
-          aria-label="Toggle dark mode"
-          data-cursor="Theme"
-        >
-          <span id="themeSwitchIcon">☀</span>
-          <span class="theme-switch__track" aria-hidden="true">
-            <span class="theme-switch__thumb"></span>
-          </span>
-          <span id="themeSwitchLabel">Light</span>
-        </button>
-
-        <div class="nav-status">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span id="availabilityText">Open for creative projects &amp; collabs</span>
-        </div>
+  <!-- =======================================================================
+       FLOATING MEDIA PLAYER
+       ======================================================================= -->
+  <aside class="media-player" id="mediaPlayer" aria-label="DKV OS media player">
+    <div class="mp-top">
+      <span class="mp-brand">KEVIN<span>media</span></span>
+      <div class="mp-window-btns">
+        <button type="button" class="mp-mini-btn" id="mpCollapse" aria-label="Collapse media player" aria-expanded="true">–</button>
+        <button type="button" class="mp-mini-btn" id="mpClose" aria-label="Hide media player">×</button>
       </div>
     </div>
-  </header>
 
-  <main id="top">
-    <!-- =====================================================================
-         1. HERO SECTION
-         ===================================================================== -->
-    <section class="hero section" aria-labelledby="heroTitle">
-      <div class="container hero__grid">
-        <div>
-          <div class="hero__tag-row">
-            <span class="hero__pill hero__pill--accent" id="heroRolePill">Visual Communication Design (DKV)</span>
-            <span class="hero__pill" id="heroLocation">📍 Depok, Indonesia</span>
-          </div>
-
-          <h1 class="hero__title" id="heroTitle">
-            <span id="heroPrefix">Crafting</span>
-            <span class="hero__highlight" id="heroHighlight">expressive</span>
-            <span id="heroSuffix">visuals that connect.</span>
-          </h1>
-
-          <p class="hero__desc" id="heroDesc">
-            Thoughtful design and creative direction tailored to bring your brand’s story to life.
-          </p>
-
-          <div class="hero__actions">
-            <a href="#featured-works" class="btn btn--primary" data-cursor="Explore">
-              Explore Selected Works ↓
-            </a>
-            <a href="#about-contact" class="btn btn--secondary" data-cursor="Say Hi">
-              Let's Collaborate ↗
-            </a>
-          </div>
-
-          <p class="hero__hint">
-            Tip: Move your cursor across the interactive artboard or click Shuffle Vibe!
-          </p>
-        </div>
-
-        <!-- Interactive Cursor-Reactive Stage -->
-        <div
-          class="hero-stage"
-          id="heroStage"
-          data-cursor="Move Me"
-          aria-label="Cursor-reactive visual artboard"
-        >
-          <div class="hero-stage__grid" aria-hidden="true"></div>
-          <span class="hero-stage__coords" id="heroCoords">X: 00 · Y: 00</span>
-
-          <div class="hero-skills-ring hero-skills-ring--top" aria-label="Core skills">
-            <span class="sticker sticker--1" data-depth="10" data-rot="-3">Brand Identity</span>
-            <span class="sticker sticker--2" data-depth="-8" data-rot="2.5">Art Direction</span>
-            <span class="sticker sticker--3" data-depth="9" data-rot="-2">Graphic Design</span>
-          </div>
-
-          <!-- Flat Design Black Cat Interactive Head -->
-          <div class="hero-card-3d hero-card-3d--cat" id="heroCard3d" aria-label="Interactive black cat mascot">
-            <svg
-              class="cat-mascot-svg"
-              viewBox="0 0 240 220"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-            >
-              <!-- Hard neo-flat shadow -->
-              <path
-                transform="translate(7 7)"
-                d="M88 68 C80 42, 66 18, 52 16 C40 15, 34 46, 40 82 C24 104, 22 140, 38 166 C54 192, 86 206, 120 206 C154 206, 186 192, 202 166 C218 140, 216 104, 200 82 C206 46, 200 15, 188 16 C174 18, 160 42, 152 68 C132 62, 108 62, 88 68 Z"
-                fill="var(--shadow-color)"
-              />
-
-              <!-- Main flat black cat head -->
-              <path
-                d="M88 68 C80 42, 66 18, 52 16 C40 15, 34 46, 40 82 C24 104, 22 140, 38 166 C54 192, 86 206, 120 206 C154 206, 186 192, 202 166 C218 140, 216 104, 200 82 C206 46, 200 15, 188 16 C174 18, 160 42, 152 68 C132 62, 108 62, 88 68 Z"
-                fill="#111217"
-                stroke="var(--border-color)"
-                stroke-width="3"
-                stroke-linejoin="round"
-              />
-
-              <!-- Subtle inner ears -->
-              <path
-                d="M81 64 C74 47, 65 29, 55 27 C48 27, 45 48, 50 74 Z"
-                fill="#222530"
-              />
-              <path
-                d="M159 64 C166 47, 175 29, 185 27 C192 27, 195 48, 190 74 Z"
-                fill="#222530"
-              />
-
-              <!-- Nose -->
-              <path
-                d="M113 142 Q120 140 127 142 Q129 145 123 150 Q120 152 117 150 Q111 145 113 142 Z"
-                fill="#2d303d"
-              />
-              <ellipse cx="118" cy="143.5" rx="2.5" ry="1.1" fill="#4f5468" />
-
-              <!-- Mouth -->
-              <path
-                d="M120 151 L120 155 M111 158 Q115.5 162 120 155 Q124.5 162 129 158"
-                stroke="#3d4152"
-                stroke-width="2.2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-
-              <!-- Whiskers -->
-              <g stroke="#3d4152" stroke-width="2.2" stroke-linecap="round">
-                <line x1="60" y1="143" x2="18" y2="137" />
-                <line x1="58" y1="151" x2="14" y2="152" />
-                <line x1="60" y1="159" x2="20" y2="167" />
-
-                <line x1="180" y1="143" x2="222" y2="137" />
-                <line x1="182" y1="151" x2="226" y2="152" />
-                <line x1="180" y1="159" x2="220" y2="167" />
-              </g>
-            </svg>
-
-            <div class="mascot-face" aria-hidden="true">
-              <div class="mascot-eye"><div class="mascot-pupil"></div></div>
-              <div class="mascot-eye"><div class="mascot-pupil"></div></div>
-            </div>
-          </div>
-
-          <div class="hero-skills-ring hero-skills-ring--bottom">
-            <span class="sticker sticker--4" data-depth="-9" data-rot="3">Editorial Layout</span>
-            <span class="sticker sticker--5" data-depth="8" data-rot="-2.5">Illustration</span>
-            <span class="sticker sticker--6" data-depth="-10" data-rot="2">Visual Storytelling</span>
-            <span class="sticker sticker--7" data-depth="10" data-rot="-1.5">Motion Design</span>
-          </div>
-
-          <button class="hero-stage__shuffle" id="shuffleStageBtn" type="button">
-            ↻ Shuffle Vibe
-          </button>
-        </div>
+    <div class="mp-screen">
+      <div class="mp-screen-top">
+        <span>NOW PLAYING</span>
+        <span id="mpMode">AERO · MP3</span>
       </div>
-    </section>
-
-    <!-- =====================================================================
-         2. FEATURED WORKS CAROUSEL
-         ===================================================================== -->
-    <section class="section" id="featured-works" aria-labelledby="worksHeading">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="section-eyebrow">01 · Selected Case Studies</span>
-            <h2 class="section-title" id="worksHeading">Featured Works</h2>
-          </div>
-
-          <div class="carousel-controls-top">
-            <a href="./works.html" class="btn btn--secondary btn--sm" id="allWorksCountBtn">
-              All Works (7) →
-            </a>
-            <span class="carousel-counter" id="carouselCounter" aria-live="polite">01 / 04</span>
-            <button
-              class="carousel-btn"
-              id="prevSlideBtn"
-              type="button"
-              aria-label="Previous slide"
-            >
-              ←
-            </button>
-            <button
-              class="carousel-btn"
-              id="nextSlideBtn"
-              type="button"
-              aria-label="Next slide"
-            >
-              →
-            </button>
-          </div>
-        </div>
-
-        <div class="carousel-shell">
-          <div
-            class="carousel-viewport"
-            id="carouselViewport"
-            data-cursor="Drag / Click"
-            role="region"
-            aria-roledescription="carousel"
-            aria-label="Featured works showcase"
-          >
-            <div class="carousel-track" id="carouselTrack">
-              <!-- Project cards rendered dynamically -->
-            </div>
-          </div>
-
-          <div class="carousel-dots" id="carouselDots" aria-label="Slide indicators"></div>
-        </div>
+      <div class="mp-track" id="mpTrack">Aero Breeze.mp3</div>
+      <div class="mp-visualizer" id="mpVisualizer" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span>
       </div>
-    </section>
-
-    <!-- =====================================================================
-         3. PLAYGROUND / LAB SECTION (Sticker Slap Canvas Only)
-         ===================================================================== -->
-    <section class="section" id="bento-lab" aria-labelledby="bentoHeading">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="section-eyebrow">02 · Exploration Lab</span>
-            <h2 class="section-title" id="bentoHeading">Playground &amp; Craft</h2>
-          </div>
-          <p class="section-subtitle">
-            A small tactile canvas to play around with—click or tap anywhere below to slap stickers onto the board.
-          </p>
-        </div>
-
-        <div class="bento-grid">
-          <article class="bento-card bento-card--full reveal">
-            <div class="bento-card__head">
-              <div>
-                <span class="bento-card__badge">Interactive Canvas</span>
-                <h3 class="bento-card__title">Sticker Slap</h3>
-                <p class="bento-card__desc" style="margin-bottom: 0;">
-                  Click or tap anywhere inside the canvas below to place playful stickers.
-                </p>
-              </div>
-              <button
-                type="button"
-                class="btn btn--secondary btn--sm"
-                id="clearStampsBtn"
-              >
-                Clear ↺
-              </button>
-            </div>
-            <div class="stamp-pad" id="stampPad" data-cursor="Click!">
-              <span class="stamp-pad__hint" id="stampPadHint">Click or tap anywhere to drop stickers ✦</span>
-            </div>
-          </article>
-        </div>
+      <div class="mp-time-row">
+        <span class="mp-time" id="mpTime">00:00</span>
+        <span class="mp-bitrate">128 kbps</span>
       </div>
-    </section>
-
-    <!-- =====================================================================
-         4. ABOUT & INTERACTIVE CONTACT
-         ===================================================================== -->
-    <section class="section" id="about-contact" aria-labelledby="aboutHeading">
-      <div class="container about-grid">
-        <div class="portrait-frame reveal">
-          <img
-            id="portraitImg"
-            src="./assets/profile/designer-portrait.svg"
-            alt="Portrait of Kevin Cahya Aryaputra"
-            loading="lazy"
-          />
-          <span class="portrait-badge" id="portraitLocationBadge">✦ Based in Depok</span>
-          <div class="portrait-age-badge" aria-live="polite">
-            <span class="portrait-age-badge__years" id="liveAgeYears">-- y.o.</span>
-            <span class="portrait-age-badge__meta">
-              <span>Born Jul 29, 2005</span>
-              <span class="portrait-age-badge__ticker" id="liveAgeTicker">--d --h --m --s</span>
-            </span>
-          </div>
-        </div>
-
-        <div class="reveal">
-          <span class="section-eyebrow">03 · Profile &amp; Contact</span>
-          <h2 class="section-title" id="aboutHeading">About Me</h2>
-          <p class="hero__desc" id="aboutBioText" style="margin-top: 1rem;">
-            I'm Kevin Cahya Aryaputra, a visual designer based in Depok. I love blending graphic design,
-            illustration, editorial layout, and motion into visual stories that feel energetic, tactile, and memorable.
-          </p>
-
-          <div class="skills-block">
-            <div class="skills-block__head">
-              <h3 class="skills-block__title" id="skillsHeading">Skills &amp; Tools</h3>
-              <span class="skills-block__count" id="skillsCount">0</span>
-            </div>
-            <p class="skills-block__sub">
-              Disciplines and tools I reach for daily — customize these from the Studio Admin panel.
-            </p>
-            <div class="skills-grid" id="skillsGrid" aria-labelledby="skillsHeading">
-              <!-- Skill & tool cards rendered from scripts/data.js + Studio state -->
-            </div>
-          </div>
-
-          <div class="contact-panel">
-            <p class="contact-panel__label">1. What are you looking to create? (optional):</p>
-            <div class="topic-chips" id="topicChips">
-              <button type="button" class="topic-chip is-selected" data-topic="Brand & Visual Identity">
-                Brand &amp; Visual Identity
-              </button>
-              <button type="button" class="topic-chip" data-topic="Creative Direction & Design">
-                Creative Direction &amp; Design
-              </button>
-              <button type="button" class="topic-chip" data-topic="Illustration & Visuals">
-                Illustration &amp; Visuals
-              </button>
-              <button type="button" class="topic-chip" data-topic="General Collaboration">
-                General Collaboration
-              </button>
-              <button type="button" class="topic-chip" data-topic="Something else / etc.">
-                Something else / etc.
-              </button>
-            </div>
-
-            <p class="contact-panel__label">2. Reach out directly via:</p>
-            <div class="contact-actions">
-              <a
-                href="mailto:hello@kevincahya.id"
-                class="btn btn--primary"
-                id="emailBtn"
-                data-cursor="Email"
-              >
-                ✉ Send Email
-              </a>
-              <a
-                href="https://wa.me/6281234567890"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn--secondary"
-                id="whatsappBtn"
-                data-cursor="WhatsApp"
-              >
-                💬 WhatsApp
-              </a>
-              <button
-                type="button"
-                class="btn btn--secondary"
-                id="copyEmailBtn"
-                data-cursor="Copy"
-              >
-                ⧉ Copy Email
-              </button>
-            </div>
-
-            <div class="social-row" id="socialRow" aria-label="Social media links">
-              <!-- Social links rendered from PORTFOLIO_PROFILE.socialLinks (empty URLs are hidden) -->
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- =======================================================================
-       BLOG-STYLE PROJECT READER MODAL
-       ======================================================================= -->
-  <div
-    class="modal-backdrop"
-    id="projectModal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="modalTitle"
-    aria-hidden="true"
-  >
-    <div class="modal-dialog" id="modalDialog">
-      <div class="modal-header">
-        <div>
-          <span class="project-card__category" id="modalCategory">Category</span>
-          <h2 class="section-title" id="modalTitle" style="font-size: clamp(1.6rem, 3vw, 2.3rem); margin-top: 0.45rem;">
-            Project Title
-          </h2>
-        </div>
-        <button
-          class="modal-close"
-          id="modalCloseBtn"
-          type="button"
-          aria-label="Close project details"
-        >
-          ✕
-        </button>
-      </div>
-
-      <div class="modal-gallery-main">
-        <img id="modalCoverImg" src="" alt="" />
-      </div>
-
-      <div class="modal-meta-strip">
-        <div class="modal-meta-item">
-          <strong>Role</strong>
-          <span id="modalRole"></span>
-        </div>
-        <div class="modal-meta-item">
-          <strong>Client &amp; Year</strong>
-          <span id="modalClientYear"></span>
-        </div>
-        <div class="modal-meta-item">
-          <strong>Tools</strong>
-          <span id="modalTools"></span>
-        </div>
-      </div>
-
-      <article class="blog-story" id="modalStoryContainer">
-        <!-- Blog story blocks rendered dynamically -->
-      </article>
+      <div class="mp-progress"><span id="mpProgress"></span></div>
     </div>
-  </div>
 
-  <!-- Toast Feedback -->
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="mp-controls">
+      <div class="mp-main-controls">
+        <button type="button" class="mp-btn mp-btn--round" id="mpPrev" aria-label="Previous track">◀◀</button>
+        <button type="button" class="mp-btn mp-btn--play" id="mpPlay" aria-label="Play">▶</button>
+        <button type="button" class="mp-btn mp-btn--round" id="mpNext" aria-label="Next track">▶▶</button>
+      </div>
+      <div class="mp-volume-row">
+        <span class="mp-volume-icon" aria-hidden="true">VOL</span>
+        <input type="range" id="mpVolume" min="0" max="100" value="70" aria-label="Volume" />
+      </div>
+    </div>
+
+    <div class="mp-footer">
+      <span>Y2K AERO PLAYER</span>
+      <span>2003</span>
+    </div>
+  </aside>
 
   <!-- =======================================================================
-       FOOTER
+       START MENU
        ======================================================================= -->
-  <footer class="site-footer">
-    <div class="container footer-row">
-      <span>© <span id="footerYear">2026</span> <strong id="footerName">Kevin Cahya Aryaputra</strong> — Creative Portfolio.</span>
-      <span>Visual Communication Design · Depok, Indonesia.</span>
+  <div class="start-menu" id="startMenu" hidden></div>
+
+  <!-- =======================================================================
+       TASKBAR
+       ======================================================================= -->
+  <footer class="taskbar" id="taskbar">
+    <button class="start-button" id="startButton" type="button" aria-haspopup="true" aria-expanded="false">
+      <span class="start-button__text">start</span>
+    </button>
+
+    <div class="taskbar__quick" id="quickLaunch" aria-label="Quick launch"></div>
+    <div class="taskbar__tasks" id="taskList" aria-label="Open windows"></div>
+
+    <div class="taskbar__tray">
+      <span class="tray-icon" title="Volume" aria-hidden="true">
+        <svg viewBox="0 0 16 16"><path d="M2 6h3l4-3v10L5 10H2z" fill="#3b3b3b" stroke="#fff" stroke-width=".7" /><path d="M11 5c1.2 1.2 1.2 4.8 0 6M13 3c2.2 2.4 2.2 7.6 0 10" fill="none" stroke="#3b3b3b" stroke-width="1.2" /></svg>
+      </span>
+      <span class="tray-icon" title="Network" aria-hidden="true">
+        <svg viewBox="0 0 16 16"><rect x="1" y="3" width="10" height="7" fill="#fff" stroke="#3b3b3b" /><rect x="2" y="4" width="8" height="5" fill="#0080c0" /><path d="M5 13h6M8 10v3" stroke="#3b3b3b" stroke-width="1" /></svg>
+      </span>
+      <div class="taskbar-clock" aria-live="off">
+        <span id="clockTime">--:--</span>
+        <span id="clockDate">--- --/--</span>
+      </div>
     </div>
   </footer>
 
-  <script type="module" src="./scripts/main.js"></script>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./scripts/desktop.js"></script>
 </body>
 </html>
