@@ -448,6 +448,7 @@ function renderWelcome() {
   const p = appState.profile;
   const projects = Array.isArray(appState.projects) ? appState.projects : [];
   const portrait = p.portrait && p.portrait.src ? p.portrait.src : './assets/profile/designer-portrait.svg';
+  const highlightedProjects = projects.filter((project) => project && project.featured !== false).slice(0, 5);
 
   return `
     <div class="welcome-screen">
@@ -477,12 +478,32 @@ function renderWelcome() {
         </div>
 
         <div class="welcome-portrait">
-          <span class="portrait-tape" aria-hidden="true"></span>
-          <div class="portrait-mat">
-            <img src="${escapeHtml(portrait)}" alt="${escapeHtml(p.portrait?.alt || `Portrait of ${p.name || 'Kevin'}`)}" />
+          <div class="portrait-core">
+            <span class="portrait-tape" aria-hidden="true"></span>
+            <div class="portrait-mat">
+              <img src="${escapeHtml(portrait)}" alt="${escapeHtml(p.portrait?.alt || `Portrait of ${p.name || 'Kevin'}`)}" />
+            </div>
+            <div class="welcome-caption"><strong>KEVIN.EXE</strong>100% human-made*</div>
+            <span class="welcome-bubble" aria-hidden="true"></span>
           </div>
-          <div class="welcome-caption"><strong>KEVIN.EXE</strong>100% human-made*</div>
-          <span class="welcome-bubble" aria-hidden="true"></span>
+
+          <div class="portrait-projects" role="group" aria-label="Highlighted projects">
+            ${highlightedProjects
+              .map(
+                (project, index) => `
+                  <button
+                    type="button"
+                    class="portrait-project portrait-project--${index + 1}"
+                    data-project-id="${escapeHtml(project.id)}"
+                    title="${escapeHtml(project.title)}"
+                    aria-label="Open ${escapeHtml(project.title)}"
+                  >
+                    <img src="${escapeHtml(project.cover)}" alt="" loading="lazy" />
+                  </button>
+                `,
+              )
+              .join('')}
+          </div>
         </div>
       </div>
 

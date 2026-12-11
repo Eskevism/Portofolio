@@ -716,7 +716,7 @@ a:visited { color: #551a8b; }
   min-height: 100%;
   display: flex;
   flex-direction: column;
-  padding: 16px 16px 10px;
+  padding: 14px 16px 8px;
   background:
     radial-gradient(ellipse at 96% 4%, rgba(184, 246, 255, 0.55), transparent 38%),
     linear-gradient(180deg, #f8feff 0%, #e5f8ff 58%, #d2f1ff 100%);
@@ -725,9 +725,9 @@ a:visited { color: #551a8b; }
 .welcome-grid {
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1.22fr) minmax(190px, 0.78fr);
+  grid-template-columns: minmax(0, 1fr) 350px;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
 }
 
 .welcome-kicker {
@@ -740,7 +740,7 @@ a:visited { color: #551a8b; }
 
 .welcome-title {
   margin: 0 0 8px;
-  font: 700 clamp(28px, 3.4vw, 39px)/0.99 var(--display-font);
+  font: 700 clamp(25px, 2.7vw, 34px)/1 var(--display-font);
   letter-spacing: -0.035em;
   color: #07395f;
   text-shadow: 1px 1px 0 #fff, 2px 2px 0 #a6e4ff;
@@ -799,12 +799,81 @@ a:visited { color: #551a8b; }
 
 .welcome-portrait {
   position: relative;
+  width: 350px;
+  min-height: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: end;
+  padding: 0;
+}
+
+.portrait-core {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 6px 8px 10px;
 }
+
+.portrait-projects {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.portrait-project {
+  position: absolute;
+  width: 58px;
+  height: 58px;
+  padding: 3px;
+  background: #fff;
+  border: 2px solid;
+  border-color: #fff #4a4a4a #4a4a4a #fff;
+  box-shadow: 0 0 0 2px rgba(255, 225, 74, 0.85), 3px 4px 0 rgba(0, 30, 60, 0.2);
+  pointer-events: auto;
+  rotate: var(--rot, 0deg);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.portrait-project img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #dff4ff;
+  border: 1px solid #6e93a8;
+}
+
+.portrait-project::after {
+  content: "★";
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 16px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  background: #ffe14a;
+  border: 1px solid #7a5c00;
+  color: #5a4300;
+  font: 700 10px/1 var(--ui-font);
+}
+
+.portrait-project:hover,
+.portrait-project:focus-visible {
+  transform: translateY(-2px) scale(1.06);
+  box-shadow: 0 0 0 2px #fff, 3px 5px 0 rgba(0, 30, 60, 0.26);
+  z-index: 10;
+}
+
+.portrait-project--1 { --rot: -7deg; top: 0; left: 0; }
+.portrait-project--2 { --rot: 6deg; top: 6px; right: 0; }
+.portrait-project--3 { --rot: 4deg; top: 128px; left: 0; }
+.portrait-project--4 { --rot: -5deg; top: 158px; right: 0; }
+.portrait-project--5 { --rot: 5deg; bottom: 0; left: 18px; }
 
 .portrait-tape {
   position: absolute;
@@ -821,6 +890,7 @@ a:visited { color: #551a8b; }
 .portrait-mat {
   position: relative;
   z-index: 2;
+  width: 246px;
   padding: 6px 6px 20px;
   background: #fff;
   border: 2px solid;
@@ -831,8 +901,7 @@ a:visited { color: #551a8b; }
 
 .portrait-mat img {
   display: block;
-  width: 212px;
-  max-width: 100%;
+  width: 100%;
   aspect-ratio: 3 / 4;
   object-fit: cover;
   border: 1px solid #6e93a8;
@@ -867,9 +936,9 @@ a:visited { color: #551a8b; }
 .welcome-caption {
   position: relative;
   z-index: 3;
-  margin-top: 13px;
+  margin-top: 10px;
   color: #42637a;
-  font: 9px/1.35 var(--mono-font);
+  font: 8.5px/1.35 var(--mono-font);
   letter-spacing: 0.04em;
   text-align: center;
 }
@@ -2051,26 +2120,38 @@ a:visited { color: #551a8b; }
 
   .start-menu { width: calc(100vw - 8px); }
 
-  .welcome-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; align-content: start; align-items: start; }
+  .welcome-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; align-items: start; }
+  .welcome-title { font-size: clamp(30px, 9vw, 38px); }
+  .welcome-desc { max-width: none; }
+  .welcome-screen { padding: 10px 10px 8px; }
   .welcome-portrait {
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 12px;
-    padding: 0 0 4px;
+    width: 100%;
+    min-height: 0;
+    display: block;
+    justify-self: stretch;
+    padding: 4px 0 0;
   }
+  .portrait-core { margin: 0 auto; }
   .portrait-mat {
-    width: 116px;
-    flex: none;
-    padding: 4px 4px 15px;
-    transform: none;
+    width: min(76vw, 380px);
+    padding: 5px 5px 18px;
+    transform: rotate(1deg);
   }
-  .portrait-mat img { width: 108px; }
-  .portrait-mat::after { bottom: 3px; font-size: 7px; }
-  .portrait-tape { top: -2px; left: 16%; width: 40px; height: 11px; }
-  .welcome-caption { margin-top: 0; text-align: left; font-size: 8px; }
-  .welcome-bubble { width: 32px; height: 32px; top: -2px; right: 0; }
-  .welcome-screen { padding: 12px; }
+  .portrait-mat img { width: 100%; }
+  .portrait-mat::after { bottom: 4px; font-size: 8px; }
+  .portrait-tape { top: -2px; left: 18%; width: 48px; height: 13px; }
+  .welcome-caption { margin-top: 10px; text-align: center; font-size: 8px; }
+  .welcome-bubble { width: 38px; height: 38px; top: 0; right: 6px; }
+  .portrait-project {
+    width: clamp(44px, 12vw, 56px);
+    height: clamp(44px, 12vw, 56px);
+    padding: 2px;
+  }
+  .portrait-project--1 { top: 0; left: 0; }
+  .portrait-project--2 { top: 6px; right: 0; }
+  .portrait-project--3 { top: 34%; left: 0; }
+  .portrait-project--4 { top: 40%; right: 0; }
+  .portrait-project--5 { bottom: 4px; left: 8%; }
   .about-grid { grid-template-columns: 140px minmax(0, 1fr); gap: 12px; }
   .about-photo img { aspect-ratio: 1 / 1; }
   .case-meta { grid-template-columns: 1fr; gap: 5px; }
