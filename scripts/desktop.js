@@ -975,26 +975,26 @@ function runAction(action) {
    ========================================================================== */
 
 const playerTracks = [
-  { title: 'Aero Breeze.mp3', duration: 212 },
-  { title: 'Goldfish Dreams.mp3', duration: 188 },
-  { title: 'Meadow 56k.mp3', duration: 240 },
-  { title: 'Bubble Tea.wav', duration: 167 },
+  {
+    title: 'Lama Lama — Bernadya.mp3',
+    src: './assets/music/lama-lama - bernadya (sujaatse miami bass edit).mp3',
+    mode: 'AERO · MP3',
+  },
 ];
 
 let trackIndex = 0;
-let elapsed = 0;
 let isPlaying = false;
-let playerTimer = null;
 
 function initMediaPlayer() {
   const player = document.getElementById('mediaPlayer');
+  const audio = document.getElementById('mpAudio');
   const playBtn = document.getElementById('mpPlay');
   const prevBtn = document.getElementById('mpPrev');
   const nextBtn = document.getElementById('mpNext');
   const collapseBtn = document.getElementById('mpCollapse');
   const closeBtn = document.getElementById('mpClose');
   const volume = document.getElementById('mpVolume');
-  if (!player || !playBtn) return;
+  if (!player || !playBtn || !audio) return;
 
   if (isMobileLayout()) {
     player.classList.add('is-collapsed');
@@ -1004,72 +1004,97 @@ function initMediaPlayer() {
     }
   }
 
-  const renderTrack = () => {
-    const track = playerTracks[trackIndex];
-    const titleEl = document.getElementById('mpTrack');
-    if (titleEl) titleEl.textContent = track.title;
-    const mode = document.getElementById('mpMode');
-    if (mode) mode.textContent = 'AERO · MP3';
-    updatePlayerTime();
+  const formatTime = (seconds) => {
+    if (!Number.isFinite(seconds) || seconds < 0) return '00:00';
+    const mins = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+    return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
   };
 
   const updatePlayerTime = () => {
     const timeEl = document.getElementById('mpTime');
     const progress = document.getElementById('mpProgress');
-    const track = playerTracks[trackIndex];
-    if (timeEl) {
-      const mins = Math.floor(elapsed / 60);
-      const secs = elapsed % 60;
-      timeEl.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-    }
+    if (timeEl) timeEl.textContent = formatTime(audio.currentTime);
     if (progress) {
-      progress.style.width = `${Math.min(100, (elapsed / track.duration) * 100)}%`;
+      const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
+      progress.style.width = duration ? `${Math.min(100, (audio.currentTime / duration) * 100)}%` : '0%';
     }
   };
 
-  const stopTimer = () => {
-    if (playerTimer) clearInterval(playerTimer);
-    playerTimer = null;
-  };
-
-  const startTimer = () => {
-    stopTimer();
-    if (!isPlaying) return;
-    playerTimer = setInterval(() => {
-      const track = playerTracks[trackIndex];
-      elapsed += 1;
-      if (elapsed >= track.duration) {
-        trackIndex = (trackIndex + 1) % playerTracks.length;
-        elapsed = 0;
-        renderTrack();
-      }
-      updatePlayerTime();
-    }, 1000);
-  };
-
-  const setPlaying = (nextPlaying) => {
-    isPlaying = nextPlaying;
+  const syncPlayButton = () => {
     player.classList.toggle('is-playing', isPlaying);
     playBtn.textContent = isPlaying ? '❚❚' : '▶';
     playBtn.setAttribute('aria-label', isPlaying ? 'Pause' : 'Play');
-    if (isPlaying) startTimer();
-    else stopTimer();
   };
 
-  playBtn.addEventListener('click', () => setPlaying(!isPlaying));
+  const renderTrack = () => {
+    const track = playerTracks[trackIndex];
+    const titleEl = document.getElementById('mpTrack');
+    if (titleEl) titleEl.textContent = track.title;
+    const mode = document.getElementById('mpMode');
+    if (mode) mode.textContent = track.mode;
+    updatePlayerTime();
+  };
 
-  prevBtn?.addEventListener('click', () => {
-    trackIndex = (trackIndex - 1 + playerTracks.length) % playerTracks.length;
-    elapsed = 0;
+  const resetAudio = () => {
+    audio.pause();
+    audio.removeAttribute('src');
+    audio.dataset.track = '';
+    audio.load();
+    updatePlayerTime();
+  };
+
+  const playCurrent = async () => {
+    const track = playerTracks[trackIndex];
+    if (audio.dataset.track !== String(trackIndex) || !audio.getAttribute('src')) {
+      audio.src = track.src;
+      audio.dataset.track = String(trackIndex);
+      audio.load();
+    }
+
+    try {
+      await audio.play();
+    } catch {
+      isPlaying = false;
+      syncPlayButton();
+      showToast(`Music is not in the repo yet. Add ${track.src.replace('./', '')}.`);
+    }
+  };
+
+  const changeTrack = (direction) => {
+    const keepPlaying = isPlaying;
+    trackIndex = (trackIndex + direction + playerTracks.length) % playerTracks.length;
+    resetAudio();
     renderTrack();
-    if (isPlaying) startTimer();
+    if (keepPlaying) playCurrent();
+  };
+
+  playBtn.addEventListener('click', () => {
+    if (isPlaying) audio.pause();
+    else playCurrent();
   });
 
-  nextBtn?.addEventListener('click', () => {
-    trackIndex = (trackIndex + 1) % playerTracks.length;
-    elapsed = 0;
-    renderTrack();
-    if (isPlaying) startTimer();
+  prevBtn?.addEventListener('click', () => changeTrack(-1));
+  nextBtn?.addEventListener('click', () => changeTrack(1));
+
+  audio.addEventListener('play', () => {
+    isPlaying = true;
+    syncPlayButton();
+  });
+
+  audio.addEventListener('pause', () => {
+    isPlaying = false;
+    syncPlayButton();
+  });
+
+  audio.addEventListener('timeupdate', updatePlayerTime);
+  audio.addEventListener('loadedmetadata', updatePlayerTime);
+  audio.addEventListener('ended', () => changeTrack(1));
+  audio.addEventListener('error', () => {
+    if (!audio.getAttribute('src')) return;
+    isPlaying = false;
+    syncPlayButton();
+    showToast(`Cannot play ${playerTracks[trackIndex].title}. Check the file in assets/music/.`);
   });
 
   collapseBtn?.addEventListener('click', () => {
@@ -1079,16 +1104,18 @@ function initMediaPlayer() {
   });
 
   closeBtn?.addEventListener('click', () => {
+    audio.pause();
     player.classList.add('is-hidden');
     showToast('Media player hidden. Open it from the desktop or taskbar.');
   });
 
   volume?.addEventListener('input', () => {
-    player.style.setProperty('--volume', `${volume.value}%`);
+    audio.volume = Number(volume.value) / 100;
   });
 
+  audio.volume = Number(volume?.value || 70) / 100;
   renderTrack();
-  setPlaying(false);
+  syncPlayButton();
 }
 
 /* ==========================================================================

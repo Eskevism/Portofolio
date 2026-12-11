@@ -2120,6 +2120,22 @@ a:visited { color: #551a8b; }
 
   .start-menu { width: calc(100vw - 8px); }
 
+  .explorer-toolbar [data-carousel] { display: none; }
+  .portfolio-scroll {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    gap: 8px;
+    padding: 8px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scroll-snap-type: none;
+  }
+  .portfolio-scroll .project-card {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+  }
   .welcome-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; align-items: start; }
   .welcome-title { font-size: clamp(30px, 9vw, 38px); }
   .welcome-desc { max-width: none; }
