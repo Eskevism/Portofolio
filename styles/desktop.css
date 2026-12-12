@@ -3030,3 +3030,12 @@ a:visited { color: #551a8b; }
 .toast {
   border-radius: 14px;
 }
+
+/* Photo-only background: hide the generated wallpaper artwork */
+.desktop-wallpaper {
+  background-image: url("../background and icons/bg.jpeg");
+}
+
+.desktop-wallpaper > * {
+  display: none;
+}

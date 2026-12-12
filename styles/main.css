@@ -4074,3 +4074,13 @@ html[data-theme="dark"] body {
 .nav-toggle {
   border-radius: 9999px;
 }
+
+/* Photo-only background: hide every decorative vector and overlay */
+.aero-ambient {
+  display: none;
+}
+
+body,
+html[data-theme="dark"] body {
+  background-image: url("../background and icons/bg.jpeg");
+}
