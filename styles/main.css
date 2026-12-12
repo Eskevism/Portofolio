@@ -3994,3 +3994,83 @@ html[data-theme="dark"] .works-toolbar::before,
 html[data-theme="dark"] .story-builder-toolbar::before {
   border-color: rgba(0, 8, 24, 0.55);
 }
+
+/* ==========================================================================
+   ROUNDED AERO GEOMETRY & CUSTOM WALLPAPER
+   Sharp corners become soft Aero curves. Glass rims and sheen follow them.
+   ========================================================================== */
+body {
+  background-color: var(--bg-canvas);
+  background-image:
+    linear-gradient(180deg, rgba(217, 241, 255, 0.14) 0%, rgba(214, 245, 196, 0.1) 100%),
+    url("../background and icons/bg.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+html[data-theme="dark"] body {
+  background-image:
+    linear-gradient(180deg, rgba(4, 21, 43, 0.72) 0%, rgba(8, 61, 70, 0.58) 100%),
+    url("../background and icons/bg.jpeg");
+}
+
+/* Full-width bars curve at the edges that touch other surfaces */
+.site-header {
+  border-radius: 0 0 18px 18px;
+}
+
+.site-footer {
+  border-radius: 18px 18px 0 0;
+}
+
+/* Toolbar glass plates */
+.works-toolbar::before,
+.story-builder-toolbar::before {
+  border-radius: 18px;
+}
+
+/* Workspace shells and floating panels */
+.studio-topbar {
+  border-radius: 17px 17px 0 0;
+}
+
+.studio-panel,
+.studio-project-item,
+.story-block-editor,
+.modal-meta-box,
+.modal-meta-strip,
+.skills-box,
+.story-figure,
+.story-quote {
+  border-radius: 16px;
+}
+
+/* Compact controls */
+.icon-btn {
+  border-radius: 12px;
+}
+
+.social-link__icon {
+  border-radius: 10px;
+}
+
+.studio-input,
+.studio-textarea,
+.studio-field select {
+  border-radius: 12px;
+}
+
+/* Media and content surfaces */
+.modal-gallery-main {
+  border-radius: 16px;
+}
+
+.works-search,
+.toast,
+.carousel-counter,
+.sticker,
+.nav-toggle {
+  border-radius: 9999px;
+}

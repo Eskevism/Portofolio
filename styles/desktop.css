@@ -2814,3 +2814,219 @@ a:visited { color: #551a8b; }
     inset 0 1px 0 rgba(255, 255, 255, 0.6);
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
 }
+
+/* ==========================================================================
+   ROUNDED AERO GEOMETRY & CUSTOM WALLPAPER
+   Softens every bar, panel, control and input. The glass rims follow the
+   same curves, so no square corner pokes through the sheen.
+   ========================================================================== */
+.desktop-wallpaper {
+  background-image:
+    linear-gradient(180deg, rgba(0, 44, 92, 0.12) 0%, rgba(0, 88, 160, 0.04) 46%, rgba(0, 48, 72, 0.2) 100%),
+    url("../background and icons/bg.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Real Windows frames and their inner chrome */
+.app-window {
+  border-radius: 16px;
+}
+
+.titlebar {
+  border-radius: 13px 13px 7px 7px;
+}
+
+.menubar {
+  border-radius: 9px;
+}
+
+.menu-trigger {
+  border-radius: 8px;
+}
+
+.menu-dropdown {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.menu-item {
+  border-radius: 8px;
+}
+
+.win-btn {
+  border-radius: 9px;
+}
+
+.window-body {
+  border-radius: 6px 6px 13px 13px;
+}
+
+.statusbar__text {
+  border-radius: 9px;
+}
+
+.app-window.is-maximized,
+.app-window.is-maximized .titlebar,
+.app-window.is-maximized .menubar,
+.app-window.is-maximized .window-body {
+  border-radius: 0;
+}
+
+/* Explorer, portfolio and sticker surfaces */
+.explorer-toolbar,
+.portfolio-footer,
+.sticker-toolbar {
+  border-radius: 12px;
+}
+
+.explorer-address,
+.portfolio-footer__index {
+  border-radius: 9px;
+}
+
+.project-card {
+  border-radius: 14px;
+}
+
+.project-card__thumb {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.sticker-stage {
+  border-radius: 14px;
+}
+
+/* About, contact, recycle and case-study content boxes */
+.about-photo,
+.age-lcd,
+.facts,
+.contact-note,
+.bin-list,
+.case-meta {
+  border-radius: 12px;
+}
+
+.about-photo img {
+  border-radius: 8px;
+}
+
+.bin-list {
+  overflow: hidden;
+}
+
+.skill-chip,
+.social-link,
+.admin-note,
+.case-cover__year {
+  border-radius: 9999px;
+}
+
+.case-cover {
+  border-radius: 12px 12px 0 0;
+  overflow: hidden;
+}
+
+.case-quote {
+  border-radius: 0 12px 12px 0;
+}
+
+.case-figure img {
+  border-radius: 12px;
+}
+
+/* Welcome and media-player details */
+.availability {
+  border-radius: 9999px;
+}
+
+.portrait-project,
+.portrait-project img,
+.portrait-mat,
+.portrait-mat img {
+  border-radius: 10px;
+}
+
+.welcome-ticker {
+  border-radius: 9999px;
+}
+
+.mp-screen {
+  border-radius: 12px;
+}
+
+.mp-visualizer {
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.mp-progress {
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.mp-progress span {
+  border-radius: 9999px;
+}
+
+/* Shared buttons, tabs and selectable rows */
+.btn,
+.retro-btn,
+.icon-btn,
+.topic-chip,
+.task-item,
+.quick-btn,
+.mp-mini-btn {
+  border-radius: 9999px;
+}
+
+/* Taskbar, start menu and tray */
+.taskbar {
+  border-radius: 18px 18px 0 0;
+  overflow: hidden;
+}
+
+.taskbar__quick,
+.taskbar__tray {
+  border-radius: 12px 12px 0 0;
+}
+
+.start-button {
+  border-radius: 9999px;
+}
+
+.start-menu {
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.start-menu__banner {
+  border-radius: 15px 15px 0 0;
+}
+
+.start-menu__item {
+  border-radius: 10px;
+}
+
+.start-menu__footer {
+  border-radius: 0 0 15px 15px;
+}
+
+.media-player {
+  border-radius: 22px;
+}
+
+.media-player.is-collapsed {
+  border-radius: 18px;
+}
+
+.media-player::before {
+  border-radius: 18px 18px 50% 50% / 18px 18px 100% 100%;
+}
+
+.toast {
+  border-radius: 14px;
+}
